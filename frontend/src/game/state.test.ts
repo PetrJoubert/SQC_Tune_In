@@ -48,7 +48,7 @@ describe('songs', () => {
     const played: Song[] = []
     let queue: Song[] = []
     for (let i = 0; i < deck.length * 3; i++) {
-      const next = draw(queue, deck, random, played.at(-1))
+      const next = draw(queue, deck, random, 'title', played.at(-1))
       expect(next.song.id).not.toBe(played.at(-1)?.id)
       played.push(next.song)
       queue = next.queue
@@ -70,6 +70,37 @@ describe('songs', () => {
     const rest = [5, 6, 7, 8].map((n) => make(n, 2010, 'Pop'))
     expect(makeChoices('title', era[0] as Song, [], [...rest, ...era], 'Hard', randomFrom(1)).toSorted()).toEqual(['t1', 't2', 't3', 't4'])
     expect(makeChoices('title', era[0] as Song, [], [...rest, ...era.slice(0, 2)], 'Hard', randomFrom(1))).toContain('t2')
+  })
+})
+
+describe('classical music', () => {
+  const old: Song[] = Array.from({ length: 25 }, (_, i) => ({ ...(deck[0] as Song), id: 900 + i, title: `Op. ${i}`, artist: `Composer ${i % 9}`, year: 1700 + i, genre: 'Classical' }))
+  const mixed = [...deck, ...old]
+  const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres }).filter((s) => s.genre === 'Classical').length
+  const play = (settings: Partial<Settings>, seed = 1) =>
+    run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl'], host: 'frog', game: null }, { type: 'start', deck: mixed, seed })
+
+  it('joins when picked by name, or with all genres from the earliest year', () => {
+    expect([count(1980, ['Classical'], 1990), count(1950, []), count(1970, []), count(1950, ['Pop'])]).toEqual([25, 25, 0, 0])
+  })
+  it('can be played alone, but not in Year or Timeline', () => {
+    expect(play({ genres: ['Classical'], modes: ['title', 'artist'] }).screen).toBe('pass')
+    expect(play({ genres: ['Classical'], modes: ['title', 'year'] }).game).toBeNull()
+    expect(play({ genres: ['Classical'], modes: ['timeline'] }).game).toBeNull()
+  })
+  it('never turns up in Year or Timeline, and repeats nothing early', () => {
+    for (let seed = 0; seed < 15; seed++) {
+      let state = play({ modes: ['title', 'year', 'timeline'], twists: [], target: 2000 }, seed)
+      expect(gameOf(state).timelines.flat().every((year) => year >= 1950)).toBe(true)
+      const seen = new Set<number>()
+      for (let turn = 0; turn < 40; turn++) {
+        const { mode, song } = gameOf(state).question
+        if (mode !== 'title') expect(song.year).toBeGreaterThanOrEqual(1950)
+        expect(seen.has(song.id)).toBe(false)
+        seen.add(song.id)
+        state = run(reply(state, false), { type: 'next' })
+      }
+    }
   })
 })
 

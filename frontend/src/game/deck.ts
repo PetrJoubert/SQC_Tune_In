@@ -1,5 +1,5 @@
 import { CHOICES } from './rules'
-import type { Level, Random, Settings, Song } from './types'
+import { CLASSICAL, FIRST_YEAR, MIN_SONGS, type Level, type Mode, type Random, type Settings, type Song } from './types'
 
 /** A small repeatable random source (mulberry32), so a game can be replayed from its seed. */
 export function randomFrom(seed: number): Random {
@@ -26,19 +26,31 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
 
 export function matchingSongs(deck: Song[], settings: Pick<Settings, 'from' | 'to' | 'genres'>): Song[] {
   const { from, to, genres } = settings
-  return deck.filter((s) => s.year >= from && s.year <= (to ?? Infinity) && (!genres.length || genres.includes(s.genre)))
+  // The earliest setting means "or earlier". Picking Classical by name brings it in whatever the years.
+  const inYears = (s: Song) => (s.year >= from || from === FIRST_YEAR) && s.year <= (to ?? Infinity)
+  return deck.filter((s) => (genres.length ? genres.includes(s.genre) && (s.genre === CLASSICAL || inYears(s)) : inYears(s)))
 }
 
-/** The next unplayed song. Starts again only once every matching song has played. */
-export function draw(queue: Song[], matching: Song[], random: Random, last?: Song): { song: Song; queue: Song[] } {
+/** Year and Timeline cannot use music from before the year slider starts. */
+export const fitsMode = (song: Song, mode: Mode): boolean => (mode !== 'year' && mode !== 'timeline') || song.year >= FIRST_YEAR
+
+/** Every chosen mode needs enough songs of its own. */
+export const enoughSongs = (matching: Song[], modes: Mode[]): boolean =>
+  modes.every((mode) => matching.filter((song) => fitsMode(song, mode)).length >= MIN_SONGS)
+
+/** The next unplayed song that suits the mode. Songs repeat only once every suitable one has played. */
+export function draw(queue: Song[], matching: Song[], random: Random, mode: Mode, last?: Song): { song: Song; queue: Song[] } {
+  const suits = (song: Song) => fitsMode(song, mode)
   let pile = queue
-  if (!pile.length) {
-    pile = shuffle(matching, random)
-    if (pile.length > 1 && pile[0]?.id === last?.id) pile.push(pile.shift() as Song)
+  if (!pile.some(suits)) {
+    const fresh = shuffle(matching.filter(suits), random)
+    if (fresh.length > 1 && fresh[0]?.id === last?.id) fresh.push(fresh.shift() as Song)
+    pile = [...fresh, ...queue]
   }
-  const [song, ...rest] = pile
+  const at = pile.findIndex(suits)
+  const song = pile[at]
   if (!song) throw new Error('There are no matching songs')
-  return { song, queue: rest }
+  return { song, queue: pile.toSpliced(at, 1) }
 }
 
 const decade = (song: Song) => Math.floor(song.year / 10)

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react'
 import { clipPlayer } from './audio/clipPlayer'
 import { cheer, groan, jingle } from './audio/sfx'
-import { matchingSongs } from './game/deck'
+import { enoughSongs, matchingSongs } from './game/deck'
 import { loadDeck } from './game/loadDeck'
 import type { Answer } from './game/rules'
 import { hostNow, playerNow, reduce, type Action } from './game/state'
@@ -40,7 +40,7 @@ export function App() {
   const { screen, settings, game } = state
   const host = hostNow(state)
   const songs = useMemo(() => playable(deck, log), [deck, log])
-  const matching = useMemo(() => matchingSongs(songs, settings).length, [songs, settings])
+  const matching = useMemo(() => matchingSongs(songs, settings), [songs, settings])
 
   const fetchDeck = useCallback(() => {
     loadDeck().then(setDeck, () => setProblem('The songs did not load.'))
@@ -178,7 +178,7 @@ export function App() {
       case 'settings':
         return (
           <Settings
-            values={settings} deck={songs} matching={matching} problem={problem} onSet={set} onSay={speech.say} onReload={() => { setProblem(''); fetchDeck() }}
+            values={settings} deck={songs} matching={matching.length} ready={enoughSongs(matching, settings.modes)} problem={problem} onSet={set} onSay={speech.say} onReload={() => { setProblem(''); fetchDeck() }}
             onPlay={() => act({ type: 'start', deck: songs, seed: newSeed() }, 'ready')} onQuit={quit}
           />
         )

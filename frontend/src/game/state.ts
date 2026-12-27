@@ -1,8 +1,8 @@
 /** The whole game as one pure reducer. Randomness comes from the seed kept in the game. */
 import { HOSTS, type HostId } from '../hosts/art'
-import { draw, makeChoices, matchingSongs, randomFrom } from './deck'
+import { draw, enoughSongs, fitsMode, makeChoices, matchingSongs, randomFrom } from './deck'
 import { REPLAYS, basePoints, canUseFifty, isOver, modeForRound, ranking, roundOf, score, type Answer } from './rules'
-import { MIN_SONGS, type Game, type Mode, type Random, type Settings, type Song, type State } from './types'
+import type { Game, Mode, Random, Settings, Song, State } from './types'
 
 export const HOST_IDS = ['frog', 'elephant', 'owl', 'radio', 'cat', 'squid', 'giraffe', 'lion', 'panda', 'sloth'] as const satisfies readonly (keyof typeof HOSTS)[]
 
@@ -54,20 +54,21 @@ type QuestionParts = Pick<Game, 'question' | 'queue' | 'stealer' | 'crossed' | '
 function ask(
   from: Pick<Game, 'deck' | 'matching' | 'queue'> & { last?: Song }, mode: Mode, serial: number, settings: Settings, random: Random,
 ): QuestionParts {
-  const { song, queue } = draw(from.queue, from.matching, random, from.last)
+  const { song, queue } = draw(from.queue, from.matching, random, mode, from.last)
   const choices = mode === 'title' || mode === 'artist' ? makeChoices(mode, song, from.matching, from.deck, settings.level, random) : []
   return { question: { serial, mode, song, choices }, queue, stealer: null, crossed: [], cut: [], replays: 0, heard: false, outcome: null }
 }
 
 function start(settings: Settings, deck: Song[], seed: number): Game | null {
   const matching = matchingSongs(deck, settings)
-  if (matching.length < MIN_SONGS) return null
+  if (!enoughSongs(matching, settings.modes)) return null
+  const dated = matching.filter((song) => fitsMode(song, 'timeline'))
   const each = <T>(value: () => T): T[] => Array.from({ length: settings.players }, value)
   return withRandom<Game>(seed, (random) => ({
     deck, matching, turn: 0, failures: 0,
     doubleRound: 1 + Math.floor(random() * 3), // rounds 2 to 4, counting from 0
     scores: each(() => 0), streaks: each(() => 0), fiftyUsed: each(() => false),
-    timelines: each(() => [(matching[Math.floor(random() * matching.length)] as Song).year]),
+    timelines: each(() => dated.length ? [(dated[Math.floor(random() * dated.length)] as Song).year] : []),
     ...ask({ deck, matching, queue: [] }, modeForRound(settings.modes, 0), 1, settings, random),
   }))
 }

@@ -1,8 +1,9 @@
 """Run:  .venv\\Scripts\\python.exe -m unittest discover -s tools"""
 
 import unittest
+from unittest.mock import patch
 
-from build_deck import choose, same_artist, same_title
+from build_deck import choose, lookup, same_artist, same_title
 
 
 def track(artist, title, year=2000, album="", **extra):
@@ -49,6 +50,15 @@ class Choosing(unittest.TestCase):
     def test_never_guesses(self):
         self.assertIsNone(choose(self.song, [track("Someone Else", "Song"), track("Queen", "Song (Remix)")]))
         self.assertIsNone(choose(self.song, [track("Queen", "Song", previewUrl=None)]))
+
+
+class ExactRecordings(unittest.TestCase):
+    def test_asks_in_batches_and_drops_tracks_without_a_preview(self):
+        ids = [str(n) for n in range(150)]
+        replies = [[track("A", "One") | {"trackId": 7}], [{"trackId": 120, "trackName": "No preview"}]]
+        with patch("build_deck.search", side_effect=replies) as search:
+            self.assertEqual(list(lookup(ids)), ["7"])
+        self.assertEqual([call.args[1] for call in search.call_args_list], ["lookup", "lookup"])
 
 
 if __name__ == "__main__":

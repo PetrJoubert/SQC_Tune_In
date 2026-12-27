@@ -29,6 +29,8 @@ python -m venv .venv
 .venv\Scripts\python.exe tools\check_years.py
 ```
 
+`appleId` is optional: Apple's track ID, for when you want one exact recording. The classical pieces use it, with the composer as the artist.
+
 `build_deck.py` finds each song's preview and writes `frontend/public/deck.json`. Songs it cannot match safely go to `tools/unmatched.csv`. `check_years.py` compares the years with Wikidata and lists differences in `tools/year_check.csv`; it changes nothing.
 
 Add `?deck=sample` to the address to run offline with made-up songs and silent clips.

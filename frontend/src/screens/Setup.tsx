@@ -49,6 +49,7 @@ interface SettingsProps {
   values: Values
   deck: Song[]
   matching: number
+  ready: boolean
   problem: string
   onSet: Set
   onSay: Say
@@ -57,7 +58,7 @@ interface SettingsProps {
   onQuit: () => void
 }
 
-export function Settings({ values, deck, matching, problem, onSet, onSay, onReload, onPlay, onQuit }: SettingsProps) {
+export function Settings({ values, deck, matching, ready, problem, onSet, onSay, onReload, onPlay, onQuit }: SettingsProps) {
   const to = values.to ?? THIS_YEAR
   const available = GENRES.filter((genre) => deck.some((song) => song.genre === genre))
   const say = (key: string | number, on = true, name = String(key)) => onSay(on ? (SAY[key] ?? '') : (SAY.off ?? '').replace('{v}', name))
@@ -86,7 +87,7 @@ export function Settings({ values, deck, matching, problem, onSet, onSay, onRelo
     <>
       <div id="content">
         <div className="panel">
-          <p className="lab">Music from {values.from} to {to}</p>
+          <p className="lab">Music from {values.from}{values.from === FIRST_YEAR && ' or earlier'} to {to}</p>
           {slider('from', 'Earliest year', values.from)}
           {slider('to', 'Latest year', to)}
         </div>
@@ -133,9 +134,10 @@ export function Settings({ values, deck, matching, problem, onSet, onSay, onRelo
         ) : (
           <>
             <p className="note" aria-live="polite">
-              {!deck.length ? 'Loading songs...' : matching < MIN_SONGS ? `${matching} songs match. You need ${MIN_SONGS}.` : `${matching} songs match`}
+              {!deck.length ? 'Loading songs...' : matching < MIN_SONGS ? `${matching} songs match. You need ${MIN_SONGS}.`
+                : ready ? `${matching} songs match` : 'Year and Timeline need newer music. Add a genre.'}
             </p>
-            <Go onClick={onPlay} disabled={matching < MIN_SONGS}>PLAY</Go>
+            <Go onClick={onPlay} disabled={!ready}>PLAY</Go>
           </>
         )}
         <Quit onQuit={onQuit} />

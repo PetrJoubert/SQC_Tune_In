@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { PlayerState } from '../audio/player'
 import type { Answer } from '../game/rules'
 import { canReplay, fiftyReady, playerNow } from '../game/state'
-import { FIRST_YEAR, THIS_YEAR, type Game, type Settings } from '../game/types'
+import { CLASSICAL, FIRST_YEAR, THIS_YEAR, type Game, type Settings } from '../game/types'
 import { Go, Quit } from './parts'
 
 const ASK = { title: 'Name that song', artist: 'Who sings it?', year: 'Which year?', timeline: 'Where does it fit?' }
@@ -57,11 +57,12 @@ export function Question({ game, settings, player, onPlay, onReplay, onFifty, on
   const busy = player.status === 'loading'
   const waiting = !heard && !busy && player.status !== 'playing'
   const offline = failures >= 3
+  const ask = question.mode === 'artist' && question.song.genre === CLASSICAL ? 'Who composed it?' : ASK[question.mode]
   const gone = (choice: string) => crossed.includes(choice) || cut.includes(choice)
   return (
     <>
       <div id="content">
-        <h2>{offline ? 'No connection' : ASK[question.mode]}</h2>
+        <h2>{offline ? 'No connection' : ask}</h2>
         <div className="play">
           <div className="disc" />
           <div className="bar"><i key={player.run} className={player.run ? 'run' : ''} style={{ '--clip': `${player.length}s` }} /></div>

@@ -1,1145 +1,1194 @@
-artist,title,year,genre
-Elton John,Your Song,1970,Pop
-Elton John,Tiny Dancer,1971,Pop
-Billy Joel,Piano Man,1973,Pop
-ABBA,Waterloo,1974,Pop
-ABBA,Mamma Mia,1975,Pop
-ABBA,Dancing Queen,1976,Pop
-ABBA,Fernando,1976,Pop
-ABBA,The Winner Takes It All,1980,Pop
-Phil Collins,In the Air Tonight,1981,Pop
-Duran Duran,Hungry Like the Wolf,1982,Pop
-Juluka,Scatterlings of Africa,1982,Pop
-Michael Jackson,Billie Jean,1982,Pop
-Michael Jackson,Beat It,1982,Pop
-Michael Jackson,Thriller,1982,Pop
-Toto,Africa,1982,Pop
-Billy Joel,Uptown Girl,1983,Pop
-Bonnie Tyler,Total Eclipse of the Heart,1983,Pop
-Culture Club,Karma Chameleon,1983,Pop
-Cyndi Lauper,Girls Just Want to Have Fun,1983,Pop
-Elton John,I'm Still Standing,1983,Pop
-Eurythmics,Sweet Dreams (Are Made of This),1983,Pop
-Lionel Richie,All Night Long (All Night),1983,Pop
-Lionel Richie,Hello,1983,Pop
-George Michael,Careless Whisper,1984,Pop
-Madonna,Like a Virgin,1984,Pop
-Tina Turner,What's Love Got to Do with It,1984,Pop
-Wham!,Wake Me Up Before You Go-Go,1984,Pop
-Madonna,Into the Groove,1985,Pop
-Pet Shop Boys,West End Girls,1985,Pop
-a-ha,Take On Me,1985,Pop
-George Michael,Faith,1987,Pop
-Johnny Clegg & Savuka,Asimbonanga,1987,Pop
-Michael Jackson,Smooth Criminal,1987,Pop
-Michael Jackson,Man in the Mirror,1987,Pop
-Rick Astley,Never Gonna Give You Up,1987,Pop
-Whitney Houston,I Wanna Dance with Somebody (Who Loves Me),1987,Pop
-Roxette,The Look,1988,Pop
-Madonna,Like a Prayer,1989,Pop
-Mango Groove,Special Star,1989,Pop
-Phil Collins,Another Day in Paradise,1989,Pop
-Tina Turner,The Best,1989,Pop
-Madonna,Vogue,1990,Pop
-Michael Jackson,Black or White,1991,Pop
-Ace of Base,The Sign,1993,Pop
-Céline Dion,The Power of Love,1993,Pop
-Spice Girls,Wannabe,1996,Pop
-Aqua,Barbie Girl,1997,Pop
-Backstreet Boys,Everybody (Backstreet's Back),1997,Pop
-Céline Dion,My Heart Will Go On,1997,Pop
-Natalie Imbruglia,Torn,1997,Pop
-Robbie Williams,Angels,1997,Pop
-Britney Spears,...Baby One More Time,1998,Pop
-Backstreet Boys,I Want It That Way,1999,Pop
-Christina Aguilera,Genie in a Bottle,1999,Pop
-*NSYNC,Bye Bye Bye,2000,Pop
-Britney Spears,Oops!...I Did It Again,2000,Pop
-Nelly Furtado,I'm Like a Bird,2000,Pop
-Robbie Williams,Rock DJ,2000,Pop
-Kylie Minogue,Can't Get You Out of My Head,2001,Pop
-P!nk,Get the Party Started,2001,Pop
-Christina Aguilera,Beautiful,2002,Pop
-Justin Timberlake,Cry Me a River,2002,Pop
-Maroon 5,This Love,2002,Pop
-Black Eyed Peas,Where Is the Love?,2003,Pop
-Britney Spears,Toxic,2003,Pop
-Freshlyground,Doo Be Doo,2004,Pop
-Madonna,Hung Up,2005,Pop
-Justin Timberlake,SexyBack,2006,Pop
-Nelly Furtado,Maneater,2006,Pop
-Shakira,Hips Don't Lie,2006,Pop
-Rihanna,Don't Stop the Music,2007,Pop
-Katy Perry,I Kissed a Girl,2008,Pop
-Lady Gaga,Poker Face,2008,Pop
-Lady Gaga,Just Dance,2008,Pop
-P!nk,So What,2008,Pop
-Taylor Swift,Love Story,2008,Pop
-Black Eyed Peas,I Gotta Feeling,2009,Pop
-Lady Gaga,Bad Romance,2009,Pop
-Miley Cyrus,Party in the U.S.A.,2009,Pop
-Adele,Rolling in the Deep,2010,Pop
-Bruno Mars,Just the Way You Are,2010,Pop
-Bruno Mars,Grenade,2010,Pop
-Justin Bieber,Baby,2010,Pop
-Katy Perry,Firework,2010,Pop
-Katy Perry,Teenage Dream,2010,Pop
-Adele,Someone Like You,2011,Pop
-Carly Rae Jepsen,Call Me Maybe,2011,Pop
-Gotye,Somebody That I Used to Know,2011,Pop
-Maroon 5,Moves Like Jagger,2011,Pop
-One Direction,What Makes You Beautiful,2011,Pop
-Adele,Skyfall,2012,Pop
-Bruno Mars,Locked Out of Heaven,2012,Pop
-P!nk,Just Give Me a Reason,2012,Pop
-Rihanna,Diamonds,2012,Pop
-Katy Perry,Roar,2013,Pop
-Miley Cyrus,Wrecking Ball,2013,Pop
-OneRepublic,Counting Stars,2013,Pop
-Pharrell Williams,Happy,2013,Pop
-Ariana Grande,Problem,2014,Pop
-Ed Sheeran,Thinking Out Loud,2014,Pop
-Mark Ronson,Uptown Funk,2014,Pop
-Meghan Trainor,All About That Bass,2014,Pop
-Sam Smith,Stay with Me,2014,Pop
-Sia,Chandelier,2014,Pop
-Taylor Swift,Shake It Off,2014,Pop
-Taylor Swift,Blank Space,2014,Pop
-Adele,Hello,2015,Pop
-Justin Bieber,Sorry,2015,Pop
-Justin Bieber,Love Yourself,2015,Pop
-The Weeknd,Can't Feel My Face,2015,Pop
-Justin Timberlake,CAN'T STOP THE FEELING!,2016,Pop
-Camila Cabello,Havana,2017,Pop
-Dua Lipa,New Rules,2017,Pop
-Ed Sheeran,Shape of You,2017,Pop
-Ed Sheeran,Perfect,2017,Pop
-Lady Gaga & Bradley Cooper,Shallow,2018,Pop
-Lewis Capaldi,Someone You Loved,2018,Pop
-Billie Eilish,bad guy,2019,Pop
-Dua Lipa,Don't Start Now,2019,Pop
-Harry Styles,Watermelon Sugar,2019,Pop
-Taylor Swift,Cruel Summer,2019,Pop
-The Weeknd,Blinding Lights,2019,Pop
-Dua Lipa,Levitating,2020,Pop
-The Weeknd,Save Your Tears,2020,Pop
-Adele,Easy On Me,2021,Pop
-Ed Sheeran,Bad Habits,2021,Pop
-Olivia Rodrigo,drivers license,2021,Pop
-Olivia Rodrigo,good 4 u,2021,Pop
-Harry Styles,As It Was,2022,Pop
-Taylor Swift,Anti-Hero,2022,Pop
-Miley Cyrus,Flowers,2023,Pop
-Teddy Swims,Lose Control,2023,Pop
-Benson Boone,Beautiful Things,2024,Pop
-Billie Eilish,BIRDS OF A FEATHER,2024,Pop
-Chappell Roan,"Good Luck, Babe!",2024,Pop
-Sabrina Carpenter,Espresso,2024,Pop
-Elvis Presley,Hound Dog,1956,Rock
-Elvis Presley,Jailhouse Rock,1957,Rock
-Chuck Berry,Johnny B. Goode,1958,Rock
-Elvis Presley,Can't Help Falling in Love,1961,Rock
-The Beatles,Twist and Shout,1963,Rock
-The Beatles,Yesterday,1965,Rock
-The Rolling Stones,(I Can't Get No) Satisfaction,1965,Rock
-The Rolling Stones,"Paint It, Black",1966,Rock
-The Doors,Light My Fire,1967,Rock
-Jimi Hendrix,All Along the Watchtower,1968,Rock
-The Beatles,Hey Jude,1968,Rock
-Creedence Clearwater Revival,Bad Moon Rising,1969,Rock
-Creedence Clearwater Revival,Fortunate Son,1969,Rock
-David Bowie,Space Oddity,1969,Rock
-Elvis Presley,Suspicious Minds,1969,Rock
-The Beatles,Here Comes the Sun,1969,Rock
-The Beatles,Come Together,1969,Rock
-Creedence Clearwater Revival,Have You Ever Seen the Rain,1970,Rock
-The Beatles,Let It Be,1970,Rock
-Led Zeppelin,Stairway to Heaven,1971,Rock
-The Doors,Riders on the Storm,1971,Rock
-Deep Purple,Smoke on the Water,1972,Rock
-Aerosmith,Dream On,1973,Rock
-The Rolling Stones,Angie,1973,Rock
-Lynyrd Skynyrd,Sweet Home Alabama,1974,Rock
-Bruce Springsteen,Born to Run,1975,Rock
-Pink Floyd,Wish You Were Here,1975,Rock
-Queen,Bohemian Rhapsody,1975,Rock
-Boston,More Than a Feeling,1976,Rock
-Eagles,Hotel California,1976,Rock
-Fleetwood Mac,Go Your Own Way,1976,Rock
-Queen,Somebody to Love,1976,Rock
-David Bowie,Heroes,1977,Rock
-Fleetwood Mac,Dreams,1977,Rock
-Queen,We Will Rock You,1977,Rock
-Dire Straits,Sultans of Swing,1978,Rock
-Queen,Don't Stop Me Now,1978,Rock
-Toto,Hold the Line,1978,Rock
-AC/DC,Highway to Hell,1979,Rock
-Kiss,I Was Made for Lovin' You,1979,Rock
-Pink Floyd,"Another Brick in the Wall, Pt. 2",1979,Rock
-AC/DC,Back in Black,1980,Rock
-AC/DC,You Shook Me All Night Long,1980,Rock
-Queen,Another One Bites the Dust,1980,Rock
-Journey,Don't Stop Believin',1981,Rock
-The Rolling Stones,Start Me Up,1981,Rock
-Survivor,Eye of the Tiger,1982,Rock
-The Clash,Should I Stay or Should I Go,1982,Rock
-Billy Idol,Rebel Yell,1983,Rock
-David Bowie,Let's Dance,1983,Rock
-The Police,Every Breath You Take,1983,Rock
-Van Halen,Jump,1983,Rock
-Bruce Springsteen,Born in the U.S.A.,1984,Rock
-Bruce Springsteen,Dancing in the Dark,1984,Rock
-Bryan Adams,Summer of '69,1984,Rock
-Queen,I Want to Break Free,1984,Rock
-Queen,Radio Ga Ga,1984,Rock
-Tears for Fears,Shout,1984,Rock
-Dire Straits,Money for Nothing,1985,Rock
-Dire Straits,Walk of Life,1985,Rock
-Simple Minds,Don't You (Forget About Me),1985,Rock
-Tears for Fears,Everybody Wants to Rule the World,1985,Rock
-Bon Jovi,Livin' on a Prayer,1986,Rock
-Bon Jovi,You Give Love a Bad Name,1986,Rock
-Europe,The Final Countdown,1986,Rock
-Fleetwood Mac,Everywhere,1987,Rock
-Guns N' Roses,Sweet Child O' Mine,1987,Rock
-Guns N' Roses,Paradise City,1987,Rock
-Guns N' Roses,Welcome to the Jungle,1987,Rock
-INXS,Need You Tonight,1987,Rock
-U2,With or Without You,1987,Rock
-U2,I Still Haven't Found What I'm Looking For,1987,Rock
-AC/DC,Thunderstruck,1990,Rock
-Bryan Adams,(Everything I Do) I Do It for You,1991,Rock
-Guns N' Roses,November Rain,1991,Rock
-Nirvana,Smells Like Teen Spirit,1991,Rock
-Nirvana,Come as You Are,1991,Rock
-Pearl Jam,Alive,1991,Rock
-R.E.M.,Losing My Religion,1991,Rock
-Red Hot Chili Peppers,Under the Bridge,1991,Rock
-U2,One,1991,Rock
-Aerosmith,Crazy,1993,Rock
-Nirvana,Heart-Shaped Box,1993,Rock
-Bon Jovi,Always,1994,Rock
-Green Day,Basket Case,1994,Rock
-The Cranberries,Zombie,1994,Rock
-Alanis Morissette,Ironic,1995,Rock
-Oasis,Wonderwall,1995,Rock
-Oasis,Don't Look Back in Anger,1995,Rock
-Foo Fighters,Everlong,1997,Rock
-Aerosmith,I Don't Want to Miss a Thing,1998,Rock
-Goo Goo Dolls,Iris,1998,Rock
-The Offspring,Pretty Fly (For a White Guy),1998,Rock
-Creed,With Arms Wide Open,1999,Rock
-Foo Fighters,Learn to Fly,1999,Rock
-Red Hot Chili Peppers,Californication,1999,Rock
-Red Hot Chili Peppers,Scar Tissue,1999,Rock
-blink-182,All the Small Things,1999,Rock
-Bon Jovi,It's My Life,2000,Rock
-Coldplay,Yellow,2000,Rock
-Linkin Park,In the End,2000,Rock
-U2,Beautiful Day,2000,Rock
-Nickelback,How You Remind Me,2001,Rock
-Coldplay,The Scientist,2002,Rock
-Coldplay,Clocks,2002,Rock
-Red Hot Chili Peppers,Can't Stop,2002,Rock
-Seether,Fine Again,2002,Rock
-Evanescence,Bring Me to Life,2003,Rock
-Linkin Park,Numb,2003,Rock
-The Killers,Mr. Brightside,2003,Rock
-Green Day,Wake Me Up When September Ends,2004,Rock
-Coldplay,Fix You,2005,Rock
-Foo Fighters,Best of You,2005,Rock
-Nickelback,Rockstar,2005,Rock
-My Chemical Romance,Welcome to the Black Parade,2006,Rock
-Snow Patrol,Chasing Cars,2006,Rock
-Foo Fighters,The Pretender,2007,Rock
-Paramore,Misery Business,2007,Rock
-Coldplay,Viva la Vida,2008,Rock
-Kings of Leon,Sex on Fire,2008,Rock
-Kings of Leon,Use Somebody,2008,Rock
-Muse,Uprising,2009,Rock
-Imagine Dragons,Radioactive,2012,Rock
-Imagine Dragons,Believer,2017,Rock
-Joy Division,Love Will Tear Us Apart,1980,Indie
-New Order,Blue Monday,1983,Indie
-The Smiths,This Charming Man,1983,Indie
-The Smiths,There Is a Light That Never Goes Out,1986,Indie
-The Cure,Just Like Heaven,1987,Indie
-Pixies,Where Is My Mind?,1988,Indie
-The Cure,Friday I'm in Love,1992,Indie
-Blur,Girls & Boys,1994,Indie
-Pulp,Common People,1995,Indie
-Blur,Song 2,1997,Indie
-Radiohead,Karma Police,1997,Indie
-The Verve,Bitter Sweet Symphony,1997,Indie
-Gorillaz,Clint Eastwood,2001,Indie
-The Strokes,Last Nite,2001,Indie
-The Strokes,Reptilia,2003,Indie
-The White Stripes,Seven Nation Army,2003,Indie
-Franz Ferdinand,Take Me Out,2004,Indie
-Keane,Somewhere Only We Know,2004,Indie
-Arctic Monkeys,I Bet You Look Good on the Dancefloor,2005,Indie
-Gorillaz,Feel Good Inc.,2005,Indie
-Arctic Monkeys,505,2007,Indie
-Kaiser Chiefs,Ruby,2007,Indie
-MGMT,Kids,2007,Indie
-MGMT,Electric Feel,2007,Indie
-Empire of the Sun,Walking on a Dream,2008,Indie
-Florence + the Machine,Dog Days Are Over,2008,Indie
-Vampire Weekend,A-Punk,2008,Indie
-Phoenix,1901,2009,Indie
-Foster the People,Pumped Up Kicks,2010,Indie
-Two Door Cinema Club,What You Know,2010,Indie
-Florence + the Machine,Shake It Out,2011,Indie
-Lana Del Rey,Video Games,2011,Indie
-Of Monsters and Men,Little Talks,2011,Indie
-Lana Del Rey,Summertime Sadness,2012,Indie
-Mumford & Sons,I Will Wait,2012,Indie
-Passenger,Let Her Go,2012,Indie
-The Lumineers,Ho Hey,2012,Indie
-The Neighbourhood,Sweater Weather,2012,Indie
-Arctic Monkeys,Do I Wanna Know?,2013,Indie
-Bastille,Pompeii,2013,Indie
-Hozier,Take Me to Church,2013,Indie
-Milky Chance,Stolen Dance,2013,Indie
-Jeremy Loops,Down South,2014,Indie
-The Lumineers,Ophelia,2016,Indie
-Glass Animals,Heat Waves,2020,Indie
-Djo,End of Beginning,2022,Indie
-Noah Kahan,Stick Season,2022,Indie
-Hozier,Too Sweet,2024,Indie
-Black Sabbath,Paranoid,1970,Metal
-Black Sabbath,Iron Man,1970,Metal
-Black Sabbath,War Pigs,1970,Metal
-Judas Priest,Breaking the Law,1980,Metal
-Motörhead,Ace of Spades,1980,Metal
-Ozzy Osbourne,Crazy Train,1980,Metal
-Iron Maiden,Run to the Hills,1982,Metal
-Iron Maiden,The Number of the Beast,1982,Metal
-Dio,Holy Diver,1983,Metal
-Iron Maiden,The Trooper,1983,Metal
-Metallica,Fade to Black,1984,Metal
-Scorpions,Rock You Like a Hurricane,1984,Metal
-Twisted Sister,We're Not Gonna Take It,1984,Metal
-Metallica,Master of Puppets,1986,Metal
-Slayer,Raining Blood,1986,Metal
-Def Leppard,Pour Some Sugar on Me,1987,Metal
-Metallica,One,1988,Metal
-Faith No More,Epic,1989,Metal
-Mötley Crüe,Kickstart My Heart,1989,Metal
-Judas Priest,Painkiller,1990,Metal
-Pantera,Cowboys from Hell,1990,Metal
-Scorpions,Wind of Change,1990,Metal
-Metallica,Enter Sandman,1991,Metal
-Metallica,Nothing Else Matters,1991,Metal
-Metallica,The Unforgiven,1991,Metal
-Ozzy Osbourne,No More Tears,1991,Metal
-Iron Maiden,Fear of the Dark,1992,Metal
-Megadeth,Symphony of Destruction,1992,Metal
-Pantera,Walk,1992,Metal
-Rammstein,Du hast,1997,Metal
-Korn,Freak on a Leash,1998,Metal
-Limp Bizkit,Break Stuff,1999,Metal
-Disturbed,Down with the Sickness,2000,Metal
-Limp Bizkit,Rollin' (Air Raid Vehicle),2000,Metal
-Papa Roach,Last Resort,2000,Metal
-Drowning Pool,Bodies,2001,Metal
-Rammstein,Sonne,2001,Metal
-System of a Down,Chop Suey!,2001,Metal
-System of a Down,Toxicity,2001,Metal
-Slipknot,Duality,2004,Metal
-Avenged Sevenfold,Bat Country,2005,Metal
-Slipknot,Psychosocial,2008,Metal
-Disturbed,The Sound of Silence,2015,Metal
-Ghost,Mary On a Cross,2019,Metal
-The Sugarhill Gang,Rapper's Delight,1979,Hip-hop
-Grandmaster Flash & The Furious Five,The Message,1982,Hip-hop
-Run-D.M.C.,Walk This Way,1986,Hip-hop
-Salt-N-Pepa,Push It,1987,Hip-hop
-N.W.A.,Straight Outta Compton,1988,Hip-hop
-MC Hammer,U Can't Touch This,1990,Hip-hop
-DJ Jazzy Jeff & The Fresh Prince,Summertime,1991,Hip-hop
-Naughty by Nature,O.P.P.,1991,Hip-hop
-House of Pain,Jump Around,1992,Hip-hop
-Naughty by Nature,Hip Hop Hooray,1992,Hip-hop
-Cypress Hill,Insane in the Brain,1993,Hip-hop
-Salt-N-Pepa,Shoop,1993,Hip-hop
-Snoop Dogg,Gin and Juice,1993,Hip-hop
-Wu-Tang Clan,C.R.E.A.M.,1993,Hip-hop
-Beastie Boys,Sabotage,1994,Hip-hop
-The Notorious B.I.G.,Juicy,1994,Hip-hop
-The Notorious B.I.G.,Big Poppa,1994,Hip-hop
-Warren G,Regulate,1994,Hip-hop
-2Pac,California Love,1995,Hip-hop
-2Pac,Dear Mama,1995,Hip-hop
-Coolio,Gangsta's Paradise,1995,Hip-hop
-Fugees,Killing Me Softly With His Song,1996,Hip-hop
-Fugees,Ready or Not,1996,Hip-hop
-The Notorious B.I.G.,Hypnotize,1997,Hip-hop
-The Notorious B.I.G.,Mo Money Mo Problems,1997,Hip-hop
-Will Smith,Gettin' Jiggy Wit It,1997,Hip-hop
-Beastie Boys,Intergalactic,1998,Hip-hop
-Dr. Dre,Still D.R.E.,1999,Hip-hop
-Dr. Dre,Forgot About Dre,1999,Hip-hop
-Dr. Dre,The Next Episode,1999,Hip-hop
-JAY-Z,Big Pimpin',1999,Hip-hop
-Eminem,The Real Slim Shady,2000,Hip-hop
-Eminem,Stan,2000,Hip-hop
-Nelly,Ride Wit Me,2000,Hip-hop
-OutKast,Ms. Jackson,2000,Hip-hop
-Missy Elliott,Get Ur Freak On,2001,Hip-hop
-DMX,X Gon' Give It to Ya,2002,Hip-hop
-Eminem,Lose Yourself,2002,Hip-hop
-Eminem,Without Me,2002,Hip-hop
-Nelly,Hot in Herre,2002,Hip-hop
-Nelly,Dilemma,2002,Hip-hop
-50 Cent,In da Club,2003,Hip-hop
-50 Cent,P.I.M.P.,2003,Hip-hop
-JAY-Z,99 Problems,2003,Hip-hop
-OutKast,Hey Ya!,2003,Hip-hop
-Eminem,Mockingbird,2004,Hip-hop
-Snoop Dogg,Drop It Like It's Hot,2004,Hip-hop
-50 Cent,Candy Shop,2005,Hip-hop
-Kanye West,Gold Digger,2005,Hip-hop
-Flo Rida,Low,2007,Hip-hop
-Kanye West,Stronger,2007,Hip-hop
-Kanye West,Heartless,2008,Hip-hop
-Lil Wayne,Lollipop,2008,Hip-hop
-JAY-Z,Empire State of Mind,2009,Hip-hop
-Eminem,Love the Way You Lie,2010,Hip-hop
-Nicki Minaj,Super Bass,2010,Hip-hop
-Wiz Khalifa,Black and Yellow,2010,Hip-hop
-Macklemore & Ryan Lewis,Can't Hold Us,2011,Hip-hop
-Kendrick Lamar,Swimming Pools (Drank),2012,Hip-hop
-Macklemore & Ryan Lewis,Thrift Shop,2012,Hip-hop
-Nicki Minaj,Starships,2012,Hip-hop
-Drake,Started From the Bottom,2013,Hip-hop
-AKA,All Eyes on Me,2014,Hip-hop
-K.O,Caracara,2014,Hip-hop
-Drake,Hotline Bling,2015,Hip-hop
-Kendrick Lamar,Alright,2015,Hip-hop
-Wiz Khalifa,See You Again,2015,Hip-hop
-Drake,One Dance,2016,Hip-hop
-Kwesta,Ngud',2016,Hip-hop
-Travis Scott,goosebumps,2016,Hip-hop
-Kendrick Lamar,HUMBLE.,2017,Hip-hop
-Post Malone,rockstar,2017,Hip-hop
-AKA,Fela In Versace,2018,Hip-hop
-Childish Gambino,This Is America,2018,Hip-hop
-Drake,God's Plan,2018,Hip-hop
-Post Malone & Swae Lee,Sunflower (Spider-Man: Into the Spider-Verse),2018,Hip-hop
-Travis Scott,SICKO MODE,2018,Hip-hop
-Post Malone,Circles,2019,Hip-hop
-Lil Nas X,MONTERO (Call Me By Your Name),2021,Hip-hop
-Lil Nas X,INDUSTRY BABY,2021,Hip-hop
-Doja Cat,Paint The Town Red,2023,Hip-hop
-Kendrick Lamar,Not Like Us,2024,Hip-hop
-Luther Vandross,Never Too Much,1981,R&B
-Marvin Gaye,Sexual Healing,1982,R&B
-Sade,Smooth Operator,1984,R&B
-Whitney Houston,How Will I Know,1985,R&B
-Whitney Houston,Greatest Love of All,1985,R&B
-Bobby Brown,My Prerogative,1988,R&B
-Boyz II Men,End of the Road,1992,R&B
-Sade,No Ordinary Love,1992,R&B
-Whitney Houston,I Will Always Love You,1992,R&B
-Janet Jackson,That's the Way Love Goes,1993,R&B
-Mariah Carey,Hero,1993,R&B
-Boyz II Men,I'll Make Love to You,1994,R&B
-Seal,Kiss from a Rose,1994,R&B
-TLC,Waterfalls,1994,R&B
-TLC,Creep,1994,R&B
-Mariah Carey,Fantasy,1995,R&B
-Mariah Carey,Always Be My Baby,1995,R&B
-Montell Jordan,This Is How We Do It,1995,R&B
-Blackstreet,No Diggity,1996,R&B
-En Vogue,Don't Let Go (Love),1996,R&B
-Ginuwine,Pony,1996,R&B
-Mark Morrison,Return of the Mack,1996,R&B
-Toni Braxton,Un-Break My Heart,1996,R&B
-Aaliyah,Are You That Somebody,1998,R&B
-Brandy & Monica,The Boy Is Mine,1998,R&B
-Lauryn Hill,Doo Wop (That Thing),1998,R&B
-Whitney Houston,It's Not Right But It's Okay,1998,R&B
-Brian McKnight,Back At One,1999,R&B
-Destiny's Child,Say My Name,1999,R&B
-Destiny's Child,"Bills, Bills, Bills",1999,R&B
-TLC,No Scrubs,1999,R&B
-Aaliyah,Try Again,2000,R&B
-Craig David,7 Days,2000,R&B
-Alicia Keys,Fallin',2001,R&B
-Destiny's Child,Survivor,2001,R&B
-Destiny's Child,Bootylicious,2001,R&B
-Janet Jackson,All for You,2001,R&B
-Mary J. Blige,Family Affair,2001,R&B
-USHER,U Got It Bad,2001,R&B
-Ashanti,Foolish,2002,R&B
-Alicia Keys,If I Ain't Got You,2003,R&B
-Beyoncé,Crazy in Love,2003,R&B
-Akon,Lonely,2004,R&B
-Ciara,Goodies,2004,R&B
-Ciara,"1, 2 Step",2004,R&B
-USHER,Yeah!,2004,R&B
-USHER,Burn,2004,R&B
-Chris Brown,Run It!,2005,R&B
-Mariah Carey,We Belong Together,2005,R&B
-Mary J. Blige,Be Without You,2005,R&B
-Ne-Yo,So Sick,2005,R&B
-Akon,Smack That,2006,R&B
-Beyoncé,Irreplaceable,2006,R&B
-Alicia Keys,No One,2007,R&B
-Chris Brown,With You,2007,R&B
-Ne-Yo,Because of You,2007,R&B
-Rihanna,Umbrella,2007,R&B
-Sean Kingston,Beautiful Girls,2007,R&B
-Beyoncé,Halo,2008,R&B
-Beyoncé,Single Ladies (Put a Ring on It),2008,R&B
-Ne-Yo,Miss Independent,2008,R&B
-Jason Derulo,Whatcha Say,2009,R&B
-Beyoncé,Love On Top,2011,R&B
-Alicia Keys,Girl on Fire,2012,R&B
-Frank Ocean,Thinkin Bout You,2012,R&B
-Miguel,Adorn,2012,R&B
-Beyoncé,Drunk in Love,2013,R&B
-John Legend,All of Me,2013,R&B
-The Weeknd,Earned It,2014,R&B
-The Weeknd,The Hills,2015,R&B
-Bruno Mars,That's What I Like,2016,R&B
-Khalid,Location,2016,R&B
-Rihanna,Work,2016,R&B
-The Weeknd,Starboy,2016,R&B
-Daniel Caesar,Best Part,2017,R&B
-Khalid,Young Dumb & Broke,2017,R&B
-SZA,Good Days,2020,R&B
-"Bruno Mars, Anderson .Paak & Silk Sonic",Leave the Door Open,2021,R&B
-SZA,Kill Bill,2022,R&B
-SZA,Snooze,2022,R&B
-Sam Cooke,Wonderful World,1960,Soul & Funk
-Ben E. King,Stand By Me,1961,Soul & Funk
-Sam Cooke,A Change Is Gonna Come,1964,Soul & Funk
-The Supremes,Baby Love,1964,Soul & Funk
-The Temptations,My Girl,1964,Soul & Funk
-Four Tops,"I Can't Help Myself (Sugar Pie, Honey Bunch)",1965,Soul & Funk
-James Brown,I Got You (I Feel Good),1965,Soul & Funk
-The Supremes,Stop! In the Name of Love,1965,Soul & Funk
-Four Tops,Reach Out I'll Be There,1966,Soul & Funk
-James Brown,It's a Man's Man's Man's World,1966,Soul & Funk
-Percy Sledge,When a Man Loves a Woman,1966,Soul & Funk
-The Supremes,You Can't Hurry Love,1966,Soul & Funk
-Aretha Franklin,Respect,1967,Soul & Funk
-Marvin Gaye & Tammi Terrell,Ain't No Mountain High Enough,1967,Soul & Funk
-Aretha Franklin,Think,1968,Soul & Funk
-Aretha Franklin,I Say a Little Prayer,1968,Soul & Funk
-Dusty Springfield,Son of a Preacher Man,1968,Soul & Funk
-Marvin Gaye,I Heard It Through the Grapevine,1968,Soul & Funk
-Otis Redding,(Sittin' On) The Dock of the Bay,1968,Soul & Funk
-The Jackson 5,I Want You Back,1969,Soul & Funk
-Curtis Mayfield,Move On Up,1970,Soul & Funk
-James Brown,Get Up (I Feel Like Being A) Sex Machine,1970,Soul & Funk
-Stevie Wonder,"Signed, Sealed, Delivered (I'm Yours)",1970,Soul & Funk
-The Jackson 5,ABC,1970,Soul & Funk
-The Jackson 5,I'll Be There,1970,Soul & Funk
-Al Green,Let's Stay Together,1971,Soul & Funk
-Bill Withers,Ain't No Sunshine,1971,Soul & Funk
-Marvin Gaye,What's Going On,1971,Soul & Funk
-Bill Withers,Lean on Me,1972,Soul & Funk
-Stevie Wonder,Superstition,1972,Soul & Funk
-The O'Jays,Love Train,1972,Soul & Funk
-The Temptations,Papa Was a Rollin' Stone,1972,Soul & Funk
-Kool & The Gang,Jungle Boogie,1973,Soul & Funk
-Marvin Gaye,Let's Get It On,1973,Soul & Funk
-Roberta Flack,Killing Me Softly With His Song,1973,Soul & Funk
-Barry White,"Can't Get Enough of Your Love, Babe",1974,Soul & Funk
-Barry White,"You're the First, the Last, My Everything",1974,Soul & Funk
-"Earth, Wind & Fire",Shining Star,1975,Soul & Funk
-War,Low Rider,1975,Soul & Funk
-Stevie Wonder,Isn't She Lovely,1976,Soul & Funk
-Stevie Wonder,Sir Duke,1976,Soul & Funk
-Wild Cherry,Play That Funky Music,1976,Soul & Funk
-Bill Withers,Lovely Day,1977,Soul & Funk
-Commodores,Easy,1977,Soul & Funk
-Commodores,Brick House,1977,Soul & Funk
-Kool & The Gang,Ladies' Night,1979,Soul & Funk
-"Earth, Wind & Fire",Let's Groove,1981,Soul & Funk
-Kool & The Gang,Get Down On It,1981,Soul & Funk
-Rick James,Super Freak,1981,Soul & Funk
-Prince,1999,1982,Soul & Funk
-Chaka Khan,I Feel for You,1984,Soul & Funk
-Prince,When Doves Cry,1984,Soul & Funk
-Prince,Purple Rain,1984,Soul & Funk
-Stevie Wonder,I Just Called to Say I Love You,1984,Soul & Funk
-Cameo,Word Up!,1986,Soul & Funk
-Prince,Kiss,1986,Soul & Funk
-Amy Winehouse,Rehab,2006,Soul & Funk
-Amy Winehouse,Back to Black,2006,Soul & Funk
-Duffy,Mercy,2008,Soul & Funk
-Aloe Blacc,I Need a Dollar,2010,Soul & Funk
-Carl Douglas,Kung Fu Fighting,1974,Disco
-George McCrae,Rock Your Baby,1974,Disco
-KC and the Sunshine Band,Get Down Tonight,1975,Disco
-KC and the Sunshine Band,That's the Way (I Like It),1975,Disco
-KC and the Sunshine Band,Boogie Shoes,1975,Disco
-Bee Gees,You Should Be Dancing,1976,Disco
-Boney M.,Daddy Cool,1976,Disco
-Boney M.,Sunny,1976,Disco
-Candi Staton,Young Hearts Run Free,1976,Disco
-Diana Ross,Love Hangover,1976,Disco
-The Trammps,Disco Inferno,1976,Disco
-Thelma Houston,Don't Leave Me This Way,1976,Disco
-Baccara,"Yes Sir, I Can Boogie",1977,Disco
-Bee Gees,Stayin' Alive,1977,Disco
-Bee Gees,Night Fever,1977,Disco
-Bee Gees,How Deep Is Your Love,1977,Disco
-Boney M.,Ma Baker,1977,Disco
-Donna Summer,I Feel Love,1977,Disco
-A Taste of Honey,Boogie Oogie Oogie,1978,Disco
-Boney M.,Rasputin,1978,Disco
-Boney M.,Rivers of Babylon,1978,Disco
-Cheryl Lynn,Got to Be Real,1978,Disco
-Chic,Le Freak,1978,Disco
-Donna Summer,Last Dance,1978,Disco
-"Earth, Wind & Fire",September,1978,Disco
-Gloria Gaynor,I Will Survive,1978,Disco
-Sylvester,You Make Me Feel (Mighty Real),1978,Disco
-The Jacksons,Blame It on the Boogie,1978,Disco
-Village People,Y.M.C.A.,1978,Disco
-Village People,Macho Man,1978,Disco
-ABBA,Gimme! Gimme! Gimme! (A Man After Midnight),1979,Disco
-ABBA,Voulez-Vous,1979,Disco
-Anita Ward,Ring My Bell,1979,Disco
-Bee Gees,Tragedy,1979,Disco
-Chic,Good Times,1979,Disco
-Donna Summer,Hot Stuff,1979,Disco
-Donna Summer,Bad Girls,1979,Disco
-"Earth, Wind & Fire",Boogie Wonderland,1979,Disco
-Eruption,One Way Ticket,1979,Disco
-"Lipps, Inc.",Funkytown,1979,Disco
-McFadden & Whitehead,Ain't No Stoppin' Us Now,1979,Disco
-Michael Jackson,Don't Stop 'Til You Get Enough,1979,Disco
-Michael Jackson,Rock with You,1979,Disco
-Sister Sledge,We Are Family,1979,Disco
-Village People,In the Navy,1979,Disco
-ABBA,Super Trouper,1980,Disco
-ABBA,Lay All Your Love On Me,1980,Disco
-Diana Ross,Upside Down,1980,Disco
-Diana Ross,I'm Coming Out,1980,Disco
-Irene Cara,Fame,1980,Disco
-Kool & The Gang,Celebration,1980,Disco
-The Jacksons,Can You Feel It,1980,Disco
-KC and the Sunshine Band,Give It Up,1982,Disco
-The Weather Girls,It's Raining Men,1982,Disco
-Irene Cara,Flashdance...What a Feeling,1983,Disco
-Black Box,Ride on Time,1989,Dance
-Technotronic,Pump Up the Jam,1989,Dance
-C+C Music Factory,Gonna Make You Sweat (Everybody Dance Now),1990,Dance
-Dr. Alban,It's My Life,1992,Dance
-SNAP!,Rhythm Is a Dancer,1992,Dance
-2 Unlimited,No Limit,1993,Dance
-Corona,The Rhythm of the Night,1993,Dance
-Culture Beat,Mr. Vain,1993,Dance
-Haddaway,What Is Love,1993,Dance
-Rednex,Cotton Eye Joe,1994,Dance
-Faithless,Insomnia,1995,Dance
-La Bouche,Be My Lover,1995,Dance
-Robert Miles,Children,1995,Dance
-Gala,Freed from Desire,1996,Dance
-The Prodigy,Firestarter,1996,Dance
-The Prodigy,Breathe,1996,Dance
-Daft Punk,Around the World,1997,Dance
-ATB,9 PM (Till I Come),1998,Dance
-Cher,Believe,1998,Dance
-Fatboy Slim,Praise You,1998,Dance
-Fatboy Slim,The Rockafeller Skank,1998,Dance
-Stardust,Music Sounds Better with You,1998,Dance
-Vengaboys,We Like to Party! (The Vengabus),1998,Dance
-Alice Deejay,Better Off Alone,1999,Dance
-Darude,Sandstorm,1999,Dance
-The Chemical Brothers,Hey Boy Hey Girl,1999,Dance
-Daft Punk,One More Time,2000,Dance
-Modjo,Lady (Hear Me Tonight),2000,Dance
-Daft Punk,"Harder, Better, Faster, Stronger",2001,Dance
-Sophie Ellis-Bextor,Murder On the Dancefloor,2001,Dance
-Benny Benassi,Satisfaction,2002,Dance
-O-Zone,Dragostea Din Tei,2003,Dance
-Eric Prydz,Call on Me,2004,Dance
-The Chemical Brothers,Galvanize,2004,Dance
-Cascada,Everytime We Touch,2005,Dance
-David Guetta,When Love Takes Over,2009,Dance
-Kesha,TiK ToK,2009,Dance
-Robyn,Dancing On My Own,2010,Dance
-Taio Cruz,Dynamite,2010,Dance
-Avicii,Levels,2011,Dance
-Calvin Harris,Feel So Close,2011,Dance
-David Guetta,Titanium,2011,Dance
-LMFAO,Party Rock Anthem,2011,Dance
-Pitbull,Give Me Everything,2011,Dance
-Rihanna,We Found Love,2011,Dance
-Swedish House Mafia,Don't You Worry Child,2012,Dance
-Zedd,Clarity,2012,Dance
-Avicii,Wake Me Up,2013,Dance
-Avicii,Hey Brother,2013,Dance
-Daft Punk,Get Lucky,2013,Dance
-Martin Garrix,Animals,2013,Dance
-Pitbull,Timber,2013,Dance
-Avicii,The Nights,2014,Dance
-Calvin Harris,Summer,2014,Dance
-Clean Bandit,Rather Be,2014,Dance
-Kygo,Firestone,2014,Dance
-Alan Walker,Faded,2015,Dance
-Avicii,Waiting for Love,2015,Dance
-Major Lazer & DJ Snake,Lean On,2015,Dance
-Calvin Harris,This Is What You Came For,2016,Dance
-Clean Bandit,Rockabye,2016,Dance
-The Chainsmokers,Don't Let Me Down,2016,Dance
-The Chainsmokers,Closer,2016,Dance
-The Chainsmokers & Coldplay,Something Just Like This,2017,Dance
-Calvin Harris & Dua Lipa,One Kiss,2018,Dance
-Marshmello & Bastille,Happier,2018,Dance
-Tiësto,The Business,2020,Dance
-David Guetta & Bebe Rexha,I'm Good (Blue),2022,Dance
-Marshall Jefferson,Move Your Body,1986,House
-Inner City,Good Life,1988,House
-CeCe Peniston,Finally,1991,House
-Crystal Waters,Gypsy Woman (She's Homeless),1991,House
-Robin S.,Show Me Love,1993,House
-Ultra Naté,Free,1997,House
-Armand Van Helden,You Don't Know Me,1998,House
-Spiller,Groovejet (If This Ain't Love),2000,House
-Roger Sanchez,Another Chance,2001,House
-The Shapeshifters,Lola's Theme,2004,House
-Bob Sinclar,Love Generation,2005,House
-Bob Sinclar,"World, Hold On",2006,House
-Eric Prydz,Pjanoo,2008,House
-Liquideep,Fairytale,2008,House
-Black Coffee,Turn Me On,2009,House
-Black Coffee,Superman,2009,House
-Mi Casa,These Streets,2011,House
-Disclosure,Latch,2012,House
-Disclosure,White Noise,2013,House
-Duke Dumont,Need U (100%),2013,House
-Mafikizolo,Khona,2013,House
-Mi Casa,Jika,2013,House
-Duke Dumont,I Got U,2014,House
-Route 94,My Love,2014,House
-Black Coffee,We Dance Again,2015,House
-Duke Dumont,Ocean Drive,2015,House
-Robin Schulz,Sugar,2015,House
-CamelPhat & Elderbrook,Cola,2017,House
-Sun-El Musician,Akanamali,2017,House
-Black Coffee & David Guetta,Drive,2018,House
-FISHER,Losing It,2018,House
-Prince Kaybee,Club Controller,2018,House
-Sun-El Musician,Sonini,2018,House
-MEDUZA,Piece Of Your Heart,2019,House
-Master KG,Jerusalema,2019,House
-Prince Kaybee,Gugulethu,2019,House
-Prince Kaybee,Fetch Your Life,2019,House
-Johnny Cash,I Walk the Line,1956,Country
-Patsy Cline,Crazy,1961,Country
-Johnny Cash,Ring of Fire,1963,Country
-Glen Campbell,Wichita Lineman,1968,Country
-Tammy Wynette,Stand By Your Man,1968,Country
-John Denver,"Take Me Home, Country Roads",1971,Country
-Dolly Parton,Jolene,1973,Country
-Dolly Parton,I Will Always Love You,1974,Country
-John Denver,Annie's Song,1974,Country
-Don Williams,You're My Best Friend,1975,Country
-Glen Campbell,Rhinestone Cowboy,1975,Country
-Kenny Rogers,Lucille,1976,Country
-Kenny Rogers,The Gambler,1978,Country
-Kenny Rogers,Coward of the County,1979,Country
-The Charlie Daniels Band,The Devil Went Down to Georgia,1979,Country
-Dolly Parton,9 to 5,1980,Country
-Don Williams,I Believe in You,1980,Country
-Willie Nelson,On the Road Again,1980,Country
-Willie Nelson,Always On My Mind,1982,Country
-Kenny Rogers & Dolly Parton,Islands in the Stream,1983,Country
-Randy Travis,"Forever and Ever, Amen",1987,Country
-Brooks & Dunn,Boot Scootin' Boogie,1991,Country
-Alan Jackson,Chattahoochee,1992,Country
-Billy Ray Cyrus,Achy Breaky Heart,1992,Country
-LeAnn Rimes,How Do I Live,1997,Country
-Shania Twain,You're Still the One,1997,Country
-Shania Twain,Man! I Feel Like a Woman!,1997,Country
-Shania Twain,That Don't Impress Me Much,1997,Country
-Faith Hill,This Kiss,1998,Country
-Faith Hill,Breathe,1999,Country
-Lonestar,Amazed,1999,Country
-LeAnn Rimes,Can't Fight the Moonlight,2000,Country
-Johnny Cash,Hurt,2002,Country
-Tim McGraw,Live Like You Were Dying,2004,Country
-Carrie Underwood,Before He Cheats,2005,Country
-Rascal Flatts,What Hurts the Most,2006,Country
-Rascal Flatts,Life Is a Highway,2006,Country
-Lady A,Need You Now,2009,Country
-Florida Georgia Line,Cruise,2012,Country
-Darius Rucker,Wagon Wheel,2013,Country
-Chris Stapleton,Tennessee Whiskey,2015,Country
-Dan + Shay,Tequila,2018,Country
-Lil Nas X,Old Town Road,2018,Country
-Morgan Wallen,Whiskey Glasses,2018,Country
-Zach Bryan,Something in the Orange,2022,Country
-Luke Combs,Fast Car,2023,Country
-Morgan Wallen,Last Night,2023,Country
-Shaboozey,A Bar Song (Tipsy),2024,Country
-"Nat ""King"" Cole",Unforgettable,1951,Jazz
-Dean Martin,That's Amore,1953,Jazz
-Dean Martin,Sway,1954,Jazz
-Ella Fitzgerald & Louis Armstrong,Cheek to Cheek,1956,Jazz
-Frank Sinatra,I've Got You Under My Skin,1956,Jazz
-Ella Fitzgerald & Louis Armstrong,Summertime,1957,Jazz
-Peggy Lee,Fever,1958,Jazz
-Bobby Darin,Mack the Knife,1959,Jazz
-Bobby Darin,Beyond the Sea,1959,Jazz
-Miles Davis,So What,1959,Jazz
-The Dave Brubeck Quartet,Take Five,1959,Jazz
-Dean Martin,Ain't That a Kick In the Head,1960,Jazz
-John Coltrane,My Favorite Things,1961,Jazz
-Tony Bennett,I Left My Heart in San Francisco,1962,Jazz
-Frank Sinatra,Fly Me to the Moon,1964,Jazz
-Herbie Hancock,Cantaloupe Island,1964,Jazz
-"Nat ""King"" Cole",L-O-V-E,1964,Jazz
-Nina Simone,Feeling Good,1965,Jazz
-Nina Simone,Sinnerman,1965,Jazz
-Nina Simone,I Put a Spell on You,1965,Jazz
-Frank Sinatra,Strangers in the Night,1966,Jazz
-Louis Armstrong,What a Wonderful World,1967,Jazz
-Miriam Makeba,Pata Pata,1967,Jazz
-Hugh Masekela,Grazing in the Grass,1968,Jazz
-Frank Sinatra,My Way,1969,Jazz
-George Benson,Give Me the Night,1980,Jazz
-Kenny G,Songbird,1986,Jazz
-Bobby McFerrin,Don't Worry Be Happy,1988,Jazz
-Diana Krall,The Look of Love,2001,Jazz
-Norah Jones,Don't Know Why,2002,Jazz
-Norah Jones,Sunrise,2004,Jazz
-Michael Bublé,Home,2005,Jazz
-Michael Bublé,Everything,2007,Jazz
-Michael Bublé,Haven't Met You Yet,2009,Jazz
-Gregory Porter,Liquid Spirit,2013,Jazz
-Laufey,From The Start,2023,Jazz
-Muddy Waters,Mannish Boy,1955,Blues
-Howlin' Wolf,Smokestack Lightnin',1956,Blues
-Screamin' Jay Hawkins,I Put a Spell On You,1956,Blues
-Ray Charles,What'd I Say,1959,Blues
-Etta James,At Last,1960,Blues
-Ray Charles,Georgia on My Mind,1960,Blues
-Ray Charles,Hit the Road Jack,1961,Blues
-Etta James,Something's Got a Hold On Me,1962,Blues
-John Lee Hooker,Boom Boom,1962,Blues
-The Animals,The House of the Rising Sun,1964,Blues
-Albert King,Born Under a Bad Sign,1967,Blues
-Cream,Sunshine of Your Love,1967,Blues
-Etta James,I'd Rather Go Blind,1967,Blues
-Canned Heat,On the Road Again,1968,Blues
-B.B. King,The Thrill Is Gone,1969,Blues
-Derek & The Dominos,Layla,1970,Blues
-Janis Joplin,Me and Bobby McGee,1971,Blues
-Janis Joplin,Mercedes Benz,1971,Blues
-ZZ Top,La Grange,1973,Blues
-Eric Clapton,Cocaine,1977,Blues
-Eric Clapton,Wonderful Tonight,1977,Blues
-George Thorogood & The Destroyers,Bad to the Bone,1982,Blues
-Stevie Ray Vaughan & Double Trouble,Pride and Joy,1983,Blues
-Stevie Ray Vaughan & Double Trouble,Texas Flood,1983,Blues
-ZZ Top,Gimme All Your Lovin',1983,Blues
-ZZ Top,Sharp Dressed Man,1983,Blues
-Chris Rea,On the Beach,1986,Blues
-Tracy Chapman,Fast Car,1988,Blues
-Gary Moore,Still Got the Blues,1990,Blues
-Bonnie Raitt,I Can't Make You Love Me,1991,Blues
-Eric Clapton,Tears in Heaven,1992,Blues
-Tracy Chapman,Give Me One Reason,1995,Blues
-The Black Keys,Lonely Boy,2011,Blues
-The Black Keys,Gold on the Ceiling,2011,Blues
-Desmond Dekker,Israelites,1968,Reggae
-Toots & The Maytals,Pressure Drop,1969,Reggae
-Jimmy Cliff,The Harder They Come,1972,Reggae
-The Wailers,I Shot the Sheriff,1973,Reggae
-The Wailers,"Get Up, Stand Up",1973,Reggae
-Peter Tosh,Legalize It,1976,Reggae
-Bob Marley & The Wailers,Three Little Birds,1977,Reggae
-Bob Marley & The Wailers,Jamming,1977,Reggae
-10cc,Dreadlock Holiday,1978,Reggae
-Bob Marley & The Wailers,Is This Love,1978,Reggae
-Bob Marley & The Wailers,Redemption Song,1980,Reggae
-Bob Marley & The Wailers,Could You Be Loved,1980,Reggae
-Eddy Grant,Electric Avenue,1982,Reggae
-Musical Youth,Pass the Dutchie,1982,Reggae
-Bob Marley & The Wailers,Buffalo Soldier,1983,Reggae
-UB40,Red Red Wine,1983,Reggae
-Inner Circle,Bad Boys,1987,Reggae
-Lucky Dube,Slave,1987,Reggae
-Eddy Grant,Gimme Hope Jo'anna,1988,Reggae
-Lucky Dube,Together as One,1988,Reggae
-Lucky Dube,Prisoner,1989,Reggae
-Lucky Dube,Remember Me,1989,Reggae
-UB40,Kingston Town,1989,Reggae
-Maxi Priest,Close to You,1990,Reggae
-Inner Circle,Sweat (A La La La La Long),1992,Reggae
-Jimmy Cliff,I Can See Clearly Now,1993,Reggae
-Shaggy,Oh Carolina,1993,Reggae
-UB40,(I Can't Help) Falling in Love With You,1993,Reggae
-Big Mountain,"Baby, I Love Your Way",1994,Reggae
-Dawn Penn,"You Don't Love Me (No, No, No)",1994,Reggae
-Ini Kamoze,Here Comes the Hotstepper,1994,Reggae
-Shaggy,Boombastic,1995,Reggae
-Shaggy,It Wasn't Me,2000,Reggae
-Shaggy,Angel,2000,Reggae
-Sean Paul,Get Busy,2002,Reggae
-Wayne Wonder,No Letting Go,2002,Reggae
-"Damian ""Jr. Gong"" Marley",Welcome to Jamrock,2005,Reggae
-Sean Paul,Temperature,2005,Reggae
-MAGIC!,Rude,2013,Reggae
-Santana,Black Magic Woman,1970,Latin
-Santana,Oye Como Va,1970,Latin
-Miami Sound Machine,Conga,1985,Latin
-Gipsy Kings,Bamboléo,1987,Latin
-Los Lobos,La Bamba,1987,Latin
-Gipsy Kings,Volare,1989,Latin
-Kaoma,Lambada,1989,Latin
-Ricky Martin,Maria,1995,Latin
-Buena Vista Social Club,Chan Chan,1997,Latin
-Enrique Iglesias,Bailamos,1999,Latin
-Jennifer Lopez,Let's Get Loud,1999,Latin
-Lou Bega,Mambo No. 5 (A Little Bit Of...),1999,Latin
-Ricky Martin,Livin' la Vida Loca,1999,Latin
-Santana,Smooth,1999,Latin
-Santana,Maria Maria,1999,Latin
-Enrique Iglesias,Hero,2001,Latin
-Shakira,"Whenever, Wherever",2001,Latin
-Daddy Yankee,Gasolina,2004,Latin
-Juanes,La Camisa Negra,2004,Latin
-Shakira,La Tortura,2005,Latin
-Lucenzo,Danza Kuduro,2010,Latin
-Shakira,Waka Waka (This Time for Africa),2010,Latin
-Jennifer Lopez,On the Floor,2011,Latin
-Michel Teló,Ai Se Eu Te Pego,2011,Latin
-Marc Anthony,Vivir Mi Vida,2013,Latin
-Nicky Jam & Enrique Iglesias,El Perdón,2015,Latin
-J Balvin & Willy William,Mi Gente,2017,Latin
-Luis Fonsi & Daddy Yankee,Despacito,2017,Latin
-Daddy Yankee,Dura,2018,Latin
-Shawn Mendes & Camila Cabello,Señorita,2019,Latin
-Maluma,Hawái,2020,Latin
-KAROL G,PROVENZA,2022,Latin
-Girls' Generation,Gee,2009,K-pop
-Super Junior,"Sorry, Sorry",2009,K-pop
-2NE1,I AM THE BEST,2011,K-pop
-BIGBANG,FANTASTIC BABY,2012,K-pop
-PSY,Gangnam Style,2012,K-pop
-EXO,Growl,2013,K-pop
-PSY,Gentleman,2013,K-pop
-BIGBANG,BANG BANG BANG,2015,K-pop
-BLACKPINK,BOOMBAYAH,2016,K-pop
-BTS,Blood Sweat & Tears,2016,K-pop
-TWICE,CHEER UP,2016,K-pop
-TWICE,TT,2016,K-pop
-BTS,Spring Day,2017,K-pop
-BTS,DNA,2017,K-pop
-BLACKPINK,DDU-DU DDU-DU,2018,K-pop
-BTS,FAKE LOVE,2018,K-pop
-BTS,IDOL,2018,K-pop
-EXO,Love Shot,2018,K-pop
-TWICE,What is Love?,2018,K-pop
-BLACKPINK,Kill This Love,2019,K-pop
-BTS,Boy With Luv,2019,K-pop
-TWICE,FANCY,2019,K-pop
-BLACKPINK,How You Like That,2020,K-pop
-BTS,Dynamite,2020,K-pop
-Stray Kids,God's Menu,2020,K-pop
-BTS,Butter,2021,K-pop
-aespa,Next Level,2021,K-pop
-BLACKPINK,Pink Venom,2022,K-pop
-IVE,LOVE DIVE,2022,K-pop
-LE SSERAFIM,ANTIFRAGILE,2022,K-pop
-NewJeans,Hype Boy,2022,K-pop
-NewJeans,Ditto,2022,K-pop
-i-dle,TOMBOY,2022,K-pop
-FIFTY FIFTY,Cupid,2023,K-pop
-Jung Kook,Seven,2023,K-pop
-Jung Kook,Standing Next to You,2023,K-pop
-NewJeans,Super Shy,2023,K-pop
-Stray Kids,S-Class,2023,K-pop
-i-dle,Queencard,2023,K-pop
-Jimin,Who,2024,K-pop
-ROSÉ & Bruno Mars,APT.,2024,K-pop
-aespa,Supernova,2024,K-pop
-Fela Kuti,Zombie,1976,Afrobeats
-Angélique Kidjo,Agolo,1994,Afrobeats
-Magic System,1er Gaou,1999,Afrobeats
-2Baba,African Queen,2004,Afrobeats
-P-Square,Do Me,2007,Afrobeats
-D'banj,Oliver Twist,2012,Afrobeats
-P-Square,Personally,2013,Afrobeats
-Yemi Alade,Johnny,2013,Afrobeats
-Kizz Daniel,Woju,2014,Afrobeats
-Wizkid,Ojuelegba,2014,Afrobeats
-Mr Eazi,Leg Over,2016,Afrobeats
-Tekno,Pana,2016,Afrobeats
-Davido,If,2017,Afrobeats
-Davido,Fall,2017,Afrobeats
-Burna Boy,Anybody,2019,Afrobeats
-Fireboy DML,Jealous,2019,Afrobeats
-Joeboy,Baby,2019,Afrobeats
-Rema,Dumebi,2019,Afrobeats
-Davido,Fem,2020,Afrobeats
-Omah Lay,Godly,2020,Afrobeats
-Tems,Free Mind,2020,Afrobeats
-Wizkid,Essence,2020,Afrobeats
-Fireboy DML,Peru,2021,Afrobeats
-Joeboy,Sip (Alcohol),2021,Afrobeats
-Asake,Terminator,2022,Afrobeats
-Ayra Starr,Rush,2022,Afrobeats
-Burna Boy,Last Last,2022,Afrobeats
-Kizz Daniel & Tekno,Buga (Lo Lo Lo),2022,Afrobeats
-Libianca,People,2022,Afrobeats
-Omah Lay,soso,2022,Afrobeats
-Oxlade,KU LO SA,2022,Afrobeats
-Rema,Calm Down,2022,Afrobeats
-Asake,Lonely At The Top,2023,Afrobeats
-Burna Boy,City Boys,2023,Afrobeats
-Tems,Me & U,2023,Afrobeats
-Tyla,Water,2023,Afrobeats
-Tems,Love Me JeJe,2024,Afrobeats
-DJ Sumbody,Monate Mpolaye,2018,Amapiano
-DJ Sumbody,Ayepyep,2018,Amapiano
-Samthing Soweto,Akulaleki,2019,Amapiano
-Samthing Soweto,AmaDM,2019,Amapiano
-Sha Sha,Tender Love,2019,Amapiano
-Tyla,Getting Late,2019,Amapiano
-Vigro Deep,Untold Stories,2019,Amapiano
-Boohle,Mama,2020,Amapiano
-DBN Gogo,Khuza Gogo,2020,Amapiano
-De Mthuda,John Wick,2020,Amapiano
-Kabza De Small,Sponono,2020,Amapiano
-Sha Sha,Woza,2020,Amapiano
-Busta 929,Umsebenzi Wethu,2020,Amapiano
-DJ Maphorisa & Tyler ICU,Banyana,2021,Amapiano
-Daliwonga,Abo Mvelo,2021,Amapiano
-"Kabza De Small, DJ Maphorisa & Ami Faku",Abalele,2021,Amapiano
-Kamo Mphela,Nkulunkulu,2021,Amapiano
-Major League DJz,Dinaledi,2020,Amapiano
-Mellow & Sleazy & Felo Le Tee,Bopha,2021,Amapiano
-Musa Keys,Selema (Po Po),2021,Amapiano
-Wanitwa Mos & Master KG,Dali Nguwe,2021,Amapiano
-Pabi Cooper,Isphithiphithi,2021,Amapiano
-Young Stunna,Adiwele,2021,Amapiano
-Kelvin Momo,Amukelani,2021,Amapiano
-Uncle Waffles,Tanzania,2022,Amapiano
-Kamo Mphela,Dalie,2023,Amapiano
-Tyla,Truth or Dare,2023,Amapiano
-Tyler ICU,Mnike,2023,Amapiano
-TitoM & Yuppe,Tshwala Bam,2024,Amapiano
-Tyla,Jump,2024,Amapiano
-Brenda Fassie,Weekend Special,1983,Kwaito
-Yvonne Chaka Chaka,I'm in Love with a DJ,1985,Kwaito
-Yvonne Chaka Chaka,Umqombothi,1988,Kwaito
-Brenda Fassie,Too Late for Mama,1989,Kwaito
-Brenda Fassie,Black President,1990,Kwaito
-Boom Shaka,It's About Time,1993,Kwaito
-Brenda Fassie,Vulindlela,1997,Kwaito
-Brenda Fassie,Memeza,1997,Kwaito
-TKZee,Palafala,1997,Kwaito
-Trompies,Magasman,1997,Kwaito
-Bongo Maffin,Thathisigubhu,1998,Kwaito
-TKZee,Shibobo / The Final Countdown,1998,Kwaito
-TKZee,Dlala Mapantsula,1998,Kwaito
-TKZee,Mambotjie,1998,Kwaito
-Trompies,Sweety Lavo,1998,Kwaito
-Brenda Fassie,Nomakanjani,1999,Kwaito
-Mandoza,Uzoyithola Kanjani?,1999,Kwaito
-TKZee,We Love This Place,1998,Kwaito
-Lebo Mathosa,I Love Music,2000,Kwaito
-Mandoza,Nkalakatha,2000,Kwaito
-Zola,Mdlwembe,2000,Kwaito
-Mapaputsi,Izinja,2001,Kwaito
-Kabelo,Pantsula 4 Life,2002,Kwaito
-Mafikizolo,Ndihamba Nawe,2003,Kwaito
-Mafikizolo,Kwela Kwela,2003,Kwaito
-Malaika,Destiny,2003,Kwaito
-Mzekezeke,Akekh'ugogo,2003,Kwaito
-Brown Dash,Phants' Komthunzi Welanga,2004,Kwaito
-Brown Dash,Vum Vum,2004,Kwaito
-Mafikizolo,Emlanjeni,2004,Kwaito
-Malaika,2 Bob,2004,Kwaito
-Mandoza,Indoda,2004,Kwaito
-Zola,Bhambatha,2004,Kwaito
-Chomee,Jiver Sexy,2006,Kwaito
-Big Nuz,Umlilo,2009,Kwaito
-Professor,Jezebel,2010,Kwaito
-Sonja Herholdt,Ek Verlang Na Jou,1978,Afrikaans
-Anton Goosen,Kruidjie Roer My Nie,1979,Afrikaans
-Laurika Rauch,Kinders van die Wind,1979,Afrikaans
-David Kramer,Royal Hotel,1981,Afrikaans
-Bles Bridges,Ruiter van die Windjie,1982,Afrikaans
-David Kramer,Hak Hom Blokkies,1983,Afrikaans
-Laurika Rauch,Op Blouberg se Strand,1983,Afrikaans
-Coenie de Villiers,Karoonag,1987,Afrikaans
-Johannes Kerkorrel,Hillbrow,1989,Afrikaans
-Johannes Kerkorrel,Sit Dit Af,1989,Afrikaans
-Koos Kombuis,Lisa se Klavier,1989,Afrikaans
-Johannes Kerkorrel,Halala Afrika,1990,Afrikaans
-Koos Kombuis,Johnny Is Nie Dood Nie,1990,Afrikaans
-Laurika Rauch,Stuur Groete aan Mannetjies Roux,1990,Afrikaans
-Valiant Swart,Die Mystic Boer,1996,Afrikaans
-Karen Zoid,Afrikaners is Plesierig,2001,Afrikaans
-Kurt Darren,Meisie Meisie,2001,Afrikaans
-Steve Hofmeyr,Pampoen,2002,Afrikaans
-Juanita du Plessis,Ska-Rumba,2004,Afrikaans
-Karen Zoid,Aeroplane Jane,2004,Afrikaans
-Chris Chameleon,Ek Herhaal Jou,2005,Afrikaans
-Robbie Wessels,Leeuloop,2005,Afrikaans
-Theuns Jordaan,Tjailatyd,2005,Afrikaans
-Theuns Jordaan,Beautiful in Beaufort-Wes,2001,Afrikaans
-Bok van Blerk,De la Rey,2006,Afrikaans
-Fokofpolisiekar,Antibiotika,2008,Afrikaans
-Lianie May,Boeremeisie,2007,Afrikaans
-Kurt Darren,Kaptein,2008,Afrikaans
-Bok van Blerk,Die Kaplyn,2009,Afrikaans
-Bok van Blerk,Tyd om te Trek,2009,Afrikaans
-Die Heuwels Fantasties,Noorderlig,2009,Afrikaans
-Die Heuwels Fantasties,Vinger Alleen,2009,Afrikaans
-Jack Parow,Cooler as Ekke,2009,Afrikaans
-Kurt Darren,Loslappie,2009,Afrikaans
-Theuns Jordaan,Sonvanger,2001,Afrikaans
-Snotkop,Parapapa,2009,Afrikaans
-Jack Parow,Dans Dans Dans,2011,Afrikaans
-Spoegwolf,Lenie Blou,2012,Afrikaans
-Francois van Coke & Karen Zoid,Toe Vind Ek Jou,2015,Afrikaans
-Fokofpolisiekar,Komma,2017,Afrikaans
-Jo Black,Skepe,2016,Afrikaans
-The Edwin Hawkins Singers,Oh Happy Day,1968,Gospel
-Don Moen,God Will Make a Way,1990,Gospel
-CeCe Winans,Alabaster Box,1999,Gospel
-Yolanda Adams,Open My Heart,1999,Gospel
-Donnie McClurkin,We Fall Down,2000,Gospel
-Mary Mary,Shackles (Praise You),2000,Gospel
-MercyMe,I Can Only Imagine,2001,Gospel
-Michael W. Smith,Above All,2001,Gospel
-Rebecca Malope,Umoya Wam,1997,Gospel
-Casting Crowns,Who Am I,2003,Gospel
-Chris Tomlin,How Great Is Our God,2004,Gospel
-Don Moen,Thank You Lord,2004,Gospel
-Joyous Celebration,Tambira Jehova,2004,Gospel
-Kirk Franklin,Imagine Me,2005,Gospel
-Hillsong Worship,Mighty to Save,2006,Gospel
-Marvin Sapp,Never Would Have Made It,2007,Gospel
-Kirk Franklin,I Smile,2011,Gospel
-Matt Redman,"10,000 Reasons (Bless the Lord)",2011,Gospel
-Tamela Mann,Take Me to the King,2012,Gospel
-Hillsong UNITED,Oceans (Where Feet May Fail),2013,Gospel
-Tasha Cobbs Leonard,Break Every Chain,2013,Gospel
-Nathaniel Bassey,Imela,2014,Gospel
-Chris Tomlin,Good Good Father,2015,Gospel
-Sinach,Way Maker,2015,Gospel
-Travis Greene,Intentional,2015,Gospel
-Travis Greene,Made a Way,2015,Gospel
-Hillsong Worship,What a Beautiful Name,2016,Gospel
-Cory Asbury,Reckless Love,2017,Gospel
-Lauren Daigle,You Say,2018,Gospel
-Hillsong Worship,King of Kings,2019,Gospel
-Kirk Franklin,Love Theory,2019,Gospel
-Brandon Lake,Gratitude,2020,Gospel
-Elevation Worship,Graves Into Gardens,2020,Gospel
-CeCe Winans,Believe For It,2021,Gospel
-Elevation Worship & Maverick City Music,Jireh,2021,Gospel
+artist,title,year,genre,appleId
+Elton John,Your Song,1970,Pop,
+Elton John,Tiny Dancer,1971,Pop,
+Billy Joel,Piano Man,1973,Pop,
+ABBA,Waterloo,1974,Pop,
+ABBA,Mamma Mia,1975,Pop,
+ABBA,Dancing Queen,1976,Pop,
+ABBA,Fernando,1976,Pop,
+ABBA,The Winner Takes It All,1980,Pop,
+Phil Collins,In the Air Tonight,1981,Pop,
+Duran Duran,Hungry Like the Wolf,1982,Pop,
+Juluka,Scatterlings of Africa,1982,Pop,
+Michael Jackson,Billie Jean,1982,Pop,
+Michael Jackson,Beat It,1982,Pop,
+Michael Jackson,Thriller,1982,Pop,
+Toto,Africa,1982,Pop,
+Billy Joel,Uptown Girl,1983,Pop,
+Bonnie Tyler,Total Eclipse of the Heart,1983,Pop,
+Culture Club,Karma Chameleon,1983,Pop,
+Cyndi Lauper,Girls Just Want to Have Fun,1983,Pop,
+Elton John,I'm Still Standing,1983,Pop,
+Eurythmics,Sweet Dreams (Are Made of This),1983,Pop,
+Lionel Richie,All Night Long (All Night),1983,Pop,
+Lionel Richie,Hello,1983,Pop,
+George Michael,Careless Whisper,1984,Pop,
+Madonna,Like a Virgin,1984,Pop,
+Tina Turner,What's Love Got to Do with It,1984,Pop,
+Wham!,Wake Me Up Before You Go-Go,1984,Pop,
+Madonna,Into the Groove,1985,Pop,
+Pet Shop Boys,West End Girls,1985,Pop,
+a-ha,Take On Me,1985,Pop,
+George Michael,Faith,1987,Pop,
+Johnny Clegg & Savuka,Asimbonanga,1987,Pop,
+Michael Jackson,Smooth Criminal,1987,Pop,
+Michael Jackson,Man in the Mirror,1987,Pop,
+Rick Astley,Never Gonna Give You Up,1987,Pop,
+Whitney Houston,I Wanna Dance with Somebody (Who Loves Me),1987,Pop,
+Roxette,The Look,1988,Pop,
+Madonna,Like a Prayer,1989,Pop,
+Mango Groove,Special Star,1989,Pop,
+Phil Collins,Another Day in Paradise,1989,Pop,
+Tina Turner,The Best,1989,Pop,
+Madonna,Vogue,1990,Pop,
+Michael Jackson,Black or White,1991,Pop,
+Ace of Base,The Sign,1993,Pop,
+Céline Dion,The Power of Love,1993,Pop,
+Spice Girls,Wannabe,1996,Pop,
+Aqua,Barbie Girl,1997,Pop,
+Backstreet Boys,Everybody (Backstreet's Back),1997,Pop,
+Céline Dion,My Heart Will Go On,1997,Pop,
+Natalie Imbruglia,Torn,1997,Pop,
+Robbie Williams,Angels,1997,Pop,
+Britney Spears,...Baby One More Time,1998,Pop,
+Backstreet Boys,I Want It That Way,1999,Pop,
+Christina Aguilera,Genie in a Bottle,1999,Pop,
+*NSYNC,Bye Bye Bye,2000,Pop,
+Britney Spears,Oops!...I Did It Again,2000,Pop,
+Nelly Furtado,I'm Like a Bird,2000,Pop,
+Robbie Williams,Rock DJ,2000,Pop,
+Kylie Minogue,Can't Get You Out of My Head,2001,Pop,
+P!nk,Get the Party Started,2001,Pop,
+Christina Aguilera,Beautiful,2002,Pop,
+Justin Timberlake,Cry Me a River,2002,Pop,
+Maroon 5,This Love,2002,Pop,
+Black Eyed Peas,Where Is the Love?,2003,Pop,
+Britney Spears,Toxic,2003,Pop,
+Freshlyground,Doo Be Doo,2004,Pop,
+Madonna,Hung Up,2005,Pop,
+Justin Timberlake,SexyBack,2006,Pop,
+Nelly Furtado,Maneater,2006,Pop,
+Shakira,Hips Don't Lie,2006,Pop,
+Rihanna,Don't Stop the Music,2007,Pop,
+Katy Perry,I Kissed a Girl,2008,Pop,
+Lady Gaga,Poker Face,2008,Pop,
+Lady Gaga,Just Dance,2008,Pop,
+P!nk,So What,2008,Pop,
+Taylor Swift,Love Story,2008,Pop,
+Black Eyed Peas,I Gotta Feeling,2009,Pop,
+Lady Gaga,Bad Romance,2009,Pop,
+Miley Cyrus,Party in the U.S.A.,2009,Pop,
+Adele,Rolling in the Deep,2010,Pop,
+Bruno Mars,Just the Way You Are,2010,Pop,
+Bruno Mars,Grenade,2010,Pop,
+Justin Bieber,Baby,2010,Pop,
+Katy Perry,Firework,2010,Pop,
+Katy Perry,Teenage Dream,2010,Pop,
+Adele,Someone Like You,2011,Pop,
+Carly Rae Jepsen,Call Me Maybe,2011,Pop,
+Gotye,Somebody That I Used to Know,2011,Pop,
+Maroon 5,Moves Like Jagger,2011,Pop,
+One Direction,What Makes You Beautiful,2011,Pop,
+Adele,Skyfall,2012,Pop,
+Bruno Mars,Locked Out of Heaven,2012,Pop,
+P!nk,Just Give Me a Reason,2012,Pop,
+Rihanna,Diamonds,2012,Pop,
+Katy Perry,Roar,2013,Pop,
+Miley Cyrus,Wrecking Ball,2013,Pop,
+OneRepublic,Counting Stars,2013,Pop,
+Pharrell Williams,Happy,2013,Pop,
+Ariana Grande,Problem,2014,Pop,
+Ed Sheeran,Thinking Out Loud,2014,Pop,
+Mark Ronson,Uptown Funk,2014,Pop,
+Meghan Trainor,All About That Bass,2014,Pop,
+Sam Smith,Stay with Me,2014,Pop,
+Sia,Chandelier,2014,Pop,
+Taylor Swift,Shake It Off,2014,Pop,
+Taylor Swift,Blank Space,2014,Pop,
+Adele,Hello,2015,Pop,
+Justin Bieber,Sorry,2015,Pop,
+Justin Bieber,Love Yourself,2015,Pop,
+The Weeknd,Can't Feel My Face,2015,Pop,
+Justin Timberlake,CAN'T STOP THE FEELING!,2016,Pop,
+Camila Cabello,Havana,2017,Pop,
+Dua Lipa,New Rules,2017,Pop,
+Ed Sheeran,Shape of You,2017,Pop,
+Ed Sheeran,Perfect,2017,Pop,
+Lady Gaga & Bradley Cooper,Shallow,2018,Pop,
+Lewis Capaldi,Someone You Loved,2018,Pop,
+Billie Eilish,bad guy,2019,Pop,
+Dua Lipa,Don't Start Now,2019,Pop,
+Harry Styles,Watermelon Sugar,2019,Pop,
+Taylor Swift,Cruel Summer,2019,Pop,
+The Weeknd,Blinding Lights,2019,Pop,
+Dua Lipa,Levitating,2020,Pop,
+The Weeknd,Save Your Tears,2020,Pop,
+Adele,Easy On Me,2021,Pop,
+Ed Sheeran,Bad Habits,2021,Pop,
+Olivia Rodrigo,drivers license,2021,Pop,
+Olivia Rodrigo,good 4 u,2021,Pop,
+Harry Styles,As It Was,2022,Pop,
+Taylor Swift,Anti-Hero,2022,Pop,
+Miley Cyrus,Flowers,2023,Pop,
+Teddy Swims,Lose Control,2023,Pop,
+Benson Boone,Beautiful Things,2024,Pop,
+Billie Eilish,BIRDS OF A FEATHER,2024,Pop,
+Chappell Roan,"Good Luck, Babe!",2024,Pop,
+Sabrina Carpenter,Espresso,2024,Pop,
+Elvis Presley,Hound Dog,1956,Rock,
+Elvis Presley,Jailhouse Rock,1957,Rock,
+Chuck Berry,Johnny B. Goode,1958,Rock,
+Elvis Presley,Can't Help Falling in Love,1961,Rock,
+The Beatles,Twist and Shout,1963,Rock,
+The Beatles,Yesterday,1965,Rock,
+The Rolling Stones,(I Can't Get No) Satisfaction,1965,Rock,
+The Rolling Stones,"Paint It, Black",1966,Rock,
+The Doors,Light My Fire,1967,Rock,
+Jimi Hendrix,All Along the Watchtower,1968,Rock,
+The Beatles,Hey Jude,1968,Rock,
+Creedence Clearwater Revival,Bad Moon Rising,1969,Rock,
+Creedence Clearwater Revival,Fortunate Son,1969,Rock,
+David Bowie,Space Oddity,1969,Rock,
+Elvis Presley,Suspicious Minds,1969,Rock,
+The Beatles,Here Comes the Sun,1969,Rock,
+The Beatles,Come Together,1969,Rock,
+Creedence Clearwater Revival,Have You Ever Seen the Rain,1970,Rock,
+The Beatles,Let It Be,1970,Rock,
+Led Zeppelin,Stairway to Heaven,1971,Rock,
+The Doors,Riders on the Storm,1971,Rock,
+Deep Purple,Smoke on the Water,1972,Rock,
+Aerosmith,Dream On,1973,Rock,
+The Rolling Stones,Angie,1973,Rock,
+Lynyrd Skynyrd,Sweet Home Alabama,1974,Rock,
+Bruce Springsteen,Born to Run,1975,Rock,
+Pink Floyd,Wish You Were Here,1975,Rock,
+Queen,Bohemian Rhapsody,1975,Rock,
+Boston,More Than a Feeling,1976,Rock,
+Eagles,Hotel California,1976,Rock,
+Fleetwood Mac,Go Your Own Way,1976,Rock,
+Queen,Somebody to Love,1976,Rock,
+David Bowie,Heroes,1977,Rock,
+Fleetwood Mac,Dreams,1977,Rock,
+Queen,We Will Rock You,1977,Rock,
+Dire Straits,Sultans of Swing,1978,Rock,
+Queen,Don't Stop Me Now,1978,Rock,
+Toto,Hold the Line,1978,Rock,
+AC/DC,Highway to Hell,1979,Rock,
+Kiss,I Was Made for Lovin' You,1979,Rock,
+Pink Floyd,"Another Brick in the Wall, Pt. 2",1979,Rock,
+AC/DC,Back in Black,1980,Rock,
+AC/DC,You Shook Me All Night Long,1980,Rock,
+Queen,Another One Bites the Dust,1980,Rock,
+Journey,Don't Stop Believin',1981,Rock,
+The Rolling Stones,Start Me Up,1981,Rock,
+Survivor,Eye of the Tiger,1982,Rock,
+The Clash,Should I Stay or Should I Go,1982,Rock,
+Billy Idol,Rebel Yell,1983,Rock,
+David Bowie,Let's Dance,1983,Rock,
+The Police,Every Breath You Take,1983,Rock,
+Van Halen,Jump,1983,Rock,
+Bruce Springsteen,Born in the U.S.A.,1984,Rock,
+Bruce Springsteen,Dancing in the Dark,1984,Rock,
+Bryan Adams,Summer of '69,1984,Rock,
+Queen,I Want to Break Free,1984,Rock,
+Queen,Radio Ga Ga,1984,Rock,
+Tears for Fears,Shout,1984,Rock,
+Dire Straits,Money for Nothing,1985,Rock,
+Dire Straits,Walk of Life,1985,Rock,
+Simple Minds,Don't You (Forget About Me),1985,Rock,
+Tears for Fears,Everybody Wants to Rule the World,1985,Rock,
+Bon Jovi,Livin' on a Prayer,1986,Rock,
+Bon Jovi,You Give Love a Bad Name,1986,Rock,
+Europe,The Final Countdown,1986,Rock,
+Fleetwood Mac,Everywhere,1987,Rock,
+Guns N' Roses,Sweet Child O' Mine,1987,Rock,
+Guns N' Roses,Paradise City,1987,Rock,
+Guns N' Roses,Welcome to the Jungle,1987,Rock,
+INXS,Need You Tonight,1987,Rock,
+U2,With or Without You,1987,Rock,
+U2,I Still Haven't Found What I'm Looking For,1987,Rock,
+AC/DC,Thunderstruck,1990,Rock,
+Bryan Adams,(Everything I Do) I Do It for You,1991,Rock,
+Guns N' Roses,November Rain,1991,Rock,
+Nirvana,Smells Like Teen Spirit,1991,Rock,
+Nirvana,Come as You Are,1991,Rock,
+Pearl Jam,Alive,1991,Rock,
+R.E.M.,Losing My Religion,1991,Rock,
+Red Hot Chili Peppers,Under the Bridge,1991,Rock,
+U2,One,1991,Rock,
+Aerosmith,Crazy,1993,Rock,
+Nirvana,Heart-Shaped Box,1993,Rock,
+Bon Jovi,Always,1994,Rock,
+Green Day,Basket Case,1994,Rock,
+The Cranberries,Zombie,1994,Rock,
+Alanis Morissette,Ironic,1995,Rock,
+Oasis,Wonderwall,1995,Rock,
+Oasis,Don't Look Back in Anger,1995,Rock,
+Foo Fighters,Everlong,1997,Rock,
+Aerosmith,I Don't Want to Miss a Thing,1998,Rock,
+Goo Goo Dolls,Iris,1998,Rock,
+The Offspring,Pretty Fly (For a White Guy),1998,Rock,
+Creed,With Arms Wide Open,1999,Rock,
+Foo Fighters,Learn to Fly,1999,Rock,
+Red Hot Chili Peppers,Californication,1999,Rock,
+Red Hot Chili Peppers,Scar Tissue,1999,Rock,
+blink-182,All the Small Things,1999,Rock,
+Bon Jovi,It's My Life,2000,Rock,
+Coldplay,Yellow,2000,Rock,
+Linkin Park,In the End,2000,Rock,
+U2,Beautiful Day,2000,Rock,
+Nickelback,How You Remind Me,2001,Rock,
+Coldplay,The Scientist,2002,Rock,
+Coldplay,Clocks,2002,Rock,
+Red Hot Chili Peppers,Can't Stop,2002,Rock,
+Seether,Fine Again,2002,Rock,
+Evanescence,Bring Me to Life,2003,Rock,
+Linkin Park,Numb,2003,Rock,
+The Killers,Mr. Brightside,2003,Rock,
+Green Day,Wake Me Up When September Ends,2004,Rock,
+Coldplay,Fix You,2005,Rock,
+Foo Fighters,Best of You,2005,Rock,
+Nickelback,Rockstar,2005,Rock,
+My Chemical Romance,Welcome to the Black Parade,2006,Rock,
+Snow Patrol,Chasing Cars,2006,Rock,
+Foo Fighters,The Pretender,2007,Rock,
+Paramore,Misery Business,2007,Rock,
+Coldplay,Viva la Vida,2008,Rock,
+Kings of Leon,Sex on Fire,2008,Rock,
+Kings of Leon,Use Somebody,2008,Rock,
+Muse,Uprising,2009,Rock,
+Imagine Dragons,Radioactive,2012,Rock,
+Imagine Dragons,Believer,2017,Rock,
+Joy Division,Love Will Tear Us Apart,1980,Indie,
+New Order,Blue Monday,1983,Indie,
+The Smiths,This Charming Man,1983,Indie,
+The Smiths,There Is a Light That Never Goes Out,1986,Indie,
+The Cure,Just Like Heaven,1987,Indie,
+Pixies,Where Is My Mind?,1988,Indie,
+The Cure,Friday I'm in Love,1992,Indie,
+Blur,Girls & Boys,1994,Indie,
+Pulp,Common People,1995,Indie,
+Blur,Song 2,1997,Indie,
+Radiohead,Karma Police,1997,Indie,
+The Verve,Bitter Sweet Symphony,1997,Indie,
+Gorillaz,Clint Eastwood,2001,Indie,
+The Strokes,Last Nite,2001,Indie,
+The Strokes,Reptilia,2003,Indie,
+The White Stripes,Seven Nation Army,2003,Indie,
+Franz Ferdinand,Take Me Out,2004,Indie,
+Keane,Somewhere Only We Know,2004,Indie,
+Arctic Monkeys,I Bet You Look Good on the Dancefloor,2005,Indie,
+Gorillaz,Feel Good Inc.,2005,Indie,
+Arctic Monkeys,505,2007,Indie,
+Kaiser Chiefs,Ruby,2007,Indie,
+MGMT,Kids,2007,Indie,
+MGMT,Electric Feel,2007,Indie,
+Empire of the Sun,Walking on a Dream,2008,Indie,
+Florence + the Machine,Dog Days Are Over,2008,Indie,
+Vampire Weekend,A-Punk,2008,Indie,
+Phoenix,1901,2009,Indie,
+Foster the People,Pumped Up Kicks,2010,Indie,
+Two Door Cinema Club,What You Know,2010,Indie,
+Florence + the Machine,Shake It Out,2011,Indie,
+Lana Del Rey,Video Games,2011,Indie,
+Of Monsters and Men,Little Talks,2011,Indie,
+Lana Del Rey,Summertime Sadness,2012,Indie,
+Mumford & Sons,I Will Wait,2012,Indie,
+Passenger,Let Her Go,2012,Indie,
+The Lumineers,Ho Hey,2012,Indie,
+The Neighbourhood,Sweater Weather,2012,Indie,
+Arctic Monkeys,Do I Wanna Know?,2013,Indie,
+Bastille,Pompeii,2013,Indie,
+Hozier,Take Me to Church,2013,Indie,
+Milky Chance,Stolen Dance,2013,Indie,
+Jeremy Loops,Down South,2014,Indie,
+The Lumineers,Ophelia,2016,Indie,
+Glass Animals,Heat Waves,2020,Indie,
+Djo,End of Beginning,2022,Indie,
+Noah Kahan,Stick Season,2022,Indie,
+Hozier,Too Sweet,2024,Indie,
+Black Sabbath,Paranoid,1970,Metal,
+Black Sabbath,Iron Man,1970,Metal,
+Black Sabbath,War Pigs,1970,Metal,
+Judas Priest,Breaking the Law,1980,Metal,
+Motörhead,Ace of Spades,1980,Metal,
+Ozzy Osbourne,Crazy Train,1980,Metal,
+Iron Maiden,Run to the Hills,1982,Metal,
+Iron Maiden,The Number of the Beast,1982,Metal,
+Dio,Holy Diver,1983,Metal,
+Iron Maiden,The Trooper,1983,Metal,
+Metallica,Fade to Black,1984,Metal,
+Scorpions,Rock You Like a Hurricane,1984,Metal,
+Twisted Sister,We're Not Gonna Take It,1984,Metal,
+Metallica,Master of Puppets,1986,Metal,
+Slayer,Raining Blood,1986,Metal,
+Def Leppard,Pour Some Sugar on Me,1987,Metal,
+Metallica,One,1988,Metal,
+Faith No More,Epic,1989,Metal,
+Mötley Crüe,Kickstart My Heart,1989,Metal,
+Judas Priest,Painkiller,1990,Metal,
+Pantera,Cowboys from Hell,1990,Metal,
+Scorpions,Wind of Change,1990,Metal,
+Metallica,Enter Sandman,1991,Metal,
+Metallica,Nothing Else Matters,1991,Metal,
+Metallica,The Unforgiven,1991,Metal,
+Ozzy Osbourne,No More Tears,1991,Metal,
+Iron Maiden,Fear of the Dark,1992,Metal,
+Megadeth,Symphony of Destruction,1992,Metal,
+Pantera,Walk,1992,Metal,
+Rammstein,Du hast,1997,Metal,
+Korn,Freak on a Leash,1998,Metal,
+Limp Bizkit,Break Stuff,1999,Metal,
+Disturbed,Down with the Sickness,2000,Metal,
+Limp Bizkit,Rollin' (Air Raid Vehicle),2000,Metal,
+Papa Roach,Last Resort,2000,Metal,
+Drowning Pool,Bodies,2001,Metal,
+Rammstein,Sonne,2001,Metal,
+System of a Down,Chop Suey!,2001,Metal,
+System of a Down,Toxicity,2001,Metal,
+Slipknot,Duality,2004,Metal,
+Avenged Sevenfold,Bat Country,2005,Metal,
+Slipknot,Psychosocial,2008,Metal,
+Disturbed,The Sound of Silence,2015,Metal,
+Ghost,Mary On a Cross,2019,Metal,
+The Sugarhill Gang,Rapper's Delight,1979,Hip-hop,
+Grandmaster Flash & The Furious Five,The Message,1982,Hip-hop,
+Run-D.M.C.,Walk This Way,1986,Hip-hop,
+Salt-N-Pepa,Push It,1987,Hip-hop,
+N.W.A.,Straight Outta Compton,1988,Hip-hop,
+MC Hammer,U Can't Touch This,1990,Hip-hop,
+DJ Jazzy Jeff & The Fresh Prince,Summertime,1991,Hip-hop,
+Naughty by Nature,O.P.P.,1991,Hip-hop,
+House of Pain,Jump Around,1992,Hip-hop,
+Naughty by Nature,Hip Hop Hooray,1992,Hip-hop,
+Cypress Hill,Insane in the Brain,1993,Hip-hop,
+Salt-N-Pepa,Shoop,1993,Hip-hop,
+Snoop Dogg,Gin and Juice,1993,Hip-hop,
+Wu-Tang Clan,C.R.E.A.M.,1993,Hip-hop,
+Beastie Boys,Sabotage,1994,Hip-hop,
+The Notorious B.I.G.,Juicy,1994,Hip-hop,
+The Notorious B.I.G.,Big Poppa,1994,Hip-hop,
+Warren G,Regulate,1994,Hip-hop,
+2Pac,California Love,1995,Hip-hop,
+2Pac,Dear Mama,1995,Hip-hop,
+Coolio,Gangsta's Paradise,1995,Hip-hop,
+Fugees,Killing Me Softly With His Song,1996,Hip-hop,
+Fugees,Ready or Not,1996,Hip-hop,
+The Notorious B.I.G.,Hypnotize,1997,Hip-hop,
+The Notorious B.I.G.,Mo Money Mo Problems,1997,Hip-hop,
+Will Smith,Gettin' Jiggy Wit It,1997,Hip-hop,
+Beastie Boys,Intergalactic,1998,Hip-hop,
+Dr. Dre,Still D.R.E.,1999,Hip-hop,
+Dr. Dre,Forgot About Dre,1999,Hip-hop,
+Dr. Dre,The Next Episode,1999,Hip-hop,
+JAY-Z,Big Pimpin',1999,Hip-hop,
+Eminem,The Real Slim Shady,2000,Hip-hop,
+Eminem,Stan,2000,Hip-hop,
+Nelly,Ride Wit Me,2000,Hip-hop,
+OutKast,Ms. Jackson,2000,Hip-hop,
+Missy Elliott,Get Ur Freak On,2001,Hip-hop,
+DMX,X Gon' Give It to Ya,2002,Hip-hop,
+Eminem,Lose Yourself,2002,Hip-hop,
+Eminem,Without Me,2002,Hip-hop,
+Nelly,Hot in Herre,2002,Hip-hop,
+Nelly,Dilemma,2002,Hip-hop,
+50 Cent,In da Club,2003,Hip-hop,
+50 Cent,P.I.M.P.,2003,Hip-hop,
+JAY-Z,99 Problems,2003,Hip-hop,
+OutKast,Hey Ya!,2003,Hip-hop,
+Eminem,Mockingbird,2004,Hip-hop,
+Snoop Dogg,Drop It Like It's Hot,2004,Hip-hop,
+50 Cent,Candy Shop,2005,Hip-hop,
+Kanye West,Gold Digger,2005,Hip-hop,
+Flo Rida,Low,2007,Hip-hop,
+Kanye West,Stronger,2007,Hip-hop,
+Kanye West,Heartless,2008,Hip-hop,
+Lil Wayne,Lollipop,2008,Hip-hop,
+JAY-Z,Empire State of Mind,2009,Hip-hop,
+Eminem,Love the Way You Lie,2010,Hip-hop,
+Nicki Minaj,Super Bass,2010,Hip-hop,
+Wiz Khalifa,Black and Yellow,2010,Hip-hop,
+Macklemore & Ryan Lewis,Can't Hold Us,2011,Hip-hop,
+Kendrick Lamar,Swimming Pools (Drank),2012,Hip-hop,
+Macklemore & Ryan Lewis,Thrift Shop,2012,Hip-hop,
+Nicki Minaj,Starships,2012,Hip-hop,
+Drake,Started From the Bottom,2013,Hip-hop,
+AKA,All Eyes on Me,2014,Hip-hop,
+K.O,Caracara,2014,Hip-hop,
+Drake,Hotline Bling,2015,Hip-hop,
+Kendrick Lamar,Alright,2015,Hip-hop,
+Wiz Khalifa,See You Again,2015,Hip-hop,
+Drake,One Dance,2016,Hip-hop,
+Kwesta,Ngud',2016,Hip-hop,
+Travis Scott,goosebumps,2016,Hip-hop,
+Kendrick Lamar,HUMBLE.,2017,Hip-hop,
+Post Malone,rockstar,2017,Hip-hop,
+AKA,Fela In Versace,2018,Hip-hop,
+Childish Gambino,This Is America,2018,Hip-hop,
+Drake,God's Plan,2018,Hip-hop,
+Post Malone & Swae Lee,Sunflower (Spider-Man: Into the Spider-Verse),2018,Hip-hop,
+Travis Scott,SICKO MODE,2018,Hip-hop,
+Post Malone,Circles,2019,Hip-hop,
+Lil Nas X,MONTERO (Call Me By Your Name),2021,Hip-hop,
+Lil Nas X,INDUSTRY BABY,2021,Hip-hop,
+Doja Cat,Paint The Town Red,2023,Hip-hop,
+Kendrick Lamar,Not Like Us,2024,Hip-hop,
+Luther Vandross,Never Too Much,1981,R&B,
+Marvin Gaye,Sexual Healing,1982,R&B,
+Sade,Smooth Operator,1984,R&B,
+Whitney Houston,How Will I Know,1985,R&B,
+Whitney Houston,Greatest Love of All,1985,R&B,
+Bobby Brown,My Prerogative,1988,R&B,
+Boyz II Men,End of the Road,1992,R&B,
+Sade,No Ordinary Love,1992,R&B,
+Whitney Houston,I Will Always Love You,1992,R&B,
+Janet Jackson,That's the Way Love Goes,1993,R&B,
+Mariah Carey,Hero,1993,R&B,
+Boyz II Men,I'll Make Love to You,1994,R&B,
+Seal,Kiss from a Rose,1994,R&B,
+TLC,Waterfalls,1994,R&B,
+TLC,Creep,1994,R&B,
+Mariah Carey,Fantasy,1995,R&B,
+Mariah Carey,Always Be My Baby,1995,R&B,
+Montell Jordan,This Is How We Do It,1995,R&B,
+Blackstreet,No Diggity,1996,R&B,
+En Vogue,Don't Let Go (Love),1996,R&B,
+Ginuwine,Pony,1996,R&B,
+Mark Morrison,Return of the Mack,1996,R&B,
+Toni Braxton,Un-Break My Heart,1996,R&B,
+Aaliyah,Are You That Somebody,1998,R&B,
+Brandy & Monica,The Boy Is Mine,1998,R&B,
+Lauryn Hill,Doo Wop (That Thing),1998,R&B,
+Whitney Houston,It's Not Right But It's Okay,1998,R&B,
+Brian McKnight,Back At One,1999,R&B,
+Destiny's Child,Say My Name,1999,R&B,
+Destiny's Child,"Bills, Bills, Bills",1999,R&B,
+TLC,No Scrubs,1999,R&B,
+Aaliyah,Try Again,2000,R&B,
+Craig David,7 Days,2000,R&B,
+Alicia Keys,Fallin',2001,R&B,
+Destiny's Child,Survivor,2001,R&B,
+Destiny's Child,Bootylicious,2001,R&B,
+Janet Jackson,All for You,2001,R&B,
+Mary J. Blige,Family Affair,2001,R&B,
+USHER,U Got It Bad,2001,R&B,
+Ashanti,Foolish,2002,R&B,
+Alicia Keys,If I Ain't Got You,2003,R&B,
+Beyoncé,Crazy in Love,2003,R&B,
+Akon,Lonely,2004,R&B,
+Ciara,Goodies,2004,R&B,
+Ciara,"1, 2 Step",2004,R&B,
+USHER,Yeah!,2004,R&B,
+USHER,Burn,2004,R&B,
+Chris Brown,Run It!,2005,R&B,
+Mariah Carey,We Belong Together,2005,R&B,
+Mary J. Blige,Be Without You,2005,R&B,
+Ne-Yo,So Sick,2005,R&B,
+Akon,Smack That,2006,R&B,
+Beyoncé,Irreplaceable,2006,R&B,
+Alicia Keys,No One,2007,R&B,
+Chris Brown,With You,2007,R&B,
+Ne-Yo,Because of You,2007,R&B,
+Rihanna,Umbrella,2007,R&B,
+Sean Kingston,Beautiful Girls,2007,R&B,
+Beyoncé,Halo,2008,R&B,
+Beyoncé,Single Ladies (Put a Ring on It),2008,R&B,
+Ne-Yo,Miss Independent,2008,R&B,
+Jason Derulo,Whatcha Say,2009,R&B,
+Beyoncé,Love On Top,2011,R&B,
+Alicia Keys,Girl on Fire,2012,R&B,
+Frank Ocean,Thinkin Bout You,2012,R&B,
+Miguel,Adorn,2012,R&B,
+Beyoncé,Drunk in Love,2013,R&B,
+John Legend,All of Me,2013,R&B,
+The Weeknd,Earned It,2014,R&B,
+The Weeknd,The Hills,2015,R&B,
+Bruno Mars,That's What I Like,2016,R&B,
+Khalid,Location,2016,R&B,
+Rihanna,Work,2016,R&B,
+The Weeknd,Starboy,2016,R&B,
+Daniel Caesar,Best Part,2017,R&B,
+Khalid,Young Dumb & Broke,2017,R&B,
+SZA,Good Days,2020,R&B,
+"Bruno Mars, Anderson .Paak & Silk Sonic",Leave the Door Open,2021,R&B,
+SZA,Kill Bill,2022,R&B,
+SZA,Snooze,2022,R&B,
+Sam Cooke,Wonderful World,1960,Soul & Funk,
+Ben E. King,Stand By Me,1961,Soul & Funk,
+Sam Cooke,A Change Is Gonna Come,1964,Soul & Funk,
+The Supremes,Baby Love,1964,Soul & Funk,
+The Temptations,My Girl,1964,Soul & Funk,
+Four Tops,"I Can't Help Myself (Sugar Pie, Honey Bunch)",1965,Soul & Funk,
+James Brown,I Got You (I Feel Good),1965,Soul & Funk,
+The Supremes,Stop! In the Name of Love,1965,Soul & Funk,
+Four Tops,Reach Out I'll Be There,1966,Soul & Funk,
+James Brown,It's a Man's Man's Man's World,1966,Soul & Funk,
+Percy Sledge,When a Man Loves a Woman,1966,Soul & Funk,
+The Supremes,You Can't Hurry Love,1966,Soul & Funk,
+Aretha Franklin,Respect,1967,Soul & Funk,
+Marvin Gaye & Tammi Terrell,Ain't No Mountain High Enough,1967,Soul & Funk,
+Aretha Franklin,Think,1968,Soul & Funk,
+Aretha Franklin,I Say a Little Prayer,1968,Soul & Funk,
+Dusty Springfield,Son of a Preacher Man,1968,Soul & Funk,
+Marvin Gaye,I Heard It Through the Grapevine,1968,Soul & Funk,
+Otis Redding,(Sittin' On) The Dock of the Bay,1968,Soul & Funk,
+The Jackson 5,I Want You Back,1969,Soul & Funk,
+Curtis Mayfield,Move On Up,1970,Soul & Funk,
+James Brown,Get Up (I Feel Like Being A) Sex Machine,1970,Soul & Funk,
+Stevie Wonder,"Signed, Sealed, Delivered (I'm Yours)",1970,Soul & Funk,
+The Jackson 5,ABC,1970,Soul & Funk,
+The Jackson 5,I'll Be There,1970,Soul & Funk,
+Al Green,Let's Stay Together,1971,Soul & Funk,
+Bill Withers,Ain't No Sunshine,1971,Soul & Funk,
+Marvin Gaye,What's Going On,1971,Soul & Funk,
+Bill Withers,Lean on Me,1972,Soul & Funk,
+Stevie Wonder,Superstition,1972,Soul & Funk,
+The O'Jays,Love Train,1972,Soul & Funk,
+The Temptations,Papa Was a Rollin' Stone,1972,Soul & Funk,
+Kool & The Gang,Jungle Boogie,1973,Soul & Funk,
+Marvin Gaye,Let's Get It On,1973,Soul & Funk,
+Roberta Flack,Killing Me Softly With His Song,1973,Soul & Funk,
+Barry White,"Can't Get Enough of Your Love, Babe",1974,Soul & Funk,
+Barry White,"You're the First, the Last, My Everything",1974,Soul & Funk,
+"Earth, Wind & Fire",Shining Star,1975,Soul & Funk,
+War,Low Rider,1975,Soul & Funk,
+Stevie Wonder,Isn't She Lovely,1976,Soul & Funk,
+Stevie Wonder,Sir Duke,1976,Soul & Funk,
+Wild Cherry,Play That Funky Music,1976,Soul & Funk,
+Bill Withers,Lovely Day,1977,Soul & Funk,
+Commodores,Easy,1977,Soul & Funk,
+Commodores,Brick House,1977,Soul & Funk,
+Kool & The Gang,Ladies' Night,1979,Soul & Funk,
+"Earth, Wind & Fire",Let's Groove,1981,Soul & Funk,
+Kool & The Gang,Get Down On It,1981,Soul & Funk,
+Rick James,Super Freak,1981,Soul & Funk,
+Prince,1999,1982,Soul & Funk,
+Chaka Khan,I Feel for You,1984,Soul & Funk,
+Prince,When Doves Cry,1984,Soul & Funk,
+Prince,Purple Rain,1984,Soul & Funk,
+Stevie Wonder,I Just Called to Say I Love You,1984,Soul & Funk,
+Cameo,Word Up!,1986,Soul & Funk,
+Prince,Kiss,1986,Soul & Funk,
+Amy Winehouse,Rehab,2006,Soul & Funk,
+Amy Winehouse,Back to Black,2006,Soul & Funk,
+Duffy,Mercy,2008,Soul & Funk,
+Aloe Blacc,I Need a Dollar,2010,Soul & Funk,
+Carl Douglas,Kung Fu Fighting,1974,Disco,
+George McCrae,Rock Your Baby,1974,Disco,
+KC and the Sunshine Band,Get Down Tonight,1975,Disco,
+KC and the Sunshine Band,That's the Way (I Like It),1975,Disco,
+KC and the Sunshine Band,Boogie Shoes,1975,Disco,
+Bee Gees,You Should Be Dancing,1976,Disco,
+Boney M.,Daddy Cool,1976,Disco,
+Boney M.,Sunny,1976,Disco,
+Candi Staton,Young Hearts Run Free,1976,Disco,
+Diana Ross,Love Hangover,1976,Disco,
+The Trammps,Disco Inferno,1976,Disco,
+Thelma Houston,Don't Leave Me This Way,1976,Disco,
+Baccara,"Yes Sir, I Can Boogie",1977,Disco,
+Bee Gees,Stayin' Alive,1977,Disco,
+Bee Gees,Night Fever,1977,Disco,
+Bee Gees,How Deep Is Your Love,1977,Disco,
+Boney M.,Ma Baker,1977,Disco,
+Donna Summer,I Feel Love,1977,Disco,
+A Taste of Honey,Boogie Oogie Oogie,1978,Disco,
+Boney M.,Rasputin,1978,Disco,
+Boney M.,Rivers of Babylon,1978,Disco,
+Cheryl Lynn,Got to Be Real,1978,Disco,
+Chic,Le Freak,1978,Disco,
+Donna Summer,Last Dance,1978,Disco,
+"Earth, Wind & Fire",September,1978,Disco,
+Gloria Gaynor,I Will Survive,1978,Disco,
+Sylvester,You Make Me Feel (Mighty Real),1978,Disco,
+The Jacksons,Blame It on the Boogie,1978,Disco,
+Village People,Y.M.C.A.,1978,Disco,
+Village People,Macho Man,1978,Disco,
+ABBA,Gimme! Gimme! Gimme! (A Man After Midnight),1979,Disco,
+ABBA,Voulez-Vous,1979,Disco,
+Anita Ward,Ring My Bell,1979,Disco,
+Bee Gees,Tragedy,1979,Disco,
+Chic,Good Times,1979,Disco,
+Donna Summer,Hot Stuff,1979,Disco,
+Donna Summer,Bad Girls,1979,Disco,
+"Earth, Wind & Fire",Boogie Wonderland,1979,Disco,
+Eruption,One Way Ticket,1979,Disco,
+"Lipps, Inc.",Funkytown,1979,Disco,
+McFadden & Whitehead,Ain't No Stoppin' Us Now,1979,Disco,
+Michael Jackson,Don't Stop 'Til You Get Enough,1979,Disco,
+Michael Jackson,Rock with You,1979,Disco,
+Sister Sledge,We Are Family,1979,Disco,
+Village People,In the Navy,1979,Disco,
+ABBA,Super Trouper,1980,Disco,
+ABBA,Lay All Your Love On Me,1980,Disco,
+Diana Ross,Upside Down,1980,Disco,
+Diana Ross,I'm Coming Out,1980,Disco,
+Irene Cara,Fame,1980,Disco,
+Kool & The Gang,Celebration,1980,Disco,
+The Jacksons,Can You Feel It,1980,Disco,
+KC and the Sunshine Band,Give It Up,1982,Disco,
+The Weather Girls,It's Raining Men,1982,Disco,
+Irene Cara,Flashdance...What a Feeling,1983,Disco,
+Black Box,Ride on Time,1989,Dance,
+Technotronic,Pump Up the Jam,1989,Dance,
+C+C Music Factory,Gonna Make You Sweat (Everybody Dance Now),1990,Dance,
+Dr. Alban,It's My Life,1992,Dance,
+SNAP!,Rhythm Is a Dancer,1992,Dance,
+2 Unlimited,No Limit,1993,Dance,
+Corona,The Rhythm of the Night,1993,Dance,
+Culture Beat,Mr. Vain,1993,Dance,
+Haddaway,What Is Love,1993,Dance,
+Rednex,Cotton Eye Joe,1994,Dance,
+Faithless,Insomnia,1995,Dance,
+La Bouche,Be My Lover,1995,Dance,
+Robert Miles,Children,1995,Dance,
+Gala,Freed from Desire,1996,Dance,
+The Prodigy,Firestarter,1996,Dance,
+The Prodigy,Breathe,1996,Dance,
+Daft Punk,Around the World,1997,Dance,
+ATB,9 PM (Till I Come),1998,Dance,
+Cher,Believe,1998,Dance,
+Fatboy Slim,Praise You,1998,Dance,
+Fatboy Slim,The Rockafeller Skank,1998,Dance,
+Stardust,Music Sounds Better with You,1998,Dance,
+Vengaboys,We Like to Party! (The Vengabus),1998,Dance,
+Alice Deejay,Better Off Alone,1999,Dance,
+Darude,Sandstorm,1999,Dance,
+The Chemical Brothers,Hey Boy Hey Girl,1999,Dance,
+Daft Punk,One More Time,2000,Dance,
+Modjo,Lady (Hear Me Tonight),2000,Dance,
+Daft Punk,"Harder, Better, Faster, Stronger",2001,Dance,
+Sophie Ellis-Bextor,Murder On the Dancefloor,2001,Dance,
+Benny Benassi,Satisfaction,2002,Dance,
+O-Zone,Dragostea Din Tei,2003,Dance,
+Eric Prydz,Call on Me,2004,Dance,
+The Chemical Brothers,Galvanize,2004,Dance,
+Cascada,Everytime We Touch,2005,Dance,
+David Guetta,When Love Takes Over,2009,Dance,
+Kesha,TiK ToK,2009,Dance,
+Robyn,Dancing On My Own,2010,Dance,
+Taio Cruz,Dynamite,2010,Dance,
+Avicii,Levels,2011,Dance,
+Calvin Harris,Feel So Close,2011,Dance,
+David Guetta,Titanium,2011,Dance,
+LMFAO,Party Rock Anthem,2011,Dance,
+Pitbull,Give Me Everything,2011,Dance,
+Rihanna,We Found Love,2011,Dance,
+Swedish House Mafia,Don't You Worry Child,2012,Dance,
+Zedd,Clarity,2012,Dance,
+Avicii,Wake Me Up,2013,Dance,
+Avicii,Hey Brother,2013,Dance,
+Daft Punk,Get Lucky,2013,Dance,
+Martin Garrix,Animals,2013,Dance,
+Pitbull,Timber,2013,Dance,
+Avicii,The Nights,2014,Dance,
+Calvin Harris,Summer,2014,Dance,
+Clean Bandit,Rather Be,2014,Dance,
+Kygo,Firestone,2014,Dance,
+Alan Walker,Faded,2015,Dance,
+Avicii,Waiting for Love,2015,Dance,
+Major Lazer & DJ Snake,Lean On,2015,Dance,
+Calvin Harris,This Is What You Came For,2016,Dance,
+Clean Bandit,Rockabye,2016,Dance,
+The Chainsmokers,Don't Let Me Down,2016,Dance,
+The Chainsmokers,Closer,2016,Dance,
+The Chainsmokers & Coldplay,Something Just Like This,2017,Dance,
+Calvin Harris & Dua Lipa,One Kiss,2018,Dance,
+Marshmello & Bastille,Happier,2018,Dance,
+Tiësto,The Business,2020,Dance,
+David Guetta & Bebe Rexha,I'm Good (Blue),2022,Dance,
+Marshall Jefferson,Move Your Body,1986,House,
+Inner City,Good Life,1988,House,
+CeCe Peniston,Finally,1991,House,
+Crystal Waters,Gypsy Woman (She's Homeless),1991,House,
+Robin S.,Show Me Love,1993,House,
+Ultra Naté,Free,1997,House,
+Armand Van Helden,You Don't Know Me,1998,House,
+Spiller,Groovejet (If This Ain't Love),2000,House,
+Roger Sanchez,Another Chance,2001,House,
+The Shapeshifters,Lola's Theme,2004,House,
+Bob Sinclar,Love Generation,2005,House,
+Bob Sinclar,"World, Hold On",2006,House,
+Eric Prydz,Pjanoo,2008,House,
+Liquideep,Fairytale,2008,House,
+Black Coffee,Turn Me On,2009,House,
+Black Coffee,Superman,2009,House,
+Mi Casa,These Streets,2011,House,
+Disclosure,Latch,2012,House,
+Disclosure,White Noise,2013,House,
+Duke Dumont,Need U (100%),2013,House,
+Mafikizolo,Khona,2013,House,
+Mi Casa,Jika,2013,House,
+Duke Dumont,I Got U,2014,House,
+Route 94,My Love,2014,House,
+Black Coffee,We Dance Again,2015,House,
+Duke Dumont,Ocean Drive,2015,House,
+Robin Schulz,Sugar,2015,House,
+CamelPhat & Elderbrook,Cola,2017,House,
+Sun-El Musician,Akanamali,2017,House,
+Black Coffee & David Guetta,Drive,2018,House,
+FISHER,Losing It,2018,House,
+Prince Kaybee,Club Controller,2018,House,
+Sun-El Musician,Sonini,2018,House,
+MEDUZA,Piece Of Your Heart,2019,House,
+Master KG,Jerusalema,2019,House,
+Prince Kaybee,Gugulethu,2019,House,
+Prince Kaybee,Fetch Your Life,2019,House,
+Johnny Cash,I Walk the Line,1956,Country,
+Patsy Cline,Crazy,1961,Country,
+Johnny Cash,Ring of Fire,1963,Country,
+Glen Campbell,Wichita Lineman,1968,Country,
+Tammy Wynette,Stand By Your Man,1968,Country,
+John Denver,"Take Me Home, Country Roads",1971,Country,
+Dolly Parton,Jolene,1973,Country,
+Dolly Parton,I Will Always Love You,1974,Country,
+John Denver,Annie's Song,1974,Country,
+Don Williams,You're My Best Friend,1975,Country,
+Glen Campbell,Rhinestone Cowboy,1975,Country,
+Kenny Rogers,Lucille,1976,Country,
+Kenny Rogers,The Gambler,1978,Country,
+Kenny Rogers,Coward of the County,1979,Country,
+The Charlie Daniels Band,The Devil Went Down to Georgia,1979,Country,
+Dolly Parton,9 to 5,1980,Country,
+Don Williams,I Believe in You,1980,Country,
+Willie Nelson,On the Road Again,1980,Country,
+Willie Nelson,Always On My Mind,1982,Country,
+Kenny Rogers & Dolly Parton,Islands in the Stream,1983,Country,
+Randy Travis,"Forever and Ever, Amen",1987,Country,
+Brooks & Dunn,Boot Scootin' Boogie,1991,Country,
+Alan Jackson,Chattahoochee,1992,Country,
+Billy Ray Cyrus,Achy Breaky Heart,1992,Country,
+LeAnn Rimes,How Do I Live,1997,Country,
+Shania Twain,You're Still the One,1997,Country,
+Shania Twain,Man! I Feel Like a Woman!,1997,Country,
+Shania Twain,That Don't Impress Me Much,1997,Country,
+Faith Hill,This Kiss,1998,Country,
+Faith Hill,Breathe,1999,Country,
+Lonestar,Amazed,1999,Country,
+LeAnn Rimes,Can't Fight the Moonlight,2000,Country,
+Johnny Cash,Hurt,2002,Country,
+Tim McGraw,Live Like You Were Dying,2004,Country,
+Carrie Underwood,Before He Cheats,2005,Country,
+Rascal Flatts,What Hurts the Most,2006,Country,
+Rascal Flatts,Life Is a Highway,2006,Country,
+Lady A,Need You Now,2009,Country,
+Florida Georgia Line,Cruise,2012,Country,
+Darius Rucker,Wagon Wheel,2013,Country,
+Chris Stapleton,Tennessee Whiskey,2015,Country,
+Dan + Shay,Tequila,2018,Country,
+Lil Nas X,Old Town Road,2018,Country,
+Morgan Wallen,Whiskey Glasses,2018,Country,
+Zach Bryan,Something in the Orange,2022,Country,
+Luke Combs,Fast Car,2023,Country,
+Morgan Wallen,Last Night,2023,Country,
+Shaboozey,A Bar Song (Tipsy),2024,Country,
+"Nat ""King"" Cole",Unforgettable,1951,Jazz,
+Dean Martin,That's Amore,1953,Jazz,
+Dean Martin,Sway,1954,Jazz,
+Ella Fitzgerald & Louis Armstrong,Cheek to Cheek,1956,Jazz,
+Frank Sinatra,I've Got You Under My Skin,1956,Jazz,
+Ella Fitzgerald & Louis Armstrong,Summertime,1957,Jazz,
+Peggy Lee,Fever,1958,Jazz,
+Bobby Darin,Mack the Knife,1959,Jazz,
+Bobby Darin,Beyond the Sea,1959,Jazz,
+Miles Davis,So What,1959,Jazz,
+The Dave Brubeck Quartet,Take Five,1959,Jazz,
+Dean Martin,Ain't That a Kick In the Head,1960,Jazz,
+John Coltrane,My Favorite Things,1961,Jazz,
+Tony Bennett,I Left My Heart in San Francisco,1962,Jazz,
+Frank Sinatra,Fly Me to the Moon,1964,Jazz,
+Herbie Hancock,Cantaloupe Island,1964,Jazz,
+"Nat ""King"" Cole",L-O-V-E,1964,Jazz,
+Nina Simone,Feeling Good,1965,Jazz,
+Nina Simone,Sinnerman,1965,Jazz,
+Nina Simone,I Put a Spell on You,1965,Jazz,
+Frank Sinatra,Strangers in the Night,1966,Jazz,
+Louis Armstrong,What a Wonderful World,1967,Jazz,
+Miriam Makeba,Pata Pata,1967,Jazz,
+Hugh Masekela,Grazing in the Grass,1968,Jazz,
+Frank Sinatra,My Way,1969,Jazz,
+George Benson,Give Me the Night,1980,Jazz,
+Kenny G,Songbird,1986,Jazz,
+Bobby McFerrin,Don't Worry Be Happy,1988,Jazz,
+Diana Krall,The Look of Love,2001,Jazz,
+Norah Jones,Don't Know Why,2002,Jazz,
+Norah Jones,Sunrise,2004,Jazz,
+Michael Bublé,Home,2005,Jazz,
+Michael Bublé,Everything,2007,Jazz,
+Michael Bublé,Haven't Met You Yet,2009,Jazz,
+Gregory Porter,Liquid Spirit,2013,Jazz,
+Laufey,From The Start,2023,Jazz,
+Muddy Waters,Mannish Boy,1955,Blues,
+Howlin' Wolf,Smokestack Lightnin',1956,Blues,
+Screamin' Jay Hawkins,I Put a Spell On You,1956,Blues,
+Ray Charles,What'd I Say,1959,Blues,
+Etta James,At Last,1960,Blues,
+Ray Charles,Georgia on My Mind,1960,Blues,
+Ray Charles,Hit the Road Jack,1961,Blues,
+Etta James,Something's Got a Hold On Me,1962,Blues,
+John Lee Hooker,Boom Boom,1962,Blues,
+The Animals,The House of the Rising Sun,1964,Blues,
+Albert King,Born Under a Bad Sign,1967,Blues,
+Cream,Sunshine of Your Love,1967,Blues,
+Etta James,I'd Rather Go Blind,1967,Blues,
+Canned Heat,On the Road Again,1968,Blues,
+B.B. King,The Thrill Is Gone,1969,Blues,
+Derek & The Dominos,Layla,1970,Blues,
+Janis Joplin,Me and Bobby McGee,1971,Blues,
+Janis Joplin,Mercedes Benz,1971,Blues,
+ZZ Top,La Grange,1973,Blues,
+Eric Clapton,Cocaine,1977,Blues,
+Eric Clapton,Wonderful Tonight,1977,Blues,
+George Thorogood & The Destroyers,Bad to the Bone,1982,Blues,
+Stevie Ray Vaughan & Double Trouble,Pride and Joy,1983,Blues,
+Stevie Ray Vaughan & Double Trouble,Texas Flood,1983,Blues,
+ZZ Top,Gimme All Your Lovin',1983,Blues,
+ZZ Top,Sharp Dressed Man,1983,Blues,
+Chris Rea,On the Beach,1986,Blues,
+Tracy Chapman,Fast Car,1988,Blues,
+Gary Moore,Still Got the Blues,1990,Blues,
+Bonnie Raitt,I Can't Make You Love Me,1991,Blues,
+Eric Clapton,Tears in Heaven,1992,Blues,
+Tracy Chapman,Give Me One Reason,1995,Blues,
+The Black Keys,Lonely Boy,2011,Blues,
+The Black Keys,Gold on the Ceiling,2011,Blues,
+Desmond Dekker,Israelites,1968,Reggae,
+Toots & The Maytals,Pressure Drop,1969,Reggae,
+Jimmy Cliff,The Harder They Come,1972,Reggae,
+The Wailers,I Shot the Sheriff,1973,Reggae,
+The Wailers,"Get Up, Stand Up",1973,Reggae,
+Peter Tosh,Legalize It,1976,Reggae,
+Bob Marley & The Wailers,Three Little Birds,1977,Reggae,
+Bob Marley & The Wailers,Jamming,1977,Reggae,
+10cc,Dreadlock Holiday,1978,Reggae,
+Bob Marley & The Wailers,Is This Love,1978,Reggae,
+Bob Marley & The Wailers,Redemption Song,1980,Reggae,
+Bob Marley & The Wailers,Could You Be Loved,1980,Reggae,
+Eddy Grant,Electric Avenue,1982,Reggae,
+Musical Youth,Pass the Dutchie,1982,Reggae,
+Bob Marley & The Wailers,Buffalo Soldier,1983,Reggae,
+UB40,Red Red Wine,1983,Reggae,
+Inner Circle,Bad Boys,1987,Reggae,
+Lucky Dube,Slave,1987,Reggae,
+Eddy Grant,Gimme Hope Jo'anna,1988,Reggae,
+Lucky Dube,Together as One,1988,Reggae,
+Lucky Dube,Prisoner,1989,Reggae,
+Lucky Dube,Remember Me,1989,Reggae,
+UB40,Kingston Town,1989,Reggae,
+Maxi Priest,Close to You,1990,Reggae,
+Inner Circle,Sweat (A La La La La Long),1992,Reggae,
+Jimmy Cliff,I Can See Clearly Now,1993,Reggae,
+Shaggy,Oh Carolina,1993,Reggae,
+UB40,(I Can't Help) Falling in Love With You,1993,Reggae,
+Big Mountain,"Baby, I Love Your Way",1994,Reggae,
+Dawn Penn,"You Don't Love Me (No, No, No)",1994,Reggae,
+Ini Kamoze,Here Comes the Hotstepper,1994,Reggae,
+Shaggy,Boombastic,1995,Reggae,
+Shaggy,It Wasn't Me,2000,Reggae,
+Shaggy,Angel,2000,Reggae,
+Sean Paul,Get Busy,2002,Reggae,
+Wayne Wonder,No Letting Go,2002,Reggae,
+"Damian ""Jr. Gong"" Marley",Welcome to Jamrock,2005,Reggae,
+Sean Paul,Temperature,2005,Reggae,
+MAGIC!,Rude,2013,Reggae,
+Santana,Black Magic Woman,1970,Latin,
+Santana,Oye Como Va,1970,Latin,
+Miami Sound Machine,Conga,1985,Latin,
+Gipsy Kings,Bamboléo,1987,Latin,
+Los Lobos,La Bamba,1987,Latin,
+Gipsy Kings,Volare,1989,Latin,
+Kaoma,Lambada,1989,Latin,
+Ricky Martin,Maria,1995,Latin,
+Buena Vista Social Club,Chan Chan,1997,Latin,
+Enrique Iglesias,Bailamos,1999,Latin,
+Jennifer Lopez,Let's Get Loud,1999,Latin,
+Lou Bega,Mambo No. 5 (A Little Bit Of...),1999,Latin,
+Ricky Martin,Livin' la Vida Loca,1999,Latin,
+Santana,Smooth,1999,Latin,
+Santana,Maria Maria,1999,Latin,
+Enrique Iglesias,Hero,2001,Latin,
+Shakira,"Whenever, Wherever",2001,Latin,
+Daddy Yankee,Gasolina,2004,Latin,
+Juanes,La Camisa Negra,2004,Latin,
+Shakira,La Tortura,2005,Latin,
+Lucenzo,Danza Kuduro,2010,Latin,
+Shakira,Waka Waka (This Time for Africa),2010,Latin,
+Jennifer Lopez,On the Floor,2011,Latin,
+Michel Teló,Ai Se Eu Te Pego,2011,Latin,
+Marc Anthony,Vivir Mi Vida,2013,Latin,
+Nicky Jam & Enrique Iglesias,El Perdón,2015,Latin,
+J Balvin & Willy William,Mi Gente,2017,Latin,
+Luis Fonsi & Daddy Yankee,Despacito,2017,Latin,
+Daddy Yankee,Dura,2018,Latin,
+Shawn Mendes & Camila Cabello,Señorita,2019,Latin,
+Maluma,Hawái,2020,Latin,
+KAROL G,PROVENZA,2022,Latin,
+Girls' Generation,Gee,2009,K-pop,
+Super Junior,"Sorry, Sorry",2009,K-pop,
+2NE1,I AM THE BEST,2011,K-pop,
+BIGBANG,FANTASTIC BABY,2012,K-pop,
+PSY,Gangnam Style,2012,K-pop,
+EXO,Growl,2013,K-pop,
+PSY,Gentleman,2013,K-pop,
+BIGBANG,BANG BANG BANG,2015,K-pop,
+BLACKPINK,BOOMBAYAH,2016,K-pop,
+BTS,Blood Sweat & Tears,2016,K-pop,
+TWICE,CHEER UP,2016,K-pop,
+TWICE,TT,2016,K-pop,
+BTS,Spring Day,2017,K-pop,
+BTS,DNA,2017,K-pop,
+BLACKPINK,DDU-DU DDU-DU,2018,K-pop,
+BTS,FAKE LOVE,2018,K-pop,
+BTS,IDOL,2018,K-pop,
+EXO,Love Shot,2018,K-pop,
+TWICE,What is Love?,2018,K-pop,
+BLACKPINK,Kill This Love,2019,K-pop,
+BTS,Boy With Luv,2019,K-pop,
+TWICE,FANCY,2019,K-pop,
+BLACKPINK,How You Like That,2020,K-pop,
+BTS,Dynamite,2020,K-pop,
+Stray Kids,God's Menu,2020,K-pop,
+BTS,Butter,2021,K-pop,
+aespa,Next Level,2021,K-pop,
+BLACKPINK,Pink Venom,2022,K-pop,
+IVE,LOVE DIVE,2022,K-pop,
+LE SSERAFIM,ANTIFRAGILE,2022,K-pop,
+NewJeans,Hype Boy,2022,K-pop,
+NewJeans,Ditto,2022,K-pop,
+i-dle,TOMBOY,2022,K-pop,
+FIFTY FIFTY,Cupid,2023,K-pop,
+Jung Kook,Seven,2023,K-pop,
+Jung Kook,Standing Next to You,2023,K-pop,
+NewJeans,Super Shy,2023,K-pop,
+Stray Kids,S-Class,2023,K-pop,
+i-dle,Queencard,2023,K-pop,
+Jimin,Who,2024,K-pop,
+ROSÉ & Bruno Mars,APT.,2024,K-pop,
+aespa,Supernova,2024,K-pop,
+Fela Kuti,Zombie,1976,Afrobeats,
+Angélique Kidjo,Agolo,1994,Afrobeats,
+Magic System,1er Gaou,1999,Afrobeats,
+2Baba,African Queen,2004,Afrobeats,
+P-Square,Do Me,2007,Afrobeats,
+D'banj,Oliver Twist,2012,Afrobeats,
+P-Square,Personally,2013,Afrobeats,
+Yemi Alade,Johnny,2013,Afrobeats,
+Kizz Daniel,Woju,2014,Afrobeats,
+Wizkid,Ojuelegba,2014,Afrobeats,
+Mr Eazi,Leg Over,2016,Afrobeats,
+Tekno,Pana,2016,Afrobeats,
+Davido,If,2017,Afrobeats,
+Davido,Fall,2017,Afrobeats,
+Burna Boy,Anybody,2019,Afrobeats,
+Fireboy DML,Jealous,2019,Afrobeats,
+Joeboy,Baby,2019,Afrobeats,
+Rema,Dumebi,2019,Afrobeats,
+Davido,Fem,2020,Afrobeats,
+Omah Lay,Godly,2020,Afrobeats,
+Tems,Free Mind,2020,Afrobeats,
+Wizkid,Essence,2020,Afrobeats,
+Fireboy DML,Peru,2021,Afrobeats,
+Joeboy,Sip (Alcohol),2021,Afrobeats,
+Asake,Terminator,2022,Afrobeats,
+Ayra Starr,Rush,2022,Afrobeats,
+Burna Boy,Last Last,2022,Afrobeats,
+Kizz Daniel & Tekno,Buga (Lo Lo Lo),2022,Afrobeats,
+Libianca,People,2022,Afrobeats,
+Omah Lay,soso,2022,Afrobeats,
+Oxlade,KU LO SA,2022,Afrobeats,
+Rema,Calm Down,2022,Afrobeats,
+Asake,Lonely At The Top,2023,Afrobeats,
+Burna Boy,City Boys,2023,Afrobeats,
+Tems,Me & U,2023,Afrobeats,
+Tyla,Water,2023,Afrobeats,
+Tems,Love Me JeJe,2024,Afrobeats,
+DJ Sumbody,Monate Mpolaye,2018,Amapiano,
+DJ Sumbody,Ayepyep,2018,Amapiano,
+Samthing Soweto,Akulaleki,2019,Amapiano,
+Samthing Soweto,AmaDM,2019,Amapiano,
+Sha Sha,Tender Love,2019,Amapiano,
+Tyla,Getting Late,2019,Amapiano,
+Vigro Deep,Untold Stories,2019,Amapiano,
+Boohle,Mama,2020,Amapiano,
+DBN Gogo,Khuza Gogo,2020,Amapiano,
+De Mthuda,John Wick,2020,Amapiano,
+Kabza De Small,Sponono,2020,Amapiano,
+Sha Sha,Woza,2020,Amapiano,
+Busta 929,Umsebenzi Wethu,2020,Amapiano,
+DJ Maphorisa & Tyler ICU,Banyana,2021,Amapiano,
+Daliwonga,Abo Mvelo,2021,Amapiano,
+"Kabza De Small, DJ Maphorisa & Ami Faku",Abalele,2021,Amapiano,
+Kamo Mphela,Nkulunkulu,2021,Amapiano,
+Major League DJz,Dinaledi,2020,Amapiano,
+Mellow & Sleazy & Felo Le Tee,Bopha,2021,Amapiano,
+Musa Keys,Selema (Po Po),2021,Amapiano,
+Wanitwa Mos & Master KG,Dali Nguwe,2021,Amapiano,
+Pabi Cooper,Isphithiphithi,2021,Amapiano,
+Young Stunna,Adiwele,2021,Amapiano,
+Kelvin Momo,Amukelani,2021,Amapiano,
+Uncle Waffles,Tanzania,2022,Amapiano,
+Kamo Mphela,Dalie,2023,Amapiano,
+Tyla,Truth or Dare,2023,Amapiano,
+Tyler ICU,Mnike,2023,Amapiano,
+TitoM & Yuppe,Tshwala Bam,2024,Amapiano,
+Tyla,Jump,2024,Amapiano,
+Brenda Fassie,Weekend Special,1983,Kwaito,
+Yvonne Chaka Chaka,I'm in Love with a DJ,1985,Kwaito,
+Yvonne Chaka Chaka,Umqombothi,1988,Kwaito,
+Brenda Fassie,Too Late for Mama,1989,Kwaito,
+Brenda Fassie,Black President,1990,Kwaito,
+Boom Shaka,It's About Time,1993,Kwaito,
+Brenda Fassie,Vulindlela,1997,Kwaito,
+Brenda Fassie,Memeza,1997,Kwaito,
+TKZee,Palafala,1997,Kwaito,
+Trompies,Magasman,1997,Kwaito,
+Bongo Maffin,Thathisigubhu,1998,Kwaito,
+TKZee,Shibobo / The Final Countdown,1998,Kwaito,
+TKZee,Dlala Mapantsula,1998,Kwaito,
+TKZee,Mambotjie,1998,Kwaito,
+Trompies,Sweety Lavo,1998,Kwaito,
+Brenda Fassie,Nomakanjani,1999,Kwaito,
+Mandoza,Uzoyithola Kanjani?,1999,Kwaito,
+TKZee,We Love This Place,1998,Kwaito,
+Lebo Mathosa,I Love Music,2000,Kwaito,
+Mandoza,Nkalakatha,2000,Kwaito,
+Zola,Mdlwembe,2000,Kwaito,
+Mapaputsi,Izinja,2001,Kwaito,
+Kabelo,Pantsula 4 Life,2002,Kwaito,
+Mafikizolo,Ndihamba Nawe,2003,Kwaito,
+Mafikizolo,Kwela Kwela,2003,Kwaito,
+Malaika,Destiny,2003,Kwaito,
+Mzekezeke,Akekh'ugogo,2003,Kwaito,
+Brown Dash,Phants' Komthunzi Welanga,2004,Kwaito,
+Brown Dash,Vum Vum,2004,Kwaito,
+Mafikizolo,Emlanjeni,2004,Kwaito,
+Malaika,2 Bob,2004,Kwaito,
+Mandoza,Indoda,2004,Kwaito,
+Zola,Bhambatha,2004,Kwaito,
+Chomee,Jiver Sexy,2006,Kwaito,
+Big Nuz,Umlilo,2009,Kwaito,
+Professor,Jezebel,2010,Kwaito,
+Sonja Herholdt,Ek Verlang Na Jou,1978,Afrikaans,
+Anton Goosen,Kruidjie Roer My Nie,1979,Afrikaans,
+Laurika Rauch,Kinders van die Wind,1979,Afrikaans,
+David Kramer,Royal Hotel,1981,Afrikaans,
+Bles Bridges,Ruiter van die Windjie,1982,Afrikaans,
+David Kramer,Hak Hom Blokkies,1983,Afrikaans,
+Laurika Rauch,Op Blouberg se Strand,1983,Afrikaans,
+Coenie de Villiers,Karoonag,1987,Afrikaans,
+Johannes Kerkorrel,Hillbrow,1989,Afrikaans,
+Johannes Kerkorrel,Sit Dit Af,1989,Afrikaans,
+Koos Kombuis,Lisa se Klavier,1989,Afrikaans,
+Johannes Kerkorrel,Halala Afrika,1990,Afrikaans,
+Koos Kombuis,Johnny Is Nie Dood Nie,1990,Afrikaans,
+Laurika Rauch,Stuur Groete aan Mannetjies Roux,1990,Afrikaans,
+Valiant Swart,Die Mystic Boer,1996,Afrikaans,
+Karen Zoid,Afrikaners is Plesierig,2001,Afrikaans,
+Kurt Darren,Meisie Meisie,2001,Afrikaans,
+Steve Hofmeyr,Pampoen,2002,Afrikaans,
+Juanita du Plessis,Ska-Rumba,2004,Afrikaans,
+Karen Zoid,Aeroplane Jane,2004,Afrikaans,
+Chris Chameleon,Ek Herhaal Jou,2005,Afrikaans,
+Robbie Wessels,Leeuloop,2005,Afrikaans,
+Theuns Jordaan,Tjailatyd,2005,Afrikaans,
+Theuns Jordaan,Beautiful in Beaufort-Wes,2001,Afrikaans,
+Bok van Blerk,De la Rey,2006,Afrikaans,
+Fokofpolisiekar,Antibiotika,2008,Afrikaans,
+Lianie May,Boeremeisie,2007,Afrikaans,
+Kurt Darren,Kaptein,2008,Afrikaans,
+Bok van Blerk,Die Kaplyn,2009,Afrikaans,
+Bok van Blerk,Tyd om te Trek,2009,Afrikaans,
+Die Heuwels Fantasties,Noorderlig,2009,Afrikaans,
+Die Heuwels Fantasties,Vinger Alleen,2009,Afrikaans,
+Jack Parow,Cooler as Ekke,2009,Afrikaans,
+Kurt Darren,Loslappie,2009,Afrikaans,
+Theuns Jordaan,Sonvanger,2001,Afrikaans,
+Snotkop,Parapapa,2009,Afrikaans,
+Jack Parow,Dans Dans Dans,2011,Afrikaans,
+Spoegwolf,Lenie Blou,2012,Afrikaans,
+Francois van Coke & Karen Zoid,Toe Vind Ek Jou,2015,Afrikaans,
+Fokofpolisiekar,Komma,2017,Afrikaans,
+Jo Black,Skepe,2016,Afrikaans,
+The Edwin Hawkins Singers,Oh Happy Day,1968,Gospel,
+Don Moen,God Will Make a Way,1990,Gospel,
+CeCe Winans,Alabaster Box,1999,Gospel,
+Yolanda Adams,Open My Heart,1999,Gospel,
+Donnie McClurkin,We Fall Down,2000,Gospel,
+Mary Mary,Shackles (Praise You),2000,Gospel,
+MercyMe,I Can Only Imagine,2001,Gospel,
+Michael W. Smith,Above All,2001,Gospel,
+Rebecca Malope,Umoya Wam,1997,Gospel,
+Casting Crowns,Who Am I,2003,Gospel,
+Chris Tomlin,How Great Is Our God,2004,Gospel,
+Don Moen,Thank You Lord,2004,Gospel,
+Joyous Celebration,Tambira Jehova,2004,Gospel,
+Kirk Franklin,Imagine Me,2005,Gospel,
+Hillsong Worship,Mighty to Save,2006,Gospel,
+Marvin Sapp,Never Would Have Made It,2007,Gospel,
+Kirk Franklin,I Smile,2011,Gospel,
+Matt Redman,"10,000 Reasons (Bless the Lord)",2011,Gospel,
+Tamela Mann,Take Me to the King,2012,Gospel,
+Hillsong UNITED,Oceans (Where Feet May Fail),2013,Gospel,
+Tasha Cobbs Leonard,Break Every Chain,2013,Gospel,
+Nathaniel Bassey,Imela,2014,Gospel,
+Chris Tomlin,Good Good Father,2015,Gospel,
+Sinach,Way Maker,2015,Gospel,
+Travis Greene,Intentional,2015,Gospel,
+Travis Greene,Made a Way,2015,Gospel,
+Hillsong Worship,What a Beautiful Name,2016,Gospel,
+Cory Asbury,Reckless Love,2017,Gospel,
+Lauren Daigle,You Say,2018,Gospel,
+Hillsong Worship,King of Kings,2019,Gospel,
+Kirk Franklin,Love Theory,2019,Gospel,
+Brandon Lake,Gratitude,2020,Gospel,
+Elevation Worship,Graves Into Gardens,2020,Gospel,
+CeCe Winans,Believe For It,2021,Gospel,
+Elevation Worship & Maverick City Music,Jireh,2021,Gospel,
+Ludwig van Beethoven,Symphony No. 5,1808,Classical,1644892943
+Ludwig van Beethoven,Ode to Joy,1824,Classical,1777251753
+Ludwig van Beethoven,Für Elise,1810,Classical,693368007
+Ludwig van Beethoven,Moonlight Sonata,1801,Classical,1452351734
+Wolfgang Amadeus Mozart,Eine kleine Nachtmusik,1787,Classical,1452537423
+Wolfgang Amadeus Mozart,Rondo alla Turca,1783,Classical,309476107
+Wolfgang Amadeus Mozart,Lacrimosa (Requiem),1791,Classical,402684012
+Wolfgang Amadeus Mozart,The Marriage of Figaro Overture,1786,Classical,159394606
+Wolfgang Amadeus Mozart,Symphony No. 40,1788,Classical,1535767048
+Johann Sebastian Bach,Toccata and Fugue in D Minor,1704,Classical,1452552106
+Johann Sebastian Bach,Air on the G String,1731,Classical,762655020
+Johann Sebastian Bach,Cello Suite No. 1 (Prelude),1720,Classical,1398581234
+Johann Sebastian Bach,"Jesu, Joy of Man's Desiring",1723,Classical,513093890
+Antonio Vivaldi,The Four Seasons: Spring,1725,Classical,693711975
+Antonio Vivaldi,The Four Seasons: Summer,1725,Classical,693711980
+Antonio Vivaldi,The Four Seasons: Winter,1725,Classical,693711984
+Johann Pachelbel,Canon in D,1680,Classical,303301897
+George Frideric Handel,Hallelujah Chorus,1742,Classical,693368074
+Pyotr Ilyich Tchaikovsky,Swan Lake,1877,Classical,769180972
+Pyotr Ilyich Tchaikovsky,Dance of the Sugar Plum Fairy,1892,Classical,539249553
+Pyotr Ilyich Tchaikovsky,1812 Overture,1882,Classical,693368080
+Pyotr Ilyich Tchaikovsky,Waltz of the Flowers,1892,Classical,752036438
+Edvard Grieg,In the Hall of the Mountain King,1876,Classical,339006530
+Edvard Grieg,Morning Mood,1876,Classical,339006390
+Richard Wagner,Ride of the Valkyries,1870,Classical,339006422
+Johann Strauss II,The Blue Danube,1867,Classical,339006497
+Richard Strauss,Also sprach Zarathustra,1896,Classical,418777816
+Carl Orff,O Fortuna (Carmina Burana),1937,Classical,611333098
+Gustav Holst,Jupiter (The Planets),1918,Classical,697734103
+Claude Debussy,Clair de Lune,1905,Classical,264281080
+Erik Satie,Gymnopédie No. 1,1888,Classical,339006500
+Frédéric Chopin,Nocturne Op. 9 No. 2,1832,Classical,1440761659
+Gioachino Rossini,William Tell Overture,1829,Classical,450831684
+Georges Bizet,Habanera (Carmen),1875,Classical,695469188
+Giuseppe Verdi,La donna è mobile,1851,Classical,1462742583
+Giacomo Puccini,Nessun dorma,1926,Classical,1462742333
+Maurice Ravel,Boléro,1928,Classical,1452796641
+Nikolai Rimsky-Korsakov,Flight of the Bumblebee,1900,Classical,1225721120
+Samuel Barber,Adagio for Strings,1938,Classical,594596762
+Felix Mendelssohn,Wedding March,1842,Classical,960540576
+Johannes Brahms,Hungarian Dance No. 5,1869,Classical,380233798
+Jacques Offenbach,Can-Can,1858,Classical,425482257
+Aram Khachaturian,Sabre Dance,1942,Classical,444395687
+Edward Elgar,Pomp and Circumstance March No. 1,1901,Classical,697733990
+Camille Saint-Saëns,The Swan,1886,Classical,1040278411
+Sergei Prokofiev,Dance of the Knights,1935,Classical,1387024513
+Léo Delibes,Flower Duet (Lakmé),1883,Classical,697733993
+George Gershwin,Rhapsody in Blue,1924,Classical,594513239
+Johann Strauss I,Radetzky March,1848,Classical,1452163203

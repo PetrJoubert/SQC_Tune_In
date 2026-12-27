@@ -28,7 +28,7 @@ DEFAULT_BPM = 110
 GENRES = {
     "Pop", "Rock", "Indie", "Metal", "Hip-hop", "R&B", "Soul & Funk", "Disco", "Dance", "House",
     "Country", "Jazz", "Blues", "Reggae", "Latin", "K-pop", "Afrobeats", "Amapiano", "Kwaito",
-    "Afrikaans", "Gospel",
+    "Afrikaans", "Gospel", "Classical",
 }
 
 # Additions that do not change the recording. Any other addition (live, remix, karaoke...) stays in
@@ -114,7 +114,7 @@ def cache_file(query: str) -> Path:
 last_call = 0.0
 
 
-def search(query: str) -> list[dict]:
+def search(query: str, service: str = "search") -> list[dict]:
     global last_call
     cached = cache_file(query)
     if cached.exists():
@@ -123,7 +123,7 @@ def search(query: str) -> list[dict]:
     last_call = time.monotonic()
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(f"https://itunes.apple.com/search?{query}", timeout=20) as reply:
+            with urllib.request.urlopen(f"https://itunes.apple.com/{service}?{query}", timeout=20) as reply:
                 results = json.load(reply)["results"]
             cached.parent.mkdir(parents=True, exist_ok=True)
             cached.write_text(json.dumps(results), encoding="utf-8")
@@ -147,6 +147,15 @@ def find(song: dict, by_artist: bool) -> dict | None:
     return choose(song, search(query))
 
 
+def lookup(track_ids: list[str]) -> dict[str, dict]:
+    """Exact recordings chosen by hand in the optional appleId column. Classical needs this: Apple names the orchestra."""
+    found = {}
+    for start in range(0, len(track_ids), 100):
+        query = urllib.parse.urlencode({"id": ",".join(track_ids[start:start + 100]), "entity": "song", "country": "ZA"})
+        found.update({str(r["trackId"]): r for r in search(query, "lookup") if r.get("trackId") and r.get("previewUrl")})
+    return found
+
+
 def read_songs(path: Path = SONGS) -> list[dict]:
     with path.open(encoding="utf-8-sig", newline="") as file:
         songs = list(csv.DictReader(file))
@@ -155,7 +164,7 @@ def read_songs(path: Path = SONGS) -> list[dict]:
         key = (compact(song["artist"]), compact(song["title"]))
         if song["genre"] not in GENRES:
             problems.append(f"line {line}: unknown genre {song['genre']!r}")
-        if not re.fullmatch(r"(19|20)\d\d", song["year"] or ""):
+        if not re.fullmatch(r"(1[5-9]|20)\d\d", song["year"] or ""):
             problems.append(f"line {line}: bad year {song['year']!r}")
         if key in seen:
             problems.append(f"line {line}: duplicate {song['artist']} - {song['title']}")
@@ -169,9 +178,13 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     songs = read_songs()
     deck, unmatched = [], []
+    chosen = lookup([song["appleId"] for song in songs if song.get("appleId")])
     per_artist = Counter(compact(song["artist"]) for song in songs)
     for number, song in enumerate(songs, start=1):
-        track = find(song, by_artist=per_artist[compact(song["artist"])] > 1)
+        if song.get("appleId"):
+            track = chosen.get(song["appleId"])
+        else:
+            track = find(song, by_artist=per_artist[compact(song["artist"])] > 1)
         print(f"{number}/{len(songs)} {'ok  ' if track else 'MISS'} {song['artist']} - {song['title']}", flush=True)
         if not track:
             unmatched.append(song)
@@ -188,7 +201,7 @@ def main() -> None:
     lines = ",\n".join(json.dumps(entry, ensure_ascii=False) for entry in deck)
     DECK.write_text(f"[\n{lines}\n]\n", encoding="utf-8", newline="\n")
     with UNMATCHED.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, ["artist", "title", "year", "genre"], lineterminator="\n")
+        writer = csv.DictWriter(file, ["artist", "title", "year", "genre", "appleId"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(unmatched)
     print(f"\n{len(deck)} songs in deck.json, {len(unmatched)} in unmatched.csv")

@@ -66,7 +66,7 @@ def fetch(artists: list[str]) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    songs = read_songs()
+    songs = [song for song in read_songs() if song["genre"] != "Classical"]  # dated by when it was written
     missing = [a for a in dict.fromkeys(s["artist"] for s in songs) if not cache_file(a).exists()]
     with ThreadPoolExecutor(PARALLEL) as pool:
         list(pool.map(fetch, [missing[i:i + BATCH] for i in range(0, len(missing), BATCH)]))
@@ -83,7 +83,7 @@ def main() -> None:
         else:
             rows.append({**song, "wikidata": min(years)})
     with REPORT.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, ["artist", "title", "year", "genre", "wikidata"], lineterminator="\n")
+        writer = csv.DictWriter(file, ["artist", "title", "year", "genre", "wikidata"], lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
     print(f"{agreed} of {len(songs)} years agree, {len(rows)} differ (tools/year_check.csv), {unknown} not in Wikidata")
