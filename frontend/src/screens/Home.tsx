@@ -1,6 +1,12 @@
 import type { HostId } from '../hosts/art'
 import { Go } from './parts'
 
+/** Shared games on several phones. */
+export interface Together {
+  onOpen: () => void
+  onJoin: () => void
+}
+
 export const Brand = () => <img id="brand" src={`${import.meta.env.BASE_URL}logo/logo.svg`} alt="SQC" />
 
 const Title = ({ host }: { host: HostId }) =>
@@ -15,8 +21,8 @@ const Title = ({ host }: { host: HostId }) =>
     <h1 aria-label="Tune In">TUNE<br />IN</h1>
   )
 
-export const Home = ({ host, checked, problems, onStart, onSongs }: {
-  host: HostId; checked: number; problems: number; onStart: () => void; onSongs: () => void
+export const Home = ({ host, checked, problems, onStart, onSongs, together }: {
+  host: HostId; checked: number; problems: number; onStart: () => void; onSongs: () => void; together?: Together | undefined
 }) => (
   <>
     <div id="content">
@@ -25,6 +31,12 @@ export const Home = ({ host, checked, problems, onStart, onSongs }: {
     </div>
     <div id="foot">
       <Go onClick={onStart}>START</Go>
+      {together && (
+        <div className="pair">
+          <button className="go alt" onClick={together.onOpen}>PLAY TOGETHER</button>
+          <button className="go alt" onClick={together.onJoin}>JOIN GAME</button>
+        </div>
+      )}
       {checked > 0 && <button className="quit" onClick={onSongs}>Song check: {problems ? `${problems} to fix` : 'all good'}</button>}
     </div>
   </>

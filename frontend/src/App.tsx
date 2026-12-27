@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { clipPlayer } from './audio/clipPlayer'
 import { cheer, groan, jingle } from './audio/sfx'
 import { enoughSongs, matchingSongs } from './game/deck'
@@ -7,12 +7,11 @@ import type { Answer } from './game/rules'
 import { hostNow, playerNow, reduce, type Action } from './game/state'
 import { loadLog, loadSettings, playable, saveLog, saveSettings, type ClipResult } from './game/storage'
 import type { Song, State } from './game/types'
-import { BACKDROPS } from './hosts/art'
-import { Confetti } from './hosts/Confetti'
+import { CALM } from './hosts/mood'
+import { Phone } from './hosts/Phone'
 import { speech } from './hosts/speech'
-import { Stage } from './hosts/Stage'
 import { line, type Cue } from './hosts/voice'
-import { Brand, Home } from './screens/Home'
+import { Brand, Home, type Together } from './screens/Home'
 import { Question } from './screens/Question'
 import { Pick, Players, Settings } from './screens/Setup'
 import { Songs } from './screens/Songs'
@@ -23,19 +22,18 @@ const PREVIEW_MS = 2500
 const newSeed = () => Math.floor(Math.random() * 4294967296)
 const firstState = (): State => ({ screen: 'home', settings: loadSettings(), hosts: [], host: 'frog', game: null })
 
-export function App() {
+export function App({ together }: { together?: Together | undefined }) {
   const [state, setState] = useState(firstState)
   const latest = useRef(state)
   const [deck, setDeck] = useState<Song[]>([])
   const [problem, setProblem] = useState('')
   const [log, setLog] = useState(loadLog)
-  const [mood, setMood] = useState<{ kind: 'happy' | 'sad' | ''; key: number; confetti: boolean }>({ kind: '', key: 0, confetti: false })
+  const [mood, setMood] = useState(CALM)
   const [nodding, setNodding] = useState(false)
   const nodTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   /** When sound first started for this attempt, for the speed bonus. */
   const startedAt = useRef<number | null>(null)
   const player = useSyncExternalStore(clipPlayer.subscribe, clipPlayer.getState)
-  const talking = useSyncExternalStore(speech.subscribe, () => speech.talking)
 
   const { screen, settings, game } = state
   const host = hostNow(state)
@@ -142,17 +140,6 @@ export function App() {
   const quit = () => act({ type: 'show', screen: 'home' }, 'home')
   const set = (values: Partial<State['settings']>) => act({ type: 'set', settings: values })
 
-  /** The host's eyes follow a tap. */
-  const look = (e: PointerEvent<HTMLDivElement>) => {
-    const face = e.currentTarget.querySelector('#host')
-    if (!face) return
-    const box = face.getBoundingClientRect()
-    const limit = (value: number, most: number) => Math.max(-most, Math.min(most, value))
-    const x = limit((e.clientX - box.x - box.width / 2) / 30, 4)
-    const y = limit((e.clientY - box.y - box.height / 3) / 50, 3)
-    face.querySelectorAll<SVGElement>('.pupils').forEach((p) => (p.style.transform = `translate(${x}px,${y}px)`))
-  }
-
   const view = () => {
     switch (screen) {
       case 'home': {
@@ -160,7 +147,7 @@ export function App() {
         return (
           <Home
             host={host} checked={results.length} problems={results.filter((r) => r !== 'ok').length}
-            onStart={() => act({ type: 'show', screen: 'players' }, 'players')} onSongs={() => act({ type: 'show', screen: 'songs' })}
+            onStart={() => act({ type: 'show', screen: 'players' }, 'players')} onSongs={() => act({ type: 'show', screen: 'songs' })} together={together}
           />
         )
       }
@@ -204,14 +191,12 @@ export function App() {
 
   const playing = nodding || (screen === 'question' && player.status === 'playing')
   const bpm = nodding || !game ? PREVIEW_BPM : game.question.song.bpm
-  const classes = [`t-${host}`, `s-${screen}`, talking && 'talking', playing && 'playing', !playing && mood.kind].filter(Boolean).join(' ')
   return (
-    <div id="phone" className={classes} style={{ '--beat': `${60 / bpm}s` }} onPointerDown={look}>
-      <div id="strip" aria-hidden="true" dangerouslySetInnerHTML={{ __html: BACKDROPS[host] }} />
-      {screen === 'home' && <Brand />}
-      <Stage size={screen === 'settings' || screen === 'songs' ? 'small' : screen === 'question' ? 'jam' : 'big'} host={host} moodKey={mood.key} onPoke={poke} />
+    <Phone
+      host={host} screen={screen} mood={mood} bpm={playing ? bpm : 0} onPoke={poke} brand={screen === 'home' && <Brand />}
+      size={screen === 'settings' || screen === 'songs' ? 'small' : screen === 'question' ? 'jam' : 'big'}
+    >
       {view()}
-      {mood.confetti && <Confetti key={mood.key} />}
-    </div>
+    </Phone>
   )
 }

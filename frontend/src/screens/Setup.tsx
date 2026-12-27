@@ -51,6 +51,8 @@ interface SettingsProps {
   matching: number
   ready: boolean
   problem: string
+  /** A shared game has no Steal. */
+  shared?: boolean
   onSet: Set
   onSay: Say
   onReload: () => void
@@ -58,7 +60,7 @@ interface SettingsProps {
   onQuit: () => void
 }
 
-export function Settings({ values, deck, matching, ready, problem, onSet, onSay, onReload, onPlay, onQuit }: SettingsProps) {
+export function Settings({ values, deck, matching, ready, problem, shared = false, onSet, onSay, onReload, onPlay, onQuit }: SettingsProps) {
   const to = values.to ?? THIS_YEAR
   const available = GENRES.filter((genre) => deck.some((song) => song.genre === genre))
   const say = (key: string | number, on = true, name = String(key)) => onSay(on ? (SAY[key] ?? '') : (SAY.off ?? '').replace('{v}', name))
@@ -123,7 +125,7 @@ export function Settings({ values, deck, matching, ready, problem, onSet, onSay,
         <div className="panel">
           <p className="lab">Party twists (tap to hear the rule)</p>
           <Chips
-            options={TWISTS} chosen={(t) => values.twists.includes(t)}
+            options={shared ? TWISTS.filter((t) => t !== 'Steal') : TWISTS} chosen={(t) => values.twists.includes(t)}
             onTap={(t) => { const twists = toggle(values.twists, t); onSet({ twists }); say(t, twists.includes(t)) }}
           />
         </div>
@@ -137,7 +139,7 @@ export function Settings({ values, deck, matching, ready, problem, onSet, onSay,
               {!deck.length ? 'Loading songs...' : matching < MIN_SONGS ? `${matching} songs match. You need ${MIN_SONGS}.`
                 : ready ? `${matching} songs match` : 'Year and Timeline need newer music. Add a genre.'}
             </p>
-            <Go onClick={onPlay} disabled={!ready}>PLAY</Go>
+            <Go onClick={onPlay} disabled={!ready}>{shared ? 'NEXT' : 'PLAY'}</Go>
           </>
         )}
         <Quit onQuit={onQuit} />

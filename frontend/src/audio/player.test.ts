@@ -79,6 +79,15 @@ describe('ClipPlayer', () => {
     expect(audio.paused).toBe(true)
   })
 
+  it('starts at a fixed place when told to, as in a shared game', async () => {
+    const { audio, player } = setup()
+    player.load('a', 0.25)
+    void player.play(10)
+    audio.ready()
+    await settle()
+    expect(player.getState().offset).toBe(5)
+  })
+
   it('replays from the same place', async () => {
     const audio = new FakeAudio()
     const random = vi.fn().mockReturnValueOnce(0.25).mockReturnValue(0.9)

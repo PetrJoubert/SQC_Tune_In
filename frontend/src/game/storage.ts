@@ -43,6 +43,18 @@ export function cleanSettings(saved: unknown, thisYear: number): Settings {
 }
 
 export const loadSettings = (): Settings => cleanSettings(read('tunein.settings'), THIS_YEAR)
+/** Shared games remember their own settings: Steal is not offered, and the speed bonus starts switched on. */
+const SHARED_DEFAULTS: Settings = { ...DEFAULTS, twists: ['Speed bonus', '50/50'] }
+export function loadSharedSettings(): Settings {
+  const settings = cleanSettings(read('tunein.shared') ?? SHARED_DEFAULTS, THIS_YEAR)
+  return { ...settings, twists: settings.twists.filter((twist) => twist !== 'Steal') }
+}
+export const saveSharedSettings = (settings: Settings): void => write('tunein.shared', settings)
+
+/** The last room this phone opened, so it can be deleted when the next one opens. */
+export const loadRoomCode = (): unknown => read('tunein.room')
+export const saveRoomCode = (code: string | null): void => write('tunein.room', code)
+
 export const saveSettings = (settings: Settings): void => write('tunein.settings', settings)
 
 /** How each clip behaved on this phone. "reported" came from the Not working button. */

@@ -196,3 +196,26 @@ input[type=range]{height:44px}
 .log{list-style:none;display:grid;gap:6px;font-size:18px}
 .log li{background:var(--w);border:2px solid var(--ink);border-radius:8px;padding:6px 12px;user-select:text;-webkit-user-select:text}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+
+/* shared games */
+.go.alt{background:var(--w);color:var(--ink)}
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.crew div{width:calc(20% - 5px);position:relative;background:var(--w);border:3px solid var(--ink);border-radius:12px;padding:4px 2px;font-size:14px;text-align:center}
+.crew svg{display:block;width:100%;height:52px}
+.crew .fx{display:none}
+.crew .away{opacity:.45}
+.crew .done{background:var(--ink);color:var(--y)}
+.crew .done svg{background:var(--y);border-radius:8px}
+a.go{display:block;text-align:center;text-decoration:none}
+.flip.short{width:100%;padding:12px 14px}
+.flip.short .yr{font-size:36px}
+.scores i.plus{font-style:normal;margin-right:12px;font-size:18px}
+.scores .me{box-shadow:0 0 0 3px var(--ink)}
+.s-results .scores div{padding:2px 16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.pair .go{font-size:19px;padding:12px 4px 8px;min-height:50px}
+.code{font-family:var(--font);font-size:44px;line-height:1;letter-spacing:7px;text-indent:7px;text-align:center;user-select:text;-webkit-user-select:text}
+input.code{width:100%;background:var(--w);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:16px 0 8px}
+input.code::placeholder{color:#8a8a8a}
+.enter{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column}
+.s-lobby .panel{padding:8px 12px 4px}

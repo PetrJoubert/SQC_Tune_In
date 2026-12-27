@@ -33,6 +33,7 @@ export class ClipPlayer {
   private listeners = new Set<() => void>()
   private url = ''
   private offset: number | null = null
+  private at: number | undefined
   private run = 0
   private stopTimer: ReturnType<typeof setTimeout> | undefined
   private readonly audio: AudioLike
@@ -51,10 +52,12 @@ export class ClipPlayer {
     return () => this.listeners.delete(listener)
   }
 
-  /** Choose the clip before the tap, so it is ready when the player is. An empty url is a silent clip. */
-  load(url: string): void {
+  /** Choose the clip before the tap, so it is ready when the player is. An empty url is a silent clip.
+   *  `at` (0 to 1) fixes where it starts, so several phones hear the same part. */
+  load(url: string, at?: number): void {
     this.stop()
     this.url = url
+    this.at = at
     this.offset = null
     this.set(IDLE)
     if (url) {
@@ -82,7 +85,7 @@ export class ClipPlayer {
       metadata.catch(() => undefined) // whichever fails first is reported; the other is ignored
       await Promise.race([metadata, playing.then(() => metadata)])
       if (!current()) return
-      this.offset ??= pickOffset(this.audio.duration, clipSeconds, this.random)
+      this.offset ??= pickOffset(this.audio.duration, clipSeconds, () => this.at ?? this.random())
       await this.seek(this.offset)
       if (!current()) return
       await withTimeout(playing)

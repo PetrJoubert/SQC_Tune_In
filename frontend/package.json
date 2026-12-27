@@ -9,11 +9,13 @@
     "typecheck": "tsc -b",
     "lint": "oxlint --deny-warnings src",
     "test": "vitest run",
+    "check:rules": "node check-rules.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource/luckiest-guy": "^5.0.0",
     "@fontsource/patrick-hand": "^5.0.0",
+    "firebase": "^13.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

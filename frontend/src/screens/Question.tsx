@@ -43,6 +43,8 @@ interface Props {
   game: Game
   settings: Settings
   player: PlayerState
+  /** Shown under the answers, such as the time left in a shared game. */
+  note?: string
   onPlay: () => void
   onReplay: () => void
   onFifty: () => void
@@ -52,7 +54,7 @@ interface Props {
 }
 
 /** Nothing here may show or name the song, in the page or on the lock screen. */
-export function Question({ game, settings, player, onPlay, onReplay, onFifty, onBroken, onAnswer, onQuit }: Props) {
+export function Question({ game, settings, player, note, onPlay, onReplay, onFifty, onBroken, onAnswer, onQuit }: Props) {
   const { question, crossed, cut, heard, failures } = game
   const busy = player.status === 'loading'
   const waiting = !heard && !busy && player.status !== 'playing'
@@ -84,6 +86,7 @@ export function Question({ game, settings, player, onPlay, onReplay, onFifty, on
         )}
       </div>
       <div id="foot">
+        {note && <p className="note" role="status">{note}</p>}
         <div className="links">
           <button className="quit" onClick={onBroken}>Not working?</button>
           <Quit onQuit={onQuit} ask />
