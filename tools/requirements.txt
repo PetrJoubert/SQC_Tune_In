@@ -1,0 +1,2 @@
+# build_deck.py and check_years.py use only the Python standard library.
+# The optional tempo step (spec section 6) would add librosa here.

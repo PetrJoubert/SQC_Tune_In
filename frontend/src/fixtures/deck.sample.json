@@ -1,0 +1,402 @@
+[
+ {
+  "id": 1,
+  "title": "Harbour Lights",
+  "artist": "The Paper Comets",
+  "year": 1984,
+  "genre": "Pop",
+  "bpm": 112,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 2,
+  "title": "Gold Rush Heart",
+  "artist": "Lerato Vale",
+  "year": 2016,
+  "genre": "Rock",
+  "bpm": 100,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 3,
+  "title": "Static Summer",
+  "artist": "Polar Disco Club",
+  "year": 1997,
+  "genre": "Hip-hop",
+  "bpm": 128,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 4,
+  "title": "Jacaranda Drive",
+  "artist": "Sunday Motel",
+  "year": 2009,
+  "genre": "Dance",
+  "bpm": 92,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 5,
+  "title": "Paper Aeroplane",
+  "artist": "Kite Season",
+  "year": 1978,
+  "genre": "Pop",
+  "bpm": 118,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 6,
+  "title": "Night Shift",
+  "artist": "The Lantern Twins",
+  "year": 2021,
+  "genre": "Rock",
+  "bpm": 124,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 7,
+  "title": "Slow Satellite",
+  "artist": "Nova Kite",
+  "year": 2003,
+  "genre": "Hip-hop",
+  "bpm": 96,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 8,
+  "title": "Copper Sky",
+  "artist": "The Tin Owls",
+  "year": 1972,
+  "genre": "Dance",
+  "bpm": 104,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 9,
+  "title": "Midnight Ferry",
+  "artist": "Glass Orchard",
+  "year": 1989,
+  "genre": "Pop",
+  "bpm": 108,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 10,
+  "title": "Velvet Engine",
+  "artist": "DJ Marula",
+  "year": 2013,
+  "genre": "Rock",
+  "bpm": 122,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 11,
+  "title": "Low Tide Radio",
+  "artist": "Marble Parade",
+  "year": 1994,
+  "genre": "Hip-hop",
+  "bpm": 98,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 12,
+  "title": "Lemon Street",
+  "artist": "Bright Arcade",
+  "year": 2001,
+  "genre": "Dance",
+  "bpm": 116,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 13,
+  "title": "Winter Kite",
+  "artist": "Ruby Falls",
+  "year": 1981,
+  "genre": "Pop",
+  "bpm": 90,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 14,
+  "title": "Sunset Ledger",
+  "artist": "Thabo & The Wires",
+  "year": 2018,
+  "genre": "Rock",
+  "bpm": 110,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 15,
+  "title": "Cardboard Moon",
+  "artist": "The Soft Alarms",
+  "year": 1967,
+  "genre": "Hip-hop",
+  "bpm": 102,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 16,
+  "title": "Electric Picnic",
+  "artist": "Mila North",
+  "year": 1999,
+  "genre": "Dance",
+  "bpm": 126,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 17,
+  "title": "Paper Lanterns",
+  "artist": "Oslo Balcony",
+  "year": 1976,
+  "genre": "Pop",
+  "bpm": 104,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 18,
+  "title": "Seven Red Kites",
+  "artist": "The Postcards",
+  "year": 1983,
+  "genre": "Pop",
+  "bpm": 120,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 19,
+  "title": "Borrowed Umbrella",
+  "artist": "Nomsa Rain",
+  "year": 1992,
+  "genre": "Pop",
+  "bpm": 96,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 20,
+  "title": "Window Seat Waltz",
+  "artist": "Cinder & Pine",
+  "year": 2006,
+  "genre": "Pop",
+  "bpm": 88,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 21,
+  "title": "Tin Roof Holiday",
+  "artist": "Quiet Giants",
+  "year": 1986,
+  "genre": "Rock",
+  "bpm": 126,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 22,
+  "title": "Salt and Static",
+  "artist": "The Long Weekend",
+  "year": 1995,
+  "genre": "Rock",
+  "bpm": 138,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 23,
+  "title": "Marigold Machine",
+  "artist": "Ivory Garage",
+  "year": 2004,
+  "genre": "Rock",
+  "bpm": 132,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 24,
+  "title": "Thunder on Loan",
+  "artist": "Crow Parliament",
+  "year": 1979,
+  "genre": "Rock",
+  "bpm": 124,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 25,
+  "title": "Corner Shop Kings",
+  "artist": "MC Teaspoon",
+  "year": 1990,
+  "genre": "Hip-hop",
+  "bpm": 94,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 26,
+  "title": "Bus Fare Blues",
+  "artist": "Kasi Comet",
+  "year": 1999,
+  "genre": "Hip-hop",
+  "bpm": 90,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 27,
+  "title": "Gold Tooth Grammar",
+  "artist": "Professor Puddle",
+  "year": 2008,
+  "genre": "Hip-hop",
+  "bpm": 98,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 28,
+  "title": "Elevator Etiquette",
+  "artist": "Big Quiet",
+  "year": 2017,
+  "genre": "Hip-hop",
+  "bpm": 86,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 29,
+  "title": "Neon Laundry",
+  "artist": "Saturn Disco Unit",
+  "year": 1994,
+  "genre": "Dance",
+  "bpm": 128,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 30,
+  "title": "Pulse Pavilion",
+  "artist": "Klub Kettle",
+  "year": 2002,
+  "genre": "Dance",
+  "bpm": 130,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 31,
+  "title": "Glitter Tax",
+  "artist": "Vera Voltage",
+  "year": 2011,
+  "genre": "Dance",
+  "bpm": 126,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 32,
+  "title": "Sunrise Receipt",
+  "artist": "The Afterhours",
+  "year": 2020,
+  "genre": "Dance",
+  "bpm": 124,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 33,
+  "title": "Telephone Garden",
+  "artist": "Mossy Phones",
+  "year": 1974,
+  "genre": "Pop",
+  "bpm": 108,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 34,
+  "title": "Room for Two Moons",
+  "artist": "Astrid Bloom",
+  "year": 2019,
+  "genre": "Pop",
+  "bpm": 100,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 35,
+  "title": "Gravel Heart",
+  "artist": "Diesel Choir",
+  "year": 1988,
+  "genre": "Rock",
+  "bpm": 140,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 36,
+  "title": "Last Train to Loud",
+  "artist": "The Brake Lights",
+  "year": 2014,
+  "genre": "Rock",
+  "bpm": 134,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 37,
+  "title": "Pocket Full of Bass",
+  "artist": "Lil Thermos",
+  "year": 2005,
+  "genre": "Hip-hop",
+  "bpm": 92,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 38,
+  "title": "Rhyme Insurance",
+  "artist": "Aunty Cadence",
+  "year": 1985,
+  "genre": "Hip-hop",
+  "bpm": 102,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 39,
+  "title": "Laser Picnic",
+  "artist": "Tempo Tantrum",
+  "year": 1998,
+  "genre": "Dance",
+  "bpm": 136,
+  "previewUrl": "",
+  "storeUrl": ""
+ },
+ {
+  "id": 40,
+  "title": "Dance Like Furniture",
+  "artist": "Sofa System",
+  "year": 2015,
+  "genre": "Dance",
+  "bpm": 122,
+  "previewUrl": "",
+  "storeUrl": ""
+ }
+]

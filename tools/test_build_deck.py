@@ -1,0 +1,55 @@
+"""Run:  .venv\\Scripts\\python.exe -m unittest discover -s tools"""
+
+import unittest
+
+from build_deck import choose, same_artist, same_title
+
+
+def track(artist, title, year=2000, album="", **extra):
+    return {"trackId": 1, "artistName": artist, "trackName": title, "collectionName": album,
+            "releaseDate": f"{year}-01-01", "previewUrl": "https://x/p.m4a", **extra}
+
+
+class Matching(unittest.TestCase):
+    def test_harmless_extras_are_accepted(self):
+        for found in ["Yeah! (feat. Lil Jon & Ludacris)", "Yeah! - Remastered 2011", "Yeah! (2004 Remaster)",
+                      "Yeah! [Single Version]", 'Yeah! (From "A Film" Soundtrack)', "YEAH"]:
+            self.assertTrue(same_title("Yeah!", found), found)
+
+    def test_other_versions_are_rejected(self):
+        for found in ["Yeah! (Live)", "Yeah! (Live Aid)", "Yeah! - Live at Wembley", "Yeah! (Club Remix)", "Yeah! (Karaoke Version)",
+                      "Yeah! (Acoustic)", "Yeah! (Instrumental)", "Yeah! (Taylor's Version)", "Yeah Yeah"]:
+            self.assertFalse(same_title("Yeah!", found), found)
+
+    def test_real_titles_keep_their_words(self):
+        self.assertTrue(same_title("Live Forever", "Live Forever (Remastered)"))
+        self.assertTrue(same_title("Doo Wop (That Thing)", "Doo Wop (That Thing)"))
+        self.assertTrue(same_title("Don't Let Go (Love)", "Don’t Let Go (Love)"))
+
+    def test_artists(self):
+        self.assertTrue(same_artist("OutKast", "Outkast"))
+        self.assertTrue(same_artist("Beyoncé", "Beyonce"))
+        self.assertTrue(same_artist("The Weeknd", "The Weeknd & ROSALÍA"))
+        self.assertTrue(same_artist("Earth, Wind & Fire", "Earth, Wind and Fire"))
+        self.assertTrue(same_artist("Jacksons", "The Jacksons"))
+        self.assertFalse(same_artist("Queen", "Queen Tribute Band"))
+
+
+class Choosing(unittest.TestCase):
+    song = {"artist": "Queen", "title": "Song", "year": "1975"}
+
+    def test_prefers_original_year_and_a_studio_album(self):
+        best = choose(self.song, [
+            track("Queen", "Song", 1975, "Live at Home", trackId=1),
+            track("Queen", "Song", 2015, "Again", trackId=2),
+            track("Queen", "Song", 1975, "Opera", trackId=3),
+        ])
+        self.assertEqual(best["trackId"], 3)
+
+    def test_never_guesses(self):
+        self.assertIsNone(choose(self.song, [track("Someone Else", "Song"), track("Queen", "Song (Remix)")]))
+        self.assertIsNone(choose(self.song, [track("Queen", "Song", previewUrl=None)]))
+
+
+if __name__ == "__main__":
+    unittest.main()

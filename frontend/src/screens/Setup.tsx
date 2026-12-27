@@ -1,0 +1,145 @@
+import type { HostId } from '../hosts/art'
+import { Drawing } from '../hosts/Host'
+import { HOST_NAMES, PLAYER_LINES, SAY } from '../hosts/voice'
+import { HOST_IDS } from '../game/state'
+import {
+  CLIPS, FIRST_YEAR, GENRES, LEVELS, MIN_SONGS, MODES, MODE_NAMES, TARGETS, THIS_YEAR, TWISTS, type Settings as Values, type Song,
+} from '../game/types'
+import { Chips, Go, Quit } from './parts'
+
+type Say = (text: string) => void
+type Set = (settings: Partial<Values>) => void
+
+export const Players = ({ count, onSet, onSay, onNext, onQuit }: { count: number; onSet: Set; onSay: Say; onNext: () => void; onQuit: () => void }) => (
+  <>
+    <div id="content">
+      <h2>Who's playing?</h2>
+      <div className="count">
+        {[1, 2, 3, 4].map((n) => (
+          <button key={n} aria-pressed={n === count} onClick={() => { onSet({ players: n }); onSay(PLAYER_LINES[n - 1] ?? '') }}>{n}</button>
+        ))}
+      </div>
+    </div>
+    <div id="foot"><Go onClick={onNext}>NEXT</Go><Quit onQuit={onQuit} /></div>
+  </>
+)
+
+export const Pick = ({ players, taken, host, onPreview, onChoose, onQuit }: {
+  players: number; taken: HostId[]; host: HostId; onPreview: (id: HostId) => void; onChoose: () => void; onQuit: () => void
+}) => (
+  <>
+    <div id="content">
+      <h2>{players > 1 ? `Player ${taken.length + 1}, choose` : 'Choose one'}</h2>
+      <div className="pick">
+        {HOST_IDS.map((id) => (
+          <button key={id} aria-pressed={id === host} disabled={taken.includes(id)} onClick={() => onPreview(id)}>
+            <Drawing id={id} /><span>{HOST_NAMES[id]}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div id="foot"><Go onClick={onChoose}>{`PLAY AS ${HOST_NAMES[host].toUpperCase()}`}</Go><Quit onQuit={onQuit} /></div>
+  </>
+)
+
+/** Switches one option on or off. */
+const toggle = <T,>(list: T[], item: T): T[] => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item])
+
+interface SettingsProps {
+  values: Values
+  deck: Song[]
+  matching: number
+  problem: string
+  onSet: Set
+  onSay: Say
+  onReload: () => void
+  onPlay: () => void
+  onQuit: () => void
+}
+
+export function Settings({ values, deck, matching, problem, onSet, onSay, onReload, onPlay, onQuit }: SettingsProps) {
+  const to = values.to ?? THIS_YEAR
+  const available = GENRES.filter((genre) => deck.some((song) => song.genre === genre))
+  const say = (key: string | number, on = true, name = String(key)) => onSay(on ? (SAY[key] ?? '') : (SAY.off ?? '').replace('{v}', name))
+
+  const setYear = (end: 'from' | 'to', year: number) => {
+    const from = end === 'from' ? year : Math.min(values.from, year)
+    const last = end === 'to' ? year : Math.max(to, year)
+    onSet({ from, to: last >= THIS_YEAR ? null : last })
+  }
+  const sayYears = () => onSay(to < 1990 ? 'Vintage! I approve.' : values.from >= 2010 ? 'Only new stuff? My knees feel old.' : 'A good spread of years.')
+  const setGenre = (genre: string) => {
+    const genres = toggle(values.genres, genre)
+    const all = !genres.length || genres.length === available.length
+    onSet({ genres: all ? [] : genres })
+    if (all) say('All')
+    else say(genre, genres.includes(genre))
+  }
+  const slider = (end: 'from' | 'to', label: string, value: number) => (
+    <input
+      type="range" aria-label={label} min={FIRST_YEAR} max={THIS_YEAR} value={value}
+      onChange={(e) => setYear(end, Number(e.target.value))} onPointerUp={sayYears} onKeyUp={sayYears}
+    />
+  )
+
+  return (
+    <>
+      <div id="content">
+        <div className="panel">
+          <p className="lab">Music from {values.from} to {to}</p>
+          {slider('from', 'Earliest year', values.from)}
+          {slider('to', 'Latest year', to)}
+        </div>
+        <div className="panel">
+          <p className="lab">Genres: {values.genres.length ? `${values.genres.length} picked` : 'all'}</p>
+          <button className="chip all" aria-pressed={!values.genres.length} onClick={() => { onSet({ genres: [] }); say('All') }}>All genres</button>
+          <Chips options={available} chosen={(g) => values.genres.includes(g)} onTap={setGenre} />
+        </div>
+        <div className="panel">
+          <p className="lab">Game modes (pick one or more)</p>
+          <Chips
+            options={MODES} name={(m) => MODE_NAMES[m]} chosen={(m) => values.modes.includes(m)}
+            onTap={(m) => {
+              const modes = toggle(values.modes, m)
+              if (!modes.length) return onSay('Keep at least one mode. Even I need a job.')
+              onSet({ modes })
+              say(m, modes.includes(m), MODE_NAMES[m])
+            }}
+          />
+        </div>
+        <div className="panel">
+          <p className="lab">Points target</p>
+          <Chips options={TARGETS} chosen={(t) => t === values.target} onTap={(target) => { onSet({ target }); say(target) }} />
+        </div>
+        <div className="panel">
+          <p className="lab">Difficulty</p>
+          <Chips options={LEVELS} chosen={(l) => l === values.level} onTap={(level) => { onSet({ level }); say(level) }} />
+        </div>
+        <div className="panel">
+          <p className="lab">Clip length</p>
+          <Chips options={CLIPS} name={(c) => `${c} s`} chosen={(c) => c === values.clip} onTap={(clip) => { onSet({ clip }); say(clip) }} />
+        </div>
+        <div className="panel">
+          <p className="lab">Party twists (tap to hear the rule)</p>
+          <Chips
+            options={TWISTS} chosen={(t) => values.twists.includes(t)}
+            onTap={(t) => { const twists = toggle(values.twists, t); onSet({ twists }); say(t, twists.includes(t)) }}
+          />
+        </div>
+      </div>
+      <div id="foot">
+        {problem ? (
+          <><p className="note" role="alert">{problem}</p><Go onClick={onReload}>TRY AGAIN</Go></>
+        ) : (
+          <>
+            <p className="note" aria-live="polite">
+              {!deck.length ? 'Loading songs...' : matching < MIN_SONGS ? `${matching} songs match. You need ${MIN_SONGS}.` : `${matching} songs match`}
+            </p>
+            <Go onClick={onPlay} disabled={matching < MIN_SONGS}>PLAY</Go>
+          </>
+        )}
+        <Quit onQuit={onQuit} />
+      </div>
+    </>
+  )
+}

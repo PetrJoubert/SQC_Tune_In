@@ -1,0 +1,217 @@
+import { describe, expect, it } from 'vitest'
+import sample from '../fixtures/deck.sample.json'
+import { draw, makeChoices, matchingSongs, randomFrom } from './deck'
+import { canReplay, fiftyReady, gameOver, hostNow, playerNow, reduce, roundNow, type Action } from './state'
+import { DEFAULTS, cleanSettings, playable } from './storage'
+import type { Game, Level, Mode, Settings, Song, State } from './types'
+
+const deck: Song[] = sample
+const everything: Partial<Settings> = { from: 1950, modes: ['title', 'artist', 'year', 'timeline'], twists: ['Steal', 'Speed bonus', 'Streaks', 'Double round', '50/50'] }
+
+const run = (state: State, ...actions: Action[]) => actions.reduce(reduce, state)
+const begin = (settings: Partial<Settings> = {}, seed = 1): State =>
+  run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl', 'cat', 'lion'], host: 'frog', game: null }, { type: 'start', deck, seed })
+const gameOf = (state: State): Game => {
+  if (!state.game) throw new Error('no game')
+  return state.game
+}
+const rightAnswer = (game: Game): string | number => {
+  const { mode, song } = game.question
+  if (mode === 'title') return song.title
+  if (mode === 'artist') return song.artist
+  if (mode === 'year') return song.year
+  const line = game.timelines[playerNow(game)] ?? []
+  const after = line.findIndex((year) => year >= song.year)
+  return after < 0 ? line.length : after
+}
+const wrongAnswer = (game: Game): string | number => {
+  const { mode, song, choices } = game.question
+  if (mode === 'year') return song.year + 10
+  if (mode === 'timeline') {
+    const line = game.timelines[playerNow(game)] ?? []
+    return song.year > (line[0] ?? 0) ? 0 : line.length
+  }
+  return choices.find((c) => c !== (mode === 'title' ? song.title : song.artist)) ?? ''
+}
+const reply = (state: State, right: boolean, seconds = 99): State =>
+  run(state, { type: 'ready' }, { type: 'answer', answer: (right ? rightAnswer : wrongAnswer)(gameOf(state)), seconds })
+
+describe('songs', () => {
+  it('filters by year and genre', () => {
+    const some = matchingSongs(deck, { from: 1980, to: 1999, genres: ['Pop', 'Rock'] })
+    expect(some.length).toBeGreaterThan(0)
+    expect(some.every((s) => s.year >= 1980 && s.year <= 1999 && ['Pop', 'Rock'].includes(s.genre))).toBe(true)
+    expect(matchingSongs(deck, { from: 1950, to: null, genres: [] })).toHaveLength(deck.length)
+  })
+  it('plays every song before repeating, and never twice running', () => {
+    const random = randomFrom(3)
+    const played: Song[] = []
+    let queue: Song[] = []
+    for (let i = 0; i < deck.length * 3; i++) {
+      const next = draw(queue, deck, random, played.at(-1))
+      expect(next.song.id).not.toBe(played.at(-1)?.id)
+      played.push(next.song)
+      queue = next.queue
+    }
+    for (let lap = 0; lap < 3; lap++) expect(new Set(played.slice(lap * deck.length, (lap + 1) * deck.length).map((s) => s.id)).size).toBe(deck.length)
+  })
+  it.each<[Level, number]>([['Easy', 3], ['Medium', 4], ['Hard', 4]])('%s has %i different choices with the right one', (level, count) => {
+    for (const song of deck) for (const field of ['title', 'artist'] as const) {
+      const choices = makeChoices(field, song, deck, deck, level, randomFrom(song.id))
+      expect(new Set(choices).size).toBe(count)
+      expect(choices).toContain(song[field])
+    }
+  })
+  it('draws wrong answers from the genre, and on Hard the decade first', () => {
+    const find = (title: string) => deck.find((s) => s.title === title) as Song
+    const make = (n: number, year: number, genre: string): Song => ({ ...(deck[0] as Song), id: n, title: `t${n}`, artist: `a${n}`, year, genre })
+    for (const title of makeChoices('title', deck[0] as Song, deck, deck, 'Medium', randomFrom(1))) expect(find(title).genre).toBe('Pop')
+    const era = [1, 2, 3, 4].map((n) => make(n, 1980 + n, 'Pop'))
+    const rest = [5, 6, 7, 8].map((n) => make(n, 2010, 'Pop'))
+    expect(makeChoices('title', era[0] as Song, [], [...rest, ...era], 'Hard', randomFrom(1)).toSorted()).toEqual(['t1', 't2', 't3', 't4'])
+    expect(makeChoices('title', era[0] as Song, [], [...rest, ...era.slice(0, 2)], 'Hard', randomFrom(1))).toContain('t2')
+  })
+})
+
+describe('a game', () => {
+  it('needs 20 matching songs', () => {
+    expect(begin({ genres: ['Pop'] }).game).toBeNull()
+    expect(begin({ genres: ['Pop', 'Rock'] }).screen).toBe('pass')
+  })
+  it('gives each player a timeline with one matching year', () => {
+    const game = gameOf(begin({ players: 4, from: 1985 }))
+    expect(game.timelines).toHaveLength(4)
+    expect(game.timelines.every((line) => line.length === 1 && (line[0] ?? 0) >= 1985)).toBe(true)
+  })
+  it('keeps one mode for a whole round', () => {
+    let state = begin({ players: 3, modes: ['year', 'title'], twists: [], target: 2000 })
+    const modes: Mode[] = []
+    for (let i = 0; i < 9; i++) {
+      modes.push(gameOf(state).question.mode)
+      state = run(reply(state, false), { type: 'next' })
+    }
+    expect(modes).toEqual(['year', 'year', 'year', 'title', 'title', 'title', 'year', 'year', 'year'])
+  })
+  it('passes a miss to the next player to steal, then carries on in order', () => {
+    const missed = reply(begin({ players: 3 }), false)
+    const game = gameOf(missed)
+    expect(missed.screen).toBe('pass')
+    expect(playerNow(game)).toBe(1)
+    expect(hostNow(missed)).toBe('owl')
+    expect(game.crossed).toHaveLength(1)
+    expect(game.question.choices).toContain(game.crossed[0])
+    expect(fiftyReady(game, missed.settings)).toBe(false)
+    const stolen = reply(missed, true, 0)
+    expect(gameOf(stolen).scores).toEqual([0, 50, 0])
+    expect(gameOf(stolen).streaks).toEqual([0, 0, 0])
+    const next = run(stolen, { type: 'next' })
+    expect(playerNow(gameOf(next))).toBe(1)
+    expect(gameOf(next).crossed).toEqual([])
+  })
+  it('ends the turn when the steal misses too', () => {
+    const state = reply(reply(begin(), false), false)
+    expect(state.screen).toBe('reveal')
+    expect(gameOf(state).outcome).toEqual({ player: 1, points: 0, notes: [] })
+  })
+  it('does not offer a steal when playing alone or with Steal off', () => {
+    expect(reply(begin({ players: 1 }), false).screen).toBe('reveal')
+    expect(reply(begin({ twists: [] }), false).screen).toBe('reveal')
+  })
+  it('adds a right year to the timeline of whoever placed it', () => {
+    const first = reply(begin({ modes: ['timeline'], twists: [] }), true)
+    expect(gameOf(first).timelines.map((line) => line.length)).toEqual([2, 1])
+    for (let seed = 1; seed < 30; seed++) {
+      const start = begin({ modes: ['timeline'] }, seed)
+      const game = gameOf(start)
+      if (game.question.song.year === game.timelines[0]?.[0]) continue // cannot miss
+      const stolen = gameOf(reply(reply(start, false), true))
+      expect(stolen.timelines.map((line) => line.length)).toEqual([1, 2])
+      expect(stolen.timelines[1]).toEqual(stolen.timelines[1]?.toSorted((a, b) => a - b))
+    }
+  })
+  it('limits replays by difficulty and resets them for a steal', () => {
+    const left = (level: Level) => {
+      let state = run(begin({ level }), { type: 'ready' })
+      for (let i = 0; i < 5; i++) state = run(state, { type: 'replay' })
+      return gameOf(state).replays
+    }
+    expect([left('Easy'), left('Medium'), left('Hard')]).toEqual([5, 1, 0])
+    const steal = reply(run(begin(), { type: 'replay' }), false)
+    expect(canReplay(gameOf(steal), steal.settings)).toBe(true)
+  })
+  it('50/50 removes two wrong choices, once per game', () => {
+    const state = run(begin({ twists: ['50/50'] }), { type: 'ready' }, { type: 'fifty' })
+    const game = gameOf(state)
+    expect(new Set(game.cut).size).toBe(2)
+    expect(game.cut).not.toContain(game.question.song.title)
+    expect(run(state, { type: 'fifty' })).toBe(state)
+    expect(game.fiftyUsed).toEqual([true, false])
+  })
+  it('picks a double round from 2 to 4', () => {
+    const rounds = new Set(Array.from({ length: 60 }, (_, seed) => gameOf(begin({}, seed)).doubleRound + 1))
+    expect([...rounds].toSorted()).toEqual([2, 3, 4])
+  })
+})
+
+describe('a clip that does not work', () => {
+  it('brings a new song for the same player and mode, with no penalty and 50/50 returned', () => {
+    const before = run(begin(), { type: 'ready' }, { type: 'fifty' }, { type: 'replay' })
+    const after = run(before, { type: 'skip', failed: false })
+    const [a, b] = [gameOf(before), gameOf(after)]
+    expect(after.screen).toBe('question')
+    expect(b.question.song.id).not.toBe(a.question.song.id)
+    expect(b.question.serial).toBe(a.question.serial + 1)
+    expect(b).toMatchObject({ turn: a.turn, scores: a.scores, streaks: a.streaks, fiftyUsed: [false, false], cut: [], replays: 0, heard: false })
+    expect(b.question.mode).toBe(a.question.mode)
+  })
+  it('counts failures in a row until one plays', () => {
+    const failed = run(begin(), { type: 'ready' }, ...Array.from({ length: 3 }, (): Action => ({ type: 'skip', failed: true })))
+    expect(gameOf(failed).failures).toBe(3)
+    expect(gameOf(run(failed, { type: 'heard' })).failures).toBe(0)
+  })
+  it('ends the turn if it happens on a steal', () => {
+    const state = run(reply(begin(), false), { type: 'ready' }, { type: 'skip', failed: false })
+    expect(state.screen).toBe('reveal')
+    expect(gameOf(state).scores).toEqual([0, 0])
+  })
+})
+
+describe('whole games', () => {
+  it.each([1, 2, 3, 4])('finishes with %i players, equal turns and one winner', (players) => {
+    for (let seed = 0; seed < 40; seed++) {
+      const luck = randomFrom(seed + 1000)
+      const level = (['Easy', 'Medium', 'Hard'] as const)[seed % 3]
+      let state = begin({ ...everything, players, level }, seed)
+      let steps = 0
+      while (state.screen !== 'end') {
+        if (++steps > 3000) throw new Error('the game never ends')
+        if (state.screen === 'reveal') state = run(state, { type: 'next' })
+        else if (luck() < 0.1) state = run(state, { type: 'ready' }, { type: 'skip', failed: false })
+        else if (state.screen === 'question') state = reply(state, luck() < 0.6, luck() * 12)
+        else state = reply(state, luck() < 0.6, luck() * 12)
+      }
+      const game = gameOf(state)
+      expect((game.turn + 1) % players).toBe(0)
+      expect(gameOver(game, state.settings)).toBe(true)
+      expect(Math.max(...game.scores)).toBeGreaterThanOrEqual(1000)
+      expect(roundNow(game)).toBeGreaterThan(0)
+      for (const line of game.timelines) expect(line).toEqual(line.toSorted((a, b) => a - b))
+    }
+  })
+  it('is the same again from the same seed', () => expect(begin(everything, 7)).toEqual(begin(everything, 7)))
+})
+
+describe('saved settings', () => {
+  it('falls back to the defaults', () => {
+    for (const bad of [null, 'x', 3, [], { modes: [], clip: 7, players: 9, to: 'x' }]) expect(cleanSettings(bad, 2026)).toEqual(DEFAULTS)
+  })
+  it('keeps good values and drops unknown ones', () => {
+    expect(cleanSettings({ genres: ['Pop', 'Polka'], modes: ['year', 'nope'], to: 2026, from: 1960 }, 2027)).toMatchObject({ genres: ['Pop'], modes: ['year'], to: 2026, from: 1960 })
+  })
+  it('leaves out reported songs only', () => {
+    const [a, b] = deck as [Song, Song]
+    const left = playable(deck, { [a.id]: 'reported', [b.id]: 'failed' })
+    expect(left).toHaveLength(deck.length - 1)
+    expect(left).toContain(b)
+  })
+})

@@ -1,0 +1,17 @@
+.env*
+node_modules/
+dist/
+.venv/
+tools/.cache/
+data/
+*.log
+specs/
+__pycache__/
+*.tsbuildinfo
+
+# Local only: planning notes stay off the public site (spec section 9: publish only app code, the song list and the deck)
+docs/
+CLAUDE.md
+.claude/
+tools/unmatched.csv
+tools/year_check.csv

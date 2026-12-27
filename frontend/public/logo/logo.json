@@ -1,0 +1,7 @@
+{
+  "Tune In": {
+    "accent": "#f87171",
+    "second": "#c026d3",
+    "glyph": "<path d=\"M-14 6V0A14 14 0 0 1 14 0V6\"/><path d=\"M-16 4H-9V15H-16ZM9 4H16V15H9Z\"/>"
+  }
+}

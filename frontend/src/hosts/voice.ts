@@ -1,0 +1,35 @@
+/* What the hosts say, ported from docs/prototype/src/game.js. {p} is the player, {v} a setting. */
+import type { HostId } from './art'
+
+export type Cue = 'home' | 'players' | 'settings' | 'ready' | 'listen' | 'right' | 'wrong' | 'end' | 'poke'
+
+export const HOST_NAMES:Record<HostId,string>={frog:'Ribbit',elephant:'Bongo',owl:'Hoot',radio:'Dial',cat:'Biscuit',squid:'Squiggle',giraffe:'Stretch',lion:'Mango',panda:'Domino',sloth:'Snooze'};
+export const VOICE:Record<HostId,Record<Cue,string[]>>={
+squid:{home:["Squiggle here! Fresh from the deep end."],players:["How many? I've got arms for everyone."],settings:["Poke buttons. I'd use all ten."],ready:["{p}, dive in!"],listen:["Ooh, this one makes my fins wiggle."],right:["INK-credible!","Ten arms up for you!"],wrong:["Bit of a wash-out.","I'm blaming the water pressure."],end:["Tide's out. Show's over."],poke:["Squelch.","The fish is my manager."]},
+giraffe:{home:["Hi, I'm Stretch. The view up here is great."],players:["How many of you down there?"],settings:["Aim high with these settings."],ready:["{p}, stand tall!"],listen:["Let it travel all the way up my neck."],right:["Head and shoulders above!","A towering performance."],wrong:["That went right under me.","Reach higher next time."],end:["Lovely set. My neck needs a lie down."],poke:["Ticklish neck!","The ladybug rides for free."]},
+lion:{home:["Mango's the name. King of the playlist."],players:["How big is the pride tonight?"],settings:["Choose boldly."],ready:["{p}, show me your roar!"],listen:["Quiet in the jungle."],right:["ROARSOME!","Fit for a king."],wrong:["Not even a purr.","The pride is disappointed."],end:["Long live the winner!"],poke:["Mind the mane.","I spent an hour on this hair."]},
+panda:{home:["Domino. I came for snacks, stayed for songs."],players:["How many are sharing the bamboo?"],settings:["Set it. I'll chew."],ready:["{p}, roll on up!"],listen:["Mid-chew. Listening."],right:["Pan-tastic!","You earned a shoot of bamboo."],wrong:["I'd nap that one off.","Black, white, and wrong all over."],end:["Good game. Snack time."],poke:["Boop accepted.","Soft, yes. Free, no."]},
+sloth:{home:["Hey... I'm Snooze... take your time..."],players:["How many... no rush..."],settings:["I'd change them... eventually..."],ready:["{p}... whenever you're ready..."],listen:["Mmm... slow jam... please..."],right:["Wow... that was... quick.","Nice one... I'll clap tomorrow."],wrong:["Aww... so close... ish.","Happens to the best... zzz."],end:["Done already...?"],poke:["...ow. In a minute.","The snail is the fast one."]},
+frog:{home:["Evening! Ribbit here. Tonight I'm your host."],players:["How many of you? The pond seats four."],settings:["Choose wisely. Or don't, I'm a frog."],ready:["{p}, hop to it!"],listen:["Hush now. This one's a banger."],right:["RIBBIT-ing stuff!","Tongue-tied with pride."],wrong:["That guess croaked.","Lily pad of shame for you."],end:["What a night. I need a swim."],poke:["Mind the bow tie.","The fly is staff. Don't eat him."]},
+elephant:{home:["Hello! I'm Bongo. I never forget a tune."],players:["How many? I've got room on my back."],settings:["Set it up. I'll remember what you picked."],ready:["{p}, your turn. Trunks crossed!"],listen:["All ears. Literally."],right:["TOOT TOOT! Spot on!","Unforgettable. I'd know."],wrong:["I'll try to forget that one.","Not even close, peanut."],end:["Big finish. Big applause. Big me."],poke:["Careful, new headphones!","My friend the mouse is very brave."]},
+owl:{home:["Good evening. Professor Hoot. Class is in session."],players:["How many students today?"],settings:["Configure the examination."],ready:["{p}, to the front of the class."],listen:["Silence, please. Listen closely."],right:["Correct. Top marks.","A wise answer. Almost as wise as me."],wrong:["See me after class.","Who taught you that? Not I."],end:["Class dismissed. Results below."],poke:["Do not touch the professor.","My cassette takes notes."]},
+radio:{home:["Kzzt... you're live with Dial!"],players:["How many listeners tonight?"],settings:["Twiddle my knobs. Politely."],ready:["{p}, you're on air!"],listen:["Coming to you in glorious mono."],right:["Caller, you've WON!","Loud and clear. Correct!"],wrong:["Static. Pure static.","We're experiencing technical guesses."],end:["That's all from us. Kzzt."],poke:["Careful with the aerial.","I was vintage before it was cool."]},
+cat:{home:["Oh, hi. I'm Biscuit. I was just listening to my own theme tune."],players:["How many of you? I have limited cushions."],settings:["Fiddle away. I'll judge quietly."],ready:["{p}, you're up. No peeking, everyone else."],listen:["Shhh. Ears like mine don't miss a beat."],right:["Purr-fect. I hate that I said that.","Look at you! I'd clap, but, paws."],wrong:["I've coughed up better guesses.","So close. In a very distant way."],end:["Good game. Somebody feed the DJ."],poke:["Mind the headphones.","Pet me once. Twice is a fee."]}};
+/* one line per setting, spoken when it is switched on */
+export const SAY:Record<string,string>={
+ title:"Song names. Say it like you wrote it.",artist:"Artists. Who is that voice?",year:"Years. Set your time machine.",timeline:"Timeline. Put it where it belongs.",
+ 500:"First to 500. A quick one.",1000:"1000 points. A proper game.",1500:"1500. Settle in.",2000:"2000? I'll order food.",
+ All:"Everything! Pure chaos. I love it.",Indie:"Indie. You probably heard it first.",Metal:"Metal! Protect your neck.","Soul & Funk":"Soul and funk. Feel that bass.",Disco:"Disco! Flares are optional.",House:"House. Feet, start moving.",Country:"Country. Boots on.",Jazz:"Jazz. Nod and look clever.",Blues:"Blues. I woke up this morning...",Reggae:"Reggae. Easy does it.",Latin:"Latin! Hips only.","K-pop":"K-pop. Learn the dance first.",Afrobeats:"Afrobeats! Shoulders ready.",Kwaito:"Kwaito! Old-school township heat.",Gospel:"Gospel. Hands in the air.",
+ Easy:"Easy mode. Three choices. I won't tell anyone.",Medium:"Medium. A sensible person's choice.",Hard:"HARD?! Bold. No replays for you.",
+ Pop:"Pop! Guilty pleasures welcome.",Rock:"Rock. Air guitar is compulsory.","Hip-hop":"Hip-hop. Nod like you mean it.","R&B":"R&B. Smooth choice.",Dance:"Dance! Move the coffee table.",Afrikaans:"Afrikaans! Sokkie shoes on.",Amapiano:"Amapiano! Listen to that log drum.",
+ 5:"Five seconds? Blink and it's gone.",10:"Ten seconds. Just right.",20:"Twenty. Plenty of time to overthink.",30:"The full thirty. Make yourself a sandwich.",
+ 'Steal':"Steal: you miss, the next player grabs it for 50.",'Speed bonus':"Speed bonus: answer fast for up to 50 extra.",'Streaks':"Streaks: third right answer in a row scores 1.5x.",'Double round':"Double round: one surprise round counts twice.",'50/50':"50/50: once each, bin two wrong answers.",
+ off:"{v} is off. Spoilsport."
+};
+
+export const PLAYER_LINES = ['Solo? Just you and me, then.', 'A duel! Lovely.', 'Three! Someone will sulk.', 'Full house. Guard the phone.']
+
+export function line(host: HostId, cue: Cue, player = ''): string {
+  const lines = VOICE[host][cue]
+  return (lines[Math.floor(Math.random() * lines.length)] ?? '').replace('{p}', player)
+}
