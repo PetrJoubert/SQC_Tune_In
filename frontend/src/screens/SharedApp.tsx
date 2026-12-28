@@ -1,7 +1,9 @@
 /** One game on several phones. The room holds the facts; `playShared` turns them into the game on every phone. */
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { clipPlayer } from '../audio/clipPlayer'
+import { music } from '../audio/music'
 import { cheer, groan, jingle } from '../audio/sfx'
+import { TUNE_BPM } from '../audio/tune'
 import { enoughSongs, matchingSongs } from '../game/deck'
 import { loadDeck } from '../game/loadDeck'
 import type { Answer } from '../game/rules'
@@ -14,8 +16,10 @@ import { CALM, type Mood } from '../hosts/mood'
 import { Phone } from '../hosts/Phone'
 import { speech } from '../hosts/speech'
 import { line } from '../hosts/voice'
+import { Waves } from '../hosts/Waves'
 import { openBackend, type Backend } from '../online/backend'
 import { inviteLink, isCode, isTooOld, newCode, packSetup, readRoom, whatsappLink } from '../online/room'
+import { MusicButton } from './MusicButton'
 import { Question } from './Question'
 import { Pick, Settings } from './Setup'
 import { EnterCode, Final, GetReady, Lobby, NameInput, Notice, Ready, Results, Waiting } from './Shared'
@@ -104,6 +108,18 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   }, [invited, joining])
   useEffect(() => saveSharedSettings(settings), [settings])
   useEffect(() => () => clipPlayer.load(''), [])
+  // Background music until the game starts, never during it: it would cover the clips.
+  // An invite may lead back into a running game, so then it waits until the room is known.
+  const withMusic = room ? !room.step : invited === null
+  const musicOn = useSyncExternalStore(music.subscribe, music.isPlaying)
+  useEffect(() => music.allow(withMusic), [withMusic])
+  // In the lobby every phone plays the same moment of the track.
+  const inLobby = seated && withMusic
+  useEffect(() => {
+    if (!backend || !inLobby) return
+    music.follow(() => backend.now() / 1000)
+    return () => music.follow(null)
+  }, [backend, inLobby])
 
   useEffect(() => {
     if (!backend || !code || !isCode(code)) return
@@ -298,7 +314,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   const preview = (id: HostId) => {
     setPicked(id)
     speech.say(line(id, 'home'))
-    jingle()
+    if (!musicOn) jingle()
     clearTimeout(nodTimer.current)
     setNodding(true)
     nodTimer.current = setTimeout(() => setNodding(false), PREVIEW_MS)
@@ -390,9 +406,11 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   }
 
   const { screen, size, host, body } = view()
-  const music = nodding ? PREVIEW_BPM : screen === 'question' && player.status === 'playing' ? (question?.song.bpm ?? PREVIEW_BPM) : 0
+  const bpm = nodding ? (musicOn ? TUNE_BPM : PREVIEW_BPM) : screen === 'question' && player.status === 'playing' ? (question?.song.bpm ?? PREVIEW_BPM) : 0
   return (
-    <Phone host={host} screen={screen} size={size} mood={mood} bpm={music} onPoke={() => { feel('happy'); speech.say(line(host, 'poke')) }}>
+    <Phone host={host} screen={screen} size={size} mood={mood} bpm={bpm} bop={musicOn ? TUNE_BPM : 0} onPoke={() => { feel('happy'); speech.say(line(host, 'poke')) }}
+      brand={withMusic && <><Waves /><MusicButton /></>}
+    >
       {body}
     </Phone>
   )

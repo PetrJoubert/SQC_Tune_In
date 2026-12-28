@@ -1,5 +1,5 @@
 /**
- * Background music for the home and setup screens. The phone plays `tune` itself, so there is no file to load.
+ * Background music for the home and setup screens, and the lobby of a shared game. The phone plays `tune` itself, so there is no file to load.
  * Never essential, so failures are ignored.
  */
 import { loadMusic, saveMusic } from '../game/storage'
@@ -25,6 +25,8 @@ let tapped = false
 let loop: AudioBuffer | undefined
 let voice: { source: AudioBufferSourceNode; gain: GainNode; meter: AnalyserNode; from: number } | undefined
 let run = 0
+/** In a shared game: the seconds every phone agrees on, so phones in one room play in step. */
+let clock: (() => number) | null = null
 const listeners = new Set<() => void>()
 const changed = () => listeners.forEach((listener) => listener())
 
@@ -45,8 +47,9 @@ async function start(): Promise<void> {
     meter.fftSize = 1024
     meter.smoothingTimeConstant = 0.7
     source.connect(gain).connect(meter).connect(context.destination)
-    source.start()
-    voice = { source, gain, meter, from: context.currentTime }
+    const into = clock ? clock() % source.buffer.duration : 0
+    source.start(0, into)
+    voice = { source, gain, meter, from: context.currentTime - into }
     changed()
   } catch {
     // no music on this phone
@@ -71,6 +74,8 @@ export const music = {
     return () => listeners.delete(listener)
   },
   isPlaying: (): boolean => Boolean(voice),
+  /** The player's choice. On, but not heard yet, until the first tap. */
+  isOn: (): boolean => on,
   /** Fills in how strong each pitch is right now, low to high, 0 to 255. False when nothing plays. */
   hear: (into: Uint8Array<ArrayBuffer>): boolean => {
     voice?.meter.getByteFrequencyData(into)
@@ -84,10 +89,18 @@ export const music = {
     if (yes) void start()
     else stop()
   },
-  /** Must run inside a tap. Before the first tap nothing plays yet, so then this starts it. */
+  /** Keeps time with the other phones, or stops doing so. */
+  follow: (shared: (() => number) | null): void => {
+    clock = shared
+    if (!shared || !voice) return
+    stop()
+    void start()
+  },
+  /** Must run inside a tap. Switched on but not heard yet, the first tap starts it rather than switching it off. */
   toggle: (): void => {
-    on = !voice
+    on = !on || !voice
     saveMusic(on)
+    changed()
     tapped = true
     if (on) void start()
     else stop()
@@ -95,7 +108,23 @@ export const music = {
 }
 
 // Made just after the page appears, so the first tap does not have to wait for it.
-setTimeout(() => { if (allowed && on) sound ??= renderLoop() }, 700)
+setTimeout(() => {
+  if (!allowed || !on) return
+  sound ??= renderLoop()
+  // Some browsers let sound start without a tap, for a page the player visits often. Then it starts by itself.
+  try {
+    const context = audioContext()
+    const go = () => {
+      if (tapped || context.state !== 'running') return
+      tapped = true
+      void start()
+    }
+    context.addEventListener('statechange', go)
+    go()
+  } catch {
+    // no music on this phone
+  }
+}, 700)
 // iPhone allows sound only from a tap, so any first tap starts the music.
 document.addEventListener('click', () => {
   tapped = true

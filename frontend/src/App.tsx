@@ -54,10 +54,7 @@ export function App({ together }: { together: Together }) {
   useEffect(() => speech.say(line('frog', 'home')), [])
   const withMusic = WITH_MUSIC.has(screen)
   const musicOn = useSyncExternalStore(music.subscribe, music.isPlaying)
-  useEffect(() => {
-    music.allow(withMusic)
-    return () => music.allow(false)
-  }, [withMusic])
+  useEffect(() => music.allow(withMusic), [withMusic]) // on the way to a shared game it plays on, and SharedApp takes over
   useEffect(() => saveSettings(settings), [settings])
   useEffect(() => saveLog(log), [log])
 
