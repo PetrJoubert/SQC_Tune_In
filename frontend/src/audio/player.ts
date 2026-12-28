@@ -16,7 +16,7 @@ export interface PlayerState {
 /** The parts of HTMLAudioElement used here, so tests can supply a fake. */
 export type AudioLike = Pick<
   HTMLAudioElement,
-  'src' | 'preload' | 'muted' | 'currentTime' | 'duration' | 'readyState' | 'error' | 'load' | 'play' | 'pause' | 'addEventListener' | 'removeEventListener'
+  'src' | 'preload' | 'muted' | 'loop' | 'paused' | 'currentTime' | 'duration' | 'readyState' | 'error' | 'load' | 'play' | 'pause' | 'addEventListener' | 'removeEventListener'
 >
 
 const LOAD_TIMEOUT_MS = 12_000
@@ -34,6 +34,7 @@ export class ClipPlayer {
   private url = ''
   private offset: number | null = null
   private at: number | undefined
+  private held: Promise<void> | null = null
   private run = 0
   private stopTimer: ReturnType<typeof setTimeout> | undefined
   private readonly audio: AudioLike
@@ -66,9 +67,27 @@ export class ClipPlayer {
     }
   }
 
-  /** Must be called directly from a tap. Calling it again replays from the same place. */
-  async play(clipSeconds: number): Promise<void> {
+  /**
+   * Starts the clip silently, from a tap, and keeps it running until `play` makes it heard. iPhone allows sound only from
+   * a tap, so this is how several phones can start together later. Fails if the clip does not load.
+   */
+  async hold(): Promise<void> {
     this.stop()
+    if (!this.url) return
+    if (this.audio.error) this.audio.load()
+    this.audio.muted = true
+    this.audio.loop = true
+    const held = this.audio.play()
+    this.held = held
+    await withTimeout(held)
+  }
+
+  /** Must be called directly from a tap, or after `hold`. Calling it again replays from the same place. */
+  async play(clipSeconds: number): Promise<void> {
+    const held = this.audio.paused ? null : this.held
+    if (!held) this.stop()
+    this.held = null
+    this.audio.loop = false
     const run = ++this.run
     const current = () => run === this.run
     if (!this.url) {
@@ -80,7 +99,7 @@ export class ClipPlayer {
     try {
       // Muted until it is at the right place, so the wrong part is never heard.
       this.audio.muted = true
-      const playing = this.audio.play()
+      const playing = held ?? this.audio.play()
       const metadata = this.metadata() // listen at once, so an early error is not missed
       metadata.catch(() => undefined) // whichever fails first is reported; the other is ignored
       await Promise.race([metadata, playing.then(() => metadata)])
@@ -101,6 +120,8 @@ export class ClipPlayer {
 
   stop = (): void => {
     this.run++
+    this.held = null
+    this.audio.loop = false
     clearTimeout(this.stopTimer)
     this.audio.pause()
     if (this.state.status === 'playing' || this.state.status === 'loading') {

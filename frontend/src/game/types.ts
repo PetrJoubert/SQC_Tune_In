@@ -14,10 +14,10 @@ export interface Song {
 
 export const GENRES = [
   'Pop', 'Rock', 'Indie', 'Metal', 'Hip-hop', 'R&B', 'Soul & Funk', 'Disco', 'Dance', 'House', 'Country',
-  'Jazz', 'Blues', 'Reggae', 'Latin', 'K-pop', 'Afrobeats', 'Amapiano', 'Kwaito', 'Afrikaans', 'Gospel', 'Classical',
+  'Jazz', 'Blues', 'Reggae', 'Latin', 'K-pop', 'Afrobeats', 'Amapiano', 'Kwaito', 'Afrikaans', 'Gospel', 'Classical / Opera',
 ]
-/** Its "artist" is the composer and its year is when it was written, often long before FIRST_YEAR. */
-export const CLASSICAL = 'Classical'
+/** Its music from before FIRST_YEAR names the composer as the artist, and is dated by when it was written. */
+export const CLASSICAL = 'Classical / Opera'
 export const MODES = ['title', 'artist', 'year', 'timeline'] as const
 export const MODE_NAMES = { title: 'Song', artist: 'Artist', year: 'Year', timeline: 'Timeline' }
 export const TARGETS = [500, 1000, 1500, 2000]

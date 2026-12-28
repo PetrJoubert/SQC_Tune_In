@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { PlayerState } from '../audio/player'
 import type { Answer } from '../game/rules'
+import { isComposed } from '../game/deck'
 import { canReplay, fiftyReady, playerNow } from '../game/state'
 import { CLASSICAL, FIRST_YEAR, THIS_YEAR, type Game, type Settings } from '../game/types'
 import { Go, Quit } from './parts'
@@ -43,7 +44,7 @@ interface Props {
   game: Game
   settings: Settings
   player: PlayerState
-  /** Shown under the answers, such as the time left in a shared game. */
+  /** Shown under the answers, such as who is waiting in a shared game. */
   note?: string
   onPlay: () => void
   onReplay: () => void
@@ -59,12 +60,13 @@ export function Question({ game, settings, player, note, onPlay, onReplay, onFif
   const busy = player.status === 'loading'
   const waiting = !heard && !busy && player.status !== 'playing'
   const offline = failures >= 3
-  const ask = question.mode === 'artist' && question.song.genre === CLASSICAL ? 'Who composed it?' : ASK[question.mode]
+  // Many classical pieces have no singer.
+  const ask = question.mode !== 'artist' || question.song.genre !== CLASSICAL ? ASK[question.mode] : isComposed(question.song) ? 'Who composed it?' : 'Who is it by?'
   const gone = (choice: string) => crossed.includes(choice) || cut.includes(choice)
   return (
     <>
       <div id="content">
-        <h2>{offline ? 'No connection' : ask}</h2>
+        <h2>{offline ? (navigator.onLine ? 'Clip not loading' : 'No connection') : ask}</h2>
         <div className="play">
           <div className="disc" />
           <div className="bar"><i key={player.run} className={player.run ? 'run' : ''} style={{ '--clip': `${player.length}s` }} /></div>

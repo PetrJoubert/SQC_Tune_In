@@ -8,6 +8,11 @@ import { THIS_YEAR, type Settings } from '../game/types'
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789' // 32, without I, O, 0 and 1
 export const ROOM_HOURS = 24
 export const MAX_SKIP = 200
+export const NAME_LENGTH = 12
+
+/** One line, no odd characters, at most 12 letters. */
+export const cleanName = (typed: string): string =>
+  Array.from(typed.replace(/[\p{C}\s]+/gu, ' ').trimStart()).slice(0, NAME_LENGTH).join('')
 
 export const isCode = (text: string): boolean => /^[A-HJ-NP-Z2-9]{6}$/.test(text)
 export const newCode = (): string => Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => LETTERS[n % 32]).join('')
@@ -27,6 +32,7 @@ export interface StoredRoom {
   step: number
   seats: Partial<Record<HostId, string>>
   players: Record<string, HostId>
+  names: Record<string, string>
   online: Record<string, true>
 }
 
@@ -47,7 +53,7 @@ function readReply(value: unknown): Reply | null {
 }
 
 export function readRoom(raw: unknown): Room | null {
-  const { owner, created, deck, setup, step, seats, players, online, answers, cancelled } = asObject(raw)
+  const { owner, created, deck, setup, step, seats, players, names, online, answers, ready, starts, cancelled } = asObject(raw)
   if (typeof owner !== 'string' || typeof deck !== 'string' || typeof setup !== 'string' || !isNumber(created)) return null
   if (!Number.isInteger(step) || Number(step) < 0) return null
   let plan: Record<string, unknown>
@@ -61,15 +67,22 @@ export function readRoom(raw: unknown): Room | null {
     const read = Object.entries(asObject(replies)).map(([id, reply]) => [id, readReply(reply)] as const)
     return [stepOf(key), Object.fromEntries(read.filter((entry): entry is readonly [string, Reply] => entry[1] !== null))]
   })
+  const readyByStep = Object.entries(asObject(ready)).filter(([key]) => stepOf(key)).map(([key, times]) =>
+    [stepOf(key), Object.fromEntries(Object.entries(asObject(times)).filter((entry): entry is [string, number] => isNumber(entry[1])))])
+  const startTimes = Object.entries(asObject(starts)).filter(([key, time]) => stepOf(key) && isNumber(time)).map(([key, time]) => [stepOf(key), time])
   return {
     owner, created, deck, seed: plan.seed, step: Number(step),
     settings: cleanSettings(plan.settings, THIS_YEAR),
     skip: Array.isArray(plan.skip) ? plan.skip.filter(isNumber) : [],
     seats: HOST_IDS.flatMap((host) => {
       const id = asObject(seats)[host]
-      return typeof id === 'string' && asObject(players)[id] === host ? [{ host, id, online: asObject(online)[id] === true }] : []
+      if (typeof id !== 'string' || asObject(players)[id] !== host) return []
+      const name = asObject(names)[id]
+      return [{ host, id, name: typeof name === 'string' ? cleanName(name).trim() : '', online: asObject(online)[id] === true }]
     }),
     answers: Object.fromEntries(byStep),
+    ready: Object.fromEntries(readyByStep),
+    starts: Object.fromEntries(startTimes),
     cancelled: Object.keys(asObject(cancelled)).map(stepOf).filter(Boolean),
   }
 }

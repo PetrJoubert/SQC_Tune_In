@@ -8,10 +8,12 @@ import { basePoints, isOver, modeForRound, ranking, score, type Answer } from '.
 import type { Game, Question, Settings, Song } from './types'
 
 export const MIN_SHARED = 2
-/** Added to the clip length: how long the others have after the first answer. */
-export const GRACE_SECONDS = 20
+/** From "everyone is ready" to the first sound: time for the news to reach every phone, and for 3, 2, 1. */
+export const COUNTDOWN_MS = 3500
+/** How long the others wait before they may choose to carry on without someone. */
+export const PATIENCE_SECONDS = 30
 /** Raise this when a change to the rules or the drawing of songs would make old and new versions disagree. */
-const RULES_VERSION = 1
+const RULES_VERSION = 2
 
 export interface Reply {
   answer: Answer
@@ -25,6 +27,8 @@ export interface Reply {
 export interface Seat {
   host: HostId
   id: string
+  /** Empty when the player gave none. */
+  name: string
   online: boolean
 }
 
@@ -43,6 +47,10 @@ export interface Room {
   seats: Seat[]
   /** By step, then by player id. */
   answers: Record<number, Record<string, Reply>>
+  /** Who has tapped I'm ready and has the clip loaded: by step, then by player id. */
+  ready: Record<number, Record<string, number>>
+  /** When each question was started, in server time. */
+  starts: Record<number, number>
   cancelled: number[]
 }
 
@@ -138,20 +146,49 @@ export function playShared(room: Room, everySong: Song[]): SharedGame | null {
 
 export const leader = (room: Room, game: SharedGame): Seat | undefined => room.seats[ranking(game.scores)[0] ?? 0]
 
-/** When the current question closes, in server time; null until someone has answered. */
-export function deadline(room: Room): number | null {
-  const times = Object.values(room.answers[room.step] ?? {}).map((reply) => reply.at)
-  return times.length ? Math.min(...times) + (room.settings.clip + GRACE_SECONDS) * 1000 : null
+/** The step before this one that counted, or 0. */
+function lastCounted(room: Room): number {
+  let step = room.step - 1
+  while (step > 0 && room.cancelled.includes(step)) step--
+  return step
 }
 
-/** True when the question can close: cancelled, out of time, or answered by everyone still connected. */
-export function canClose(room: Room, now: number): boolean {
-  if (!room.step) return false
-  if (room.cancelled.includes(room.step)) return true
-  const end = deadline(room)
-  if (end === null) return false
-  const answers = room.answers[room.step] ?? {}
-  return now >= end || room.seats.every((seat) => !seat.online || answers[seat.id])
+/** The game waits for everyone, except a player who is disconnected and already missed the last question. */
+const isAwaited = (room: Room, seat: Seat): boolean => {
+  const last = lastCounted(room)
+  return seat.online || last === 0 || Boolean(room.answers[last]?.[seat.id])
+}
+
+/** Everyone the current question is waiting for: first to be ready, then to answer. */
+export function waitingFor(room: Room): Seat[] {
+  const done = (room.starts[room.step] ? room.answers : room.ready)[room.step] ?? {}
+  return room.seats.filter((seat) => !done[seat.id] && isAwaited(room, seat))
+}
+
+/** When the clip starts on every phone, in server time; null until the question has been started. */
+export function clipStart(room: Room): number | null {
+  const started = room.starts[room.step]
+  return started ? started + COUNTDOWN_MS : null
+}
+
+const someone = (list: Record<string, unknown> | undefined): boolean => Object.keys(list ?? {}).length > 0
+
+/** What can happen now that nobody is being waited for: start the clip, or close the question. */
+export function nextMove(room: Room): 'start' | 'close' | null {
+  if (!room.step) return null
+  if (room.cancelled.includes(room.step)) return 'close'
+  if (waitingFor(room).length) return null
+  if (!room.starts[room.step]) return someone(room.ready[room.step]) ? 'start' : null
+  return someone(room.answers[room.step]) ? 'close' : null
+}
+
+/** After a fair wait, those who are done may carry on without the rest. Never automatic. */
+export function mayCarryOn(room: Room, now: number): boolean {
+  if (!room.step || !waitingFor(room).length) return false
+  const start = clipStart(room)
+  if (start !== null) return someone(room.answers[room.step]) && now > start + (room.settings.clip + PATIENCE_SECONDS) * 1000
+  const ready = Object.values(room.ready[room.step] ?? {})
+  return ready.length > 0 && now > Math.min(...ready) + PATIENCE_SECONDS * 1000
 }
 
 /** One player's side of the current question, in the form the one-phone question screen and reducer use. */

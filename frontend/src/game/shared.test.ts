@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import sample from '../fixtures/deck.sample.json'
-import { inviteLink, isCode, newCode, packSetup, readCode, readRoom, whatsappLink } from '../online/room'
+import { cleanName, inviteLink, isCode, newCode, packSetup, readCode, readRoom, whatsappLink } from '../online/room'
 import type { Answer } from './rules'
-import { canClose, deadline, deckMark, ownGame, playShared, type Room, type SharedGame } from './shared'
+import { listNames } from '../hosts/names'
+import { clipStart, deckMark, mayCarryOn, nextMove, ownGame, playShared, waitingFor, type Room, type SharedGame } from './shared'
 import { HOST_IDS } from './state'
 import { DEFAULTS } from './storage'
 import type { Question, Settings, Song } from './types'
@@ -11,9 +12,9 @@ const deck: Song[] = sample
 const START = 1_000_000
 
 const makeRoom = (count: number, settings: Partial<Settings> = {}, seed = 7): Room => ({
-  owner: 'p0', created: START, deck: deckMark(deck), seed, skip: [], step: 1, answers: {}, cancelled: [],
+  owner: 'p0', created: START, deck: deckMark(deck), seed, skip: [], step: 1, answers: {}, ready: {}, starts: {}, cancelled: [],
   settings: { ...DEFAULTS, from: 1950, twists: [], ...settings },
-  seats: HOST_IDS.slice(0, count).map((host, i) => ({ host, id: `p${i}`, online: true })),
+  seats: HOST_IDS.slice(0, count).map((host, i) => ({ host, id: `p${i}`, name: '', online: true })),
 })
 const play = (room: Room): SharedGame => {
   const game = playShared(room, deck)
@@ -128,39 +129,64 @@ describe('a shared game', () => {
   })
 })
 
-describe('closing a question', () => {
-  const reply = (at: number) => ({ answer: 'x', seconds: 1, fifty: false, at })
+describe('moving on together', () => {
+  const reply = { answer: 'x', seconds: 1, fifty: false, at: START }
+  const all = <T,>(ids: string[], value: T): Record<string, T> => Object.fromEntries(ids.map((id) => [id, value]))
   const room = makeRoom(3, { clip: 10 })
-  it('waits for a first answer, however long it takes', () => {
-    expect([deadline(room), canClose(room, START * 9)]).toEqual([null, false])
+  const started: Room = { ...room, ready: { 1: all(['p0', 'p1', 'p2'], START) }, starts: { 1: START } }
+  const names = (r: Room) => waitingFor(r).map((seat) => seat.id)
+
+  it('starts the clip only when everyone is ready, at one moment for all', () => {
+    expect([nextMove(room), nextMove({ ...room, ready: { 1: all(['p0', 'p1'], START) } })]).toEqual([null, null])
+    expect(nextMove({ ...room, ready: started.ready })).toBe('start')
+    expect([clipStart(room), clipStart(started)]).toEqual([null, START + 3500])
   })
-  it('closes when everyone connected has answered', () => {
-    const two: Room = { ...room, answers: { 1: { p0: reply(START), p1: reply(START) } } }
-    expect(canClose(two, START)).toBe(false)
-    expect(canClose({ ...two, seats: two.seats.map((s) => ({ ...s, online: s.id !== 'p2' })) }, START)).toBe(true)
-    expect(canClose({ ...two, answers: { 1: { ...two.answers[1], p2: reply(START) } } }, START)).toBe(true)
+  it('never closes a question while someone is still answering, however long that takes', () => {
+    const two: Room = { ...started, answers: { 1: all(['p0', 'p1'], reply) } }
+    expect([names(two), nextMove(two)]).toEqual([['p2'], null])
+    expect(nextMove({ ...two, answers: { 1: all(['p0', 'p1', 'p2'], reply) } })).toBe('close')
   })
-  it('closes the clip length plus 20 seconds after the first answer', () => {
-    const one: Room = { ...room, answers: { 1: { p1: reply(START + 500), p0: reply(START) } } }
-    expect([deadline(one), canClose(one, START + 29_999), canClose(one, START + 30_000)]).toEqual([START + 30_000, false, true])
+  it('also waits for a phone that has just lost its connection', () => {
+    const away = { ...started, answers: { 1: all(['p0', 'p1'], reply) }, seats: started.seats.map((s) => ({ ...s, online: s.id !== 'p2' })) }
+    expect(nextMove(away)).toBeNull()
+    // It missed question 1, so question 2 does not wait for it...
+    const second: Room = { ...away, step: 2, ready: { 2: all(['p0', 'p1'], START) } }
+    expect(nextMove(second)).toBe('start')
+    // ...even if question 2 is cancelled, until it is back.
+    expect(names({ ...second, step: 3, cancelled: [2] })).toEqual(['p0', 'p1'])
+    expect(names({ ...second, seats: started.seats })).toEqual(['p2'])
   })
-  it('closes at once when cancelled, and never in the lobby', () => {
-    expect(canClose({ ...room, cancelled: [1] }, START)).toBe(true)
-    expect(canClose({ ...room, step: 0, cancelled: [0] }, START)).toBe(false)
+  it('lets the others choose to carry on after a fair wait', () => {
+    const ready: Room = { ...room, ready: { 1: { p0: START + 500, p1: START } } }
+    expect([mayCarryOn(room, START * 9), mayCarryOn(ready, START + 30_000), mayCarryOn(ready, START + 30_001)]).toEqual([false, false, true])
+    const answering: Room = { ...started, answers: { 1: { p0: reply } } }
+    expect([mayCarryOn(started, START * 9), mayCarryOn(answering, START + 43_500), mayCarryOn(answering, START + 43_501)]).toEqual([false, false, true])
   })
+  it('replaces a cancelled question at once, and does nothing in the lobby', () => {
+    expect(nextMove({ ...started, cancelled: [1] })).toBe('close')
+    expect(nextMove({ ...room, step: 0, cancelled: [0] })).toBeNull()
+  })
+})
+
+it('keeps names short and tidy, and falls back to the character', () => {
+  expect([cleanName('  Petr\t the   Great One '), cleanName('\u202eAnn'), cleanName('')]).toEqual(['Petr the Gre', 'Ann', ''])
+  const seats = makeRoom(5).seats.map((seat, i) => ({ ...seat, name: i ? `N${i}` : '' }))
+  expect([1, 2, 3, 5].map((n) => listNames(seats.slice(0, n)))).toEqual(['Ribbit', 'Ribbit and N1', 'Ribbit, N1 and N2', 'Ribbit, N1 and 3 more'])
 })
 
 describe('a stored room', () => {
   const stored = {
     owner: 'a', created: START, deck: 'x', setup: packSetup({ ...DEFAULTS, genres: [], twists: [], level: 'Hard' }, 42, [5]), step: 2,
-    seats: { owl: 'b', frog: 'a' }, players: { a: 'frog', b: 'owl' }, online: { a: true },
+    seats: { owl: 'b', frog: 'a' }, players: { a: 'frog', b: 'owl' }, names: { a: '  Ann\n B ', b: 5 }, online: { a: true },
+    ready: { s2: { a: 7, b: 'x' } }, starts: { s1: 8, s2: 'x' },
     answers: { s1: { a: { answer: 'T', seconds: 2, fifty: false, at: 9 } } }, cancelled: { s2: true },
   }
   it('is read back as it was written, with players in a fixed order', () => {
     const room = readRoom(stored)
     expect(room).toMatchObject({ seed: 42, skip: [5], step: 2, cancelled: [2], settings: { level: 'Hard', twists: [], genres: [] } })
-    expect(room?.seats).toEqual([{ host: 'frog', id: 'a', online: true }, { host: 'owl', id: 'b', online: false }])
+    expect(room?.seats).toEqual([{ host: 'frog', id: 'a', name: 'Ann B', online: true }, { host: 'owl', id: 'b', name: '', online: false }])
     expect(room?.answers[1]?.a?.answer).toBe('T')
+    expect([room?.ready, room?.starts]).toEqual([{ 2: { a: 7 } }, { 1: 8 }])
   })
   it('ignores anything damaged or invented', () => {
     for (const bad of [null, 'x', 5, {}, { ...stored, step: -1 }, { ...stored, step: 1.5 }, { ...stored, setup: '{' }, { ...stored, setup: '{}' }]) expect(readRoom(bad)).toBeNull()

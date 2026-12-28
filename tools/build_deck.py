@@ -28,7 +28,7 @@ DEFAULT_BPM = 110
 GENRES = {
     "Pop", "Rock", "Indie", "Metal", "Hip-hop", "R&B", "Soul & Funk", "Disco", "Dance", "House",
     "Country", "Jazz", "Blues", "Reggae", "Latin", "K-pop", "Afrobeats", "Amapiano", "Kwaito",
-    "Afrikaans", "Gospel", "Classical",
+    "Afrikaans", "Gospel", "Classical / Opera",
 }
 
 # Additions that do not change the recording. Any other addition (live, remix, karaoke...) stays in

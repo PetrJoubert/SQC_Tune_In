@@ -1,13 +1,13 @@
 /** One game on several phones. The room holds the facts; `playShared` turns them into the game on every phone. */
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { clipPlayer } from '../audio/clipPlayer'
 import { cheer, groan, jingle } from '../audio/sfx'
 import { enoughSongs, matchingSongs } from '../game/deck'
 import { loadDeck } from '../game/loadDeck'
 import type { Answer } from '../game/rules'
-import { canClose, deadline, deckMark, leader, ownGame, playShared, type Room } from '../game/shared'
+import { clipStart, deckMark, leader, mayCarryOn, nextMove, ownGame, playShared, waitingFor, type Room } from '../game/shared'
 import { HOST_IDS, reduce, type Action } from '../game/state'
-import { loadLog, loadRoomCode, loadSharedSettings, playable, saveLog, saveRoomCode, saveSharedSettings } from '../game/storage'
+import { loadLog, loadName, loadRoomCode, loadSharedSettings, playable, saveLog, saveName, saveRoomCode, saveSharedSettings } from '../game/storage'
 import type { Game, Song } from '../game/types'
 import type { HostId } from '../hosts/art'
 import { CALM, type Mood } from '../hosts/mood'
@@ -18,12 +18,26 @@ import { openBackend, type Backend } from '../online/backend'
 import { inviteLink, isCode, isTooOld, newCode, packSetup, readRoom, whatsappLink } from '../online/room'
 import { Question } from './Question'
 import { Pick, Settings } from './Setup'
-import { EnterCode, Final, Lobby, Notice, Ready, Results, Waiting } from './Shared'
+import { EnterCode, Final, GetReady, Lobby, NameInput, Notice, Ready, Results, Waiting } from './Shared'
 
 const PREVIEW_BPM = 116
 const PREVIEW_MS = 2500
-const TICK_MS = 500
+const TICK_MS = 250
+const LOST_AFTER_MS = 3000
 const newSeed = () => Math.floor(Math.random() * 4294967296)
+
+/** A weak signal often fails once and works a second later. */
+async function patiently<T>(attempt: () => Promise<T>): Promise<T> {
+  for (const wait of [800, 2500]) {
+    try {
+      return await attempt()
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith('Shared games')) throw error
+      await new Promise((resolve) => setTimeout(resolve, wait))
+    }
+  }
+  return attempt()
+}
 
 /** Keeps the room in the address, so a reload comes back to the same game. */
 function showInAddress(code: string | null): void {
@@ -41,6 +55,9 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   const [room, setRoom] = useState<Room | null>(null)
   const [missing, setMissing] = useState(false)
   const [connected, setConnected] = useState(true)
+  /** Disconnected for long enough to say so. */
+  const [lost, setLost] = useState(false)
+  const [name, setName] = useState(loadName)
   const [picked, setPicked] = useState<HostId>('frog')
   const [stage, setStage] = useState<'pick' | 'settings'>('pick')
   const [settings, setSettings] = useState(loadSharedSettings)
@@ -48,6 +65,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   /** This player's own side of the question they tapped I'm ready for. */
   const [own, setOwn] = useState<Game | null>(null)
   const ownNow = useRef(own)
+  const [clip, setClip] = useState<'loading' | 'loaded' | 'failed'>('loading')
   /** The step this phone has answered, before the room confirms it. */
   const [sent, setSent] = useState(0)
   const [atFinal, setAtFinal] = useState(false)
@@ -71,7 +89,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   const badLink = invited !== null && !isCode(invited)
   const connect = useCallback(() => {
     if (badLink) return
-    Promise.all([openBackend(), loadDeck()]).then(
+    Promise.all([patiently(openBackend), patiently(loadDeck)]).then(
       ([opened, loaded]) => { setBackend(opened); setDeck(loaded) },
       (error: unknown) => setProblem(error instanceof Error && error.message.startsWith('Shared games') ? error.message : 'Could not connect. Check your internet.'),
     )
@@ -99,14 +117,21 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
 
   useEffect(() => (backend && code && seated ? backend.arrive(code) : undefined), [backend, code, seated])
 
-  // Any phone may close the question. The first one does it; the rest are refused, which is harmless.
+  useEffect(() => {
+    const timer = setTimeout(() => setLost(!connected), connected ? 0 : LOST_AFTER_MS)
+    return () => clearTimeout(timer)
+  }, [connected])
+
+  // Any phone may start or close the question. The first one does it; the rest are refused, which is harmless.
   const live = Boolean(question) && connected && !missing
   useEffect(() => {
     if (!backend || !code || !room || !seated || !live) return
     const tick = () => {
       const time = backend.now()
-      if (deadline(room) !== null) setNow(time)
-      if (canClose(room, time)) backend.advance(code, room.step + 1).catch(() => undefined)
+      setNow(time)
+      const move = nextMove(room)
+      if (move === 'start') backend.begin(code, room.step).catch(() => undefined)
+      if (move === 'close') backend.advance(code, room.step + 1).catch(() => undefined)
     }
     tick()
     const timer = setInterval(tick, TICK_MS)
@@ -165,7 +190,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     }
     setBusy(true)
     try {
-      await backend.join(code, host)
+      await backend.join(code, host, name.trim())
       speech.say(line(host, 'home'))
     } catch {
       speech.say('That did not work. Try another character.')
@@ -200,7 +225,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     try {
       await backend.create(fresh, {
         owner: me, deck: mark, setup: packSetup(settings, newSeed(), reported), step: 0,
-        seats: { [picked]: me }, players: { [me]: picked }, online: { [me]: true },
+        seats: { [picked]: me }, players: { [me]: picked }, names: name.trim() ? { [me]: name.trim() } : {}, online: { [me]: true },
       })
       saveRoomCode(fresh)
       showInAddress(fresh)
@@ -221,17 +246,38 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     if (status === 'playing') {
       startedAt.current ??= performance.now()
       actOwn({ type: 'heard' })
-    } else if (status === 'error') setOwnNow({ ...ownNow.current, failures: 3 }) // only this phone: offer Try again
+    } else if (status === 'error') setOwnNow({ ...ownNow.current, failures: ownNow.current.failures + 2 }) // this phone only: PLAY, then Try again
   }
 
-  /** Must run inside the tap, because iPhone only allows sound from a tap. */
+  const startAt = room ? clipStart(room) : null
+  const holding = own !== null && own.question.serial === serial && clip === 'loaded'
+  const startClip = useEffectEvent(() => { if (!ownNow.current?.heard) void play() })
+  // Every phone un-mutes its clip at the same moment.
+  useEffect(() => {
+    if (!backend || startAt === null || !holding) return
+    const timer = setTimeout(startClip, Math.max(0, startAt - backend.now()))
+    return () => clearTimeout(timer)
+  }, [backend, startAt, holding, serial])
+
+  /** Must run inside the tap, because iPhone only allows sound from a tap. The clip runs silently until everyone is ready. */
+  const holdClip = () => {
+    if (!backend || !code || !question) return
+    const step = question.serial
+    const still = () => ownNow.current?.question.serial === step
+    setClip('loading')
+    clipPlayer.hold().then(() => {
+      if (!still()) return
+      setClip('loaded')
+      backend.ready(code, step).catch(() => undefined) // refused after a reload, when it is already there
+    }, () => { if (still()) setClip('failed') })
+  }
   const ready = () => {
     if (!game || !question || !myHost) return
     startedAt.current = null
     setOwnNow(ownGame(game, question, seat, newSeed()))
     feel('')
     speech.say(line(myHost, 'listen'))
-    void play()
+    holdClip()
   }
   const answer = (given: Answer) => {
     const mine = ownNow.current
@@ -264,9 +310,12 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     written.then(() => speech.say('Link copied.'), () => speech.say('Copying is blocked here. Use WhatsApp.'))
   }
 
-  const end = room ? deadline(room) : null
-  const timeLeft = end !== null && now ? `${Math.max(0, Math.ceil((end - now) / 1000))} s left` : ''
-  const note = !connected ? 'Reconnecting...' : timeLeft
+  const note = lost ? 'Reconnecting...' : ''
+  const waiting = room ? waitingFor(room) : []
+  const onlyMe = Boolean(startAt) && waiting.length === 1 && waiting[0]?.id === me && (room?.seats.length ?? 0) > 1
+  const carryOn = room && mayCarryOn(room, now) && backend && code
+    ? () => void (startAt === null ? backend.begin(code, room.step) : backend.advance(code, room.step + 1)).catch(() => undefined)
+    : null
 
   const view = (): { screen: string; size: 'big' | 'small' | 'jam'; host: HostId; body: React.ReactNode } => {
     const notice = (title: string, text: string, action?: string, onAction?: () => void) =>
@@ -290,7 +339,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
         const host = taken.includes(picked) ? (HOST_IDS.find((id) => !taken.includes(id)) ?? picked) : picked
         return {
           screen: 'pick', size: 'big', host,
-          body: <Pick players={1} taken={taken} host={host} onPreview={preview} onChoose={() => { setPicked(host); void joinAs(host) }} onQuit={quit} />,
+          body: <Pick extra={<NameInput name={name} onName={(typed) => { setName(typed); saveName(typed) }} />} players={1} taken={taken} host={host} onPreview={preview} onChoose={() => { setPicked(host); void joinAs(host) }} onQuit={quit} />,
         }
       }
       return {
@@ -312,14 +361,21 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     if (!game) return notice('Not enough songs', 'Start a new game with more genres or years.')
     if (!question && atFinal) return { screen: 'end', size: room.seats.length > 4 ? 'small' : 'big', host: leader(room, game)?.host ?? host, body: <Final room={room} game={game} me={me} onQuit={quit} /> }
     if (question && (sent === question.serial || room.answers[question.serial]?.[me])) {
-      return { screen: 'waiting', size: 'big', host, body: <Waiting room={room} me={me} note={note} onQuit={quit} /> }
+      return { screen: 'waiting', size: 'big', host, body: <Waiting room={room} me={me} waiting={waiting} note={note} onCarryOn={carryOn} onQuit={quit} /> }
+    }
+    if (question && own?.question.serial === question.serial && (startAt === null || now < startAt || (clip !== 'loaded' && !own.heard))) {
+      const count = startAt === null || clip === 'failed' ? null : Math.min(3, Math.max(1, Math.ceil((startAt - now) / 1000)))
+      return {
+        screen: 'getready', size: 'big', host,
+        body: <GetReady room={room} me={me} waiting={waiting} note={note} count={count} clip={clip} onRetry={holdClip} onBroken={broken} onCarryOn={startAt === null ? carryOn : null} onQuit={quit} />,
+      }
     }
     if (question && own?.question.serial === question.serial) {
       return {
         screen: 'question', size: 'jam', host,
         body: (
           <Question
-            game={own} settings={room.settings} player={player} note={note} onPlay={() => void play()} onBroken={broken} onAnswer={answer} onQuit={quit}
+            game={own} settings={room.settings} player={player} note={note || (onlyMe ? 'Everyone is waiting for you' : '')} onPlay={() => void play()} onBroken={broken} onAnswer={answer} onQuit={quit}
             onReplay={() => { actOwn({ type: 'replay' }); void play() }}
             onFifty={() => { actOwn({ type: 'fifty' }); speech.say('Two gone. No excuses now.') }}
           />

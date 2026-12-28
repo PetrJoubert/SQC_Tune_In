@@ -27,10 +27,30 @@
             ".validate": "$uid === auth.uid && newData.isString() && newData.parent().parent().child('seats').child(newData.val()).val() === auth.uid"
           }
         },
+        "names": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('step').val() === 0",
+            ".validate": "$uid === auth.uid && newData.isString() && newData.val().length > 0 && newData.val().length <= 24 && newData.parent().parent().child('players').child(auth.uid).exists()"
+          }
+        },
         "online": {
           "$uid": {
             ".write": "auth != null && auth.uid === $uid",
             ".validate": "$uid === auth.uid && newData.val() === true && newData.parent().parent().child('players').child(auth.uid).exists()"
+          }
+        },
+        "ready": {
+          "$step": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && $step === 's' + root.child('rooms').child($code).child('step').val() && root.child('rooms').child($code).child('step').val() > 0 && root.child('rooms').child($code).child('players').child(auth.uid).exists()",
+              ".validate": "newData.val() === now"
+            }
+          }
+        },
+        "starts": {
+          "$step": {
+            ".write": "auth != null && !data.exists() && newData.exists() && $step === 's' + root.child('rooms').child($code).child('step').val() && root.child('rooms').child($code).child('step').val() > 0 && root.child('rooms').child($code).child('players').child(auth.uid).exists()",
+            ".validate": "newData.val() === now"
           }
         },
         "answers": {

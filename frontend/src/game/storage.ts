@@ -51,6 +51,13 @@ export function loadSharedSettings(): Settings {
 }
 export const saveSharedSettings = (settings: Settings): void => write('tunein.shared', settings)
 
+/** The player's own name, kept on this phone for the next shared game. */
+export const loadName = (): string => {
+  const name = read('tunein.name')
+  return typeof name === 'string' ? name : ''
+}
+export const saveName = (name: string): void => write('tunein.name', name)
+
 /** The last room this phone opened, so it can be deleted when the next one opens. */
 export const loadRoomCode = (): unknown => read('tunein.room')
 export const saveRoomCode = (code: string | null): void => write('tunein.room', code)

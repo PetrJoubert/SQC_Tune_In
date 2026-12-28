@@ -3,7 +3,7 @@ import sample from '../fixtures/deck.sample.json'
 import { draw, makeChoices, matchingSongs, randomFrom } from './deck'
 import { canReplay, fiftyReady, gameOver, hostNow, playerNow, reduce, roundNow, type Action } from './state'
 import { DEFAULTS, cleanSettings, playable } from './storage'
-import type { Game, Level, Mode, Settings, Song, State } from './types'
+import { CLASSICAL, type Game, type Level, type Mode, type Settings, type Song, type State } from './types'
 
 const deck: Song[] = sample
 const everything: Partial<Settings> = { from: 1950, modes: ['title', 'artist', 'year', 'timeline'], twists: ['Steal', 'Speed bonus', 'Streaks', 'Double round', '50/50'] }
@@ -74,19 +74,27 @@ describe('songs', () => {
 })
 
 describe('classical music', () => {
-  const old: Song[] = Array.from({ length: 25 }, (_, i) => ({ ...(deck[0] as Song), id: 900 + i, title: `Op. ${i}`, artist: `Composer ${i % 9}`, year: 1700 + i, genre: 'Classical' }))
+  const old: Song[] = Array.from({ length: 25 }, (_, i) => ({ ...(deck[0] as Song), id: 900 + i, title: `Op. ${i}`, artist: `Composer ${i % 9}`, year: 1700 + i, genre: CLASSICAL }))
   const mixed = [...deck, ...old]
-  const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres }).filter((s) => s.genre === 'Classical').length
+  const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres }).filter((s) => s.genre === CLASSICAL).length
   const play = (settings: Partial<Settings>, seed = 1) =>
     run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl'], host: 'frog', game: null }, { type: 'start', deck: mixed, seed })
 
   it('joins when picked by name, or with all genres from the earliest year', () => {
-    expect([count(1980, ['Classical'], 1990), count(1950, []), count(1970, []), count(1950, ['Pop'])]).toEqual([25, 25, 0, 0])
+    expect([count(1980, [CLASSICAL], 1990), count(1950, []), count(1970, []), count(1950, ['Pop'])]).toEqual([25, 25, 0, 0])
   })
   it('can be played alone, but not in Year or Timeline', () => {
-    expect(play({ genres: ['Classical'], modes: ['title', 'artist'] }).screen).toBe('pass')
-    expect(play({ genres: ['Classical'], modes: ['title', 'year'] }).game).toBeNull()
-    expect(play({ genres: ['Classical'], modes: ['timeline'] }).game).toBeNull()
+    expect(play({ genres: [CLASSICAL], modes: ['title', 'artist'] }).screen).toBe('pass')
+    expect(play({ genres: [CLASSICAL], modes: ['title', 'year'] }).game).toBeNull()
+    expect(play({ genres: [CLASSICAL], modes: ['timeline'] }).game).toBeNull()
+  })
+  it('treats newer pieces like any other song', () => {
+    const modern: Song[] = Array.from({ length: 6 }, (_, i) => ({ ...(old[0] as Song), id: 950 + i, title: `Film ${i}`, artist: `Pianist ${i}`, year: 2000 + i }))
+    const all = [...mixed, ...modern]
+    expect(matchingSongs(all, { from: 2003, to: null, genres: [CLASSICAL] })).toHaveLength(old.length + 3)
+    // Wrong answers never mix composers with today's performers.
+    for (const choice of makeChoices('artist', modern[0] as Song, all, all, 'Medium', randomFrom(1))) expect(choice).toContain('Pianist')
+    for (const choice of makeChoices('artist', old[0] as Song, all, all, 'Hard', randomFrom(1))) expect(choice).toContain('Composer')
   })
   it('never turns up in Year or Timeline, and repeats nothing early', () => {
     for (let seed = 0; seed < 15; seed++) {

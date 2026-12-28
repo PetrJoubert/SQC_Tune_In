@@ -24,11 +24,14 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
   return out
 }
 
+/** Older classical music and opera: the "artist" is the composer. Newer pieces name the performer, like any other song. */
+export const isComposed = (song: Song): boolean => song.genre === CLASSICAL && song.year < FIRST_YEAR
+
 export function matchingSongs(deck: Song[], settings: Pick<Settings, 'from' | 'to' | 'genres'>): Song[] {
   const { from, to, genres } = settings
-  // The earliest setting means "or earlier". Picking Classical by name brings it in whatever the years.
+  // The earliest setting means "or earlier". Picking Classical / Opera by name brings in its old pieces whatever the years.
   const inYears = (s: Song) => (s.year >= from || from === FIRST_YEAR) && s.year <= (to ?? Infinity)
-  return deck.filter((s) => (genres.length ? genres.includes(s.genre) && (s.genre === CLASSICAL || inYears(s)) : inYears(s)))
+  return deck.filter((s) => (genres.length ? genres.includes(s.genre) && (isComposed(s) || inYears(s)) : inYears(s)))
 }
 
 /** Year and Timeline cannot use music from before the year slider starts. */
@@ -59,7 +62,7 @@ const decade = (song: Song) => Math.floor(song.year / 10)
 export function makeChoices(
   field: 'title' | 'artist', song: Song, matching: Song[], deck: Song[], level: Level, random: Random,
 ): string[] {
-  const sameGenre = (s: Song) => s.genre === song.genre
+  const sameGenre = (s: Song) => s.genre === song.genre && isComposed(s) === isComposed(song)
   const sameEra = (s: Song) => sameGenre(s) && decade(s) === decade(song)
   const pools: Record<Level, Song[][]> = {
     Easy: [deck],

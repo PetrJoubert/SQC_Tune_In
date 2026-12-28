@@ -50,7 +50,7 @@ async function connect(): Promise<Backend> {
       return () => stops.forEach((stop) => stop())
     },
     create: (code, room) => set(at(code), { ...room, created: serverTimestamp() }),
-    join: (code, host) => update(at(code), { [`seats/${host}`]: me, [`players/${me}`]: host }),
+    join: (code, host, name) => update(at(code), { [`seats/${host}`]: me, [`players/${me}`]: host, [`names/${me}`]: name || null }),
     arrive: (code) => {
       const mine = at(code, `/online/${me}`)
       const stop = onValue(ref(db, '.info/connected'), (snapshot) => {
@@ -64,7 +64,9 @@ async function connect(): Promise<Backend> {
         remove(mine).catch(() => undefined)
       }
     },
-    leave: (code, host) => update(at(code), { [`seats/${host}`]: null, [`players/${me}`]: null, [`online/${me}`]: null }),
+    leave: (code, host) => update(at(code), { [`seats/${host}`]: null, [`players/${me}`]: null, [`names/${me}`]: null, [`online/${me}`]: null }),
+    ready: (code, step) => set(at(code, `/ready/${stepKey(step)}/${me}`), serverTimestamp()),
+    begin: (code, step) => set(at(code, `/starts/${stepKey(step)}`), serverTimestamp()),
     answer: (code, step, reply) => set(at(code, `/answers/${stepKey(step)}/${me}`), { ...reply, at: serverTimestamp() }),
     cancel: (code, step) => set(at(code, `/cancelled/${stepKey(step)}`), true),
     advance: (code, step) => set(at(code, '/step'), step),

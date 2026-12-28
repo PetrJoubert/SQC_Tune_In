@@ -5,6 +5,7 @@ class FakeAudio extends EventTarget {
   src = ''
   preload = ''
   muted = false
+  loop = false
   duration = NaN
   readyState = 0
   error: object | null = null
@@ -176,5 +177,44 @@ describe('ClipPlayer', () => {
     expect(player.getState()).toMatchObject({ status: 'playing', length: 5 })
     await vi.advanceTimersByTimeAsync(5_000)
     expect(player.getState().status).toBe('stopped')
+  })
+
+  it('holds a clip silently until it is time, then plays it from the right place without a new tap', async () => {
+    const { audio, player } = setup()
+    const started = vi.spyOn(audio, 'play')
+    player.load('a', 0.5)
+    audio.ready()
+    await player.hold()
+    expect([audio.muted, audio.loop, audio.paused, player.getState().status]).toEqual([true, true, false, 'idle'])
+    await vi.advanceTimersByTimeAsync(60_000) // waiting for the others
+    await Promise.all([player.play(10), settle()])
+    expect(started).toHaveBeenCalledOnce()
+    expect([audio.muted, audio.loop, audio.currentTime, player.getState().status]).toEqual([false, false, 10, 'playing'])
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(audio.paused).toBe(true)
+  })
+
+  it('starts again if the phone paused a held clip', async () => {
+    const { audio, player } = setup()
+    player.load('a')
+    audio.ready()
+    await player.hold()
+    audio.pause()
+    const started = vi.spyOn(audio, 'play')
+    await Promise.all([player.play(10), settle()])
+    expect(started).toHaveBeenCalledOnce()
+    expect(player.getState().status).toBe('playing')
+  })
+
+  it('says when a held clip does not load, and holds nothing for a silent clip', async () => {
+    const { audio, player } = setup()
+    audio.playResult = new Promise(() => undefined)
+    player.load('a')
+    const held = expect(player.hold()).rejects.toThrow('The clip took too long to load')
+    await vi.advanceTimersByTimeAsync(13_000)
+    await held
+    player.load('')
+    await player.hold()
+    expect(audio.paused).toBe(true)
   })
 })

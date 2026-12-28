@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { HostId } from '../hosts/art'
 import { Drawing } from '../hosts/Host'
 import { HOST_NAMES, PLAYER_LINES, SAY } from '../hosts/voice'
@@ -24,12 +25,13 @@ export const Players = ({ count, onSet, onSay, onNext, onQuit }: { count: number
   </>
 )
 
-export const Pick = ({ players, taken, host, onPreview, onChoose, onQuit }: {
-  players: number; taken: HostId[]; host: HostId; onPreview: (id: HostId) => void; onChoose: () => void; onQuit: () => void
+export const Pick = ({ players, taken, host, extra, onPreview, onChoose, onQuit }: {
+  extra?: ReactNode; players: number; taken: HostId[]; host: HostId; onPreview: (id: HostId) => void; onChoose: () => void; onQuit: () => void
 }) => (
   <>
     <div id="content">
       <h2>{players > 1 ? `Player ${taken.length + 1}, choose` : 'Choose one'}</h2>
+      {extra}
       <div className="pick">
         {HOST_IDS.map((id) => (
           <button key={id} aria-pressed={id === host} disabled={taken.includes(id)} onClick={() => onPreview(id)}>

@@ -3,7 +3,7 @@ import type { Backend } from './backend'
 import { stepKey, type StoredRoom } from './room'
 import type { Reply } from '../game/shared'
 
-type Stored = StoredRoom & { answers?: Record<string, Record<string, Reply>>; cancelled?: Record<string, true> }
+type Stored = StoredRoom & { answers?: Record<string, Record<string, Reply>>; ready?: Record<string, Record<string, number>>; starts?: Record<string, number>; cancelled?: Record<string, true> }
 const STORE = 'rooms'
 
 const openStore = (): Promise<IDBDatabase> => new Promise((resolve, reject) => {
@@ -71,9 +71,9 @@ export async function openPretend(): Promise<Backend> {
       if (old) throw new Error('PERMISSION_DENIED')
       return { ...room, created: Date.now() }
     }),
-    join: (code, host) => change(code, (old) => {
+    join: (code, host, name) => change(code, (old) => {
       const room = need(old, (r) => r.step === 0 && (!r.seats[host] || r.seats[host] === me))
-      return { ...room, seats: { ...room.seats, [host]: me }, players: { ...room.players, [me]: host } }
+      return { ...room, seats: { ...room.seats, [host]: me }, players: { ...room.players, [me]: host }, names: { ...room.names, [me]: name } }
     }),
     arrive: (code) => {
       const mark = (here: boolean) => change(code, (old) => {
@@ -93,6 +93,15 @@ export async function openPretend(): Promise<Backend> {
       const room = need(old, (r) => r.step === 0 && r.seats[host] === me)
       const without = <T,>(items: Record<string, T>, key: string) => Object.fromEntries(Object.entries(items).filter(([k]) => k !== key))
       return { ...room, seats: without(room.seats as Record<string, string>, host), players: without(room.players, me), online: without(room.online, me) as Record<string, true> }
+    }),
+    ready: (code, step) => change(code, (old) => {
+      const key = stepKey(step)
+      const room = need(old, (r) => r.step === step && Boolean(r.players[me]) && !r.ready?.[key]?.[me])
+      return { ...room, ready: { ...room.ready, [key]: { ...room.ready?.[key], [me]: Date.now() } } }
+    }),
+    begin: (code, step) => change(code, (old) => {
+      const room = need(old, (r) => r.step === step && Boolean(r.players[me]) && !r.starts?.[stepKey(step)])
+      return { ...room, starts: { ...room.starts, [stepKey(step)]: Date.now() } }
     }),
     answer: (code, step, reply) => change(code, (old) => {
       const key = stepKey(step)

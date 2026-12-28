@@ -219,3 +219,7 @@ input.code{width:100%;background:var(--w);color:var(--ink);border:3px solid var(
 input.code::placeholder{color:#8a8a8a}
 .enter{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column}
 .s-lobby .panel{padding:8px 12px 4px}
+.who{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crew .me{box-shadow:0 0 0 2px var(--ink)}
+input.name{width:100%;font:inherit;font-size:22px;text-align:center;color:var(--ink);background:var(--w);border:3px solid var(--ink);border-radius:var(--hand);padding:8px 12px;min-height:44px}
+input.name::placeholder{color:#777}
