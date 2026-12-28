@@ -271,8 +271,11 @@ input.name::placeholder{color:#777}
 @keyframes upL{0%,100%{transform:rotate(85deg)}50%{transform:rotate(115deg)}}
 @keyframes upR{0%,100%{transform:rotate(-85deg)}50%{transform:rotate(-115deg)}}
 .dancer .leap{animation:leap .5s ease-out 2}
+/* who made it: small, bottom right */
+.credit{align-self:flex-end;font-size:13px;line-height:1;color:var(--ink)}
+.t-owl .credit{margin:0 4px 6px 0}
 /* a short phone: the title takes one line, so the crowd gets the room */
-@media (max-height:600px){.s-home h1 br{display:none}}
+@media (max-height:600px){.s-home h1 br{display:none}.s-home h1.arc{margin-top:-22px}.quit+.credit{margin-top:-14px;pointer-events:none}}
 /* last, so it wins: everyone joins at the right point of the bar */
 .dancing .dancer.dancer svg,.dancing .dancer.dancer svg *{animation-delay:var(--late,0s)}
 @keyframes leap{35%{transform:translateY(-26px) scale(.95,1.07)}70%{transform:scale(1.07,.92)}}

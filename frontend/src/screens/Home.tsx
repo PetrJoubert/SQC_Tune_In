@@ -36,6 +36,7 @@ export const Home = ({ host, checked, problems, onStart, onSongs, together }: {
         <button className="go alt" onClick={together.onJoin}>JOIN GAME</button>
       </div>
       {checked > 0 && <button className="quit" onClick={onSongs}>Song check: {problems ? `${problems} to fix` : 'all good'}</button>}
+      <p className="credit">Developed by Petr Joubert</p>
     </div>
   </>
 )
