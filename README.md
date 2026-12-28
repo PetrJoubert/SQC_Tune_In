@@ -1,6 +1,11 @@
 # Tune In
 
-A music quiz for 1 to 4 players on one phone. A short clip plays, you answer, and the song is revealed. It is a static web app: no server, no login, no tracking.
+A music quiz. A short clip plays, you answer, and the song is revealed. Play it at https://petrjoubert.github.io/SQC_Tune_In/
+
+- **One phone:** 1 to 4 players pass it around. Tap **START**.
+- **Several phones:** 2 to 10 players, each on their own phone, on any network. Tap **PLAY TOGETHER** and send the invite, or tap **JOIN GAME** and type the code.
+
+It is a static web app with no accounts and no analytics. Only shared games use an online database (see below).
 
 ## Run it on your PC
 
@@ -36,6 +41,14 @@ python -m venv .venv
 Add `?deck=sample` to the address to run offline with made-up songs and silent clips.
 
 If a song does not play during a game, tap **Not working?**. The home screen then shows **Song check**, with a list you can copy.
+
+## Shared games
+
+Shared games use Firebase Realtime Database on its free plan. The Firebase code loads only after a player taps **PLAY TOGETHER** or **JOIN GAME**, or opens an invite; the one-phone game never contacts it.
+
+- **What is stored:** a random ID for each phone, the name typed (optional), the character, the game settings and the answers. The phone that created the game deletes them when the game ends, or when it starts another. As with any website, Google sees each phone's IP address.
+- **Your own copy:** create a Firebase project with anonymous sign-in and a Realtime Database, put its web config in `frontend/src/online/firebaseConfig.ts`, and publish `firebase/database.rules.json` as the database rules. The web config is public by design; the rules do the protecting. Then run `npm run check:rules --prefix frontend`.
+- **Test without Firebase:** open http://localhost:5210/SQC_Tune_In/?deck=sample&together=pretend in several tabs of one browser.
 
 ## Check the code
 

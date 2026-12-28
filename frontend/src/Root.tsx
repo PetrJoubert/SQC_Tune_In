@@ -5,14 +5,13 @@ import { App } from './App'
 const SharedApp = lazy(() => import('./screens/SharedApp'))
 
 export function Root() {
-  const address = new URLSearchParams(location.search)
   const [shared, setShared] = useState<{ code: string | null; joining?: boolean } | null>(() => {
-    const code = address.get('room')
+    const code = new URLSearchParams(location.search).get('room')
     return code ? { code: code.toUpperCase() } : null
   })
   if (!shared) {
     const together = { onOpen: () => setShared({ code: null }), onJoin: () => setShared({ code: null, joining: true }) }
-    return <App together={address.has('together') ? together : undefined} />
+    return <App together={together} />
   }
   return (
     <Suspense fallback={<div id="phone" />}>

@@ -22,7 +22,7 @@ const Title = ({ host }: { host: HostId }) =>
   )
 
 export const Home = ({ host, checked, problems, onStart, onSongs, together }: {
-  host: HostId; checked: number; problems: number; onStart: () => void; onSongs: () => void; together?: Together | undefined
+  host: HostId; checked: number; problems: number; onStart: () => void; onSongs: () => void; together: Together
 }) => (
   <>
     <div id="content">
@@ -31,12 +31,10 @@ export const Home = ({ host, checked, problems, onStart, onSongs, together }: {
     </div>
     <div id="foot">
       <Go onClick={onStart}>START</Go>
-      {together && (
-        <div className="pair">
-          <button className="go alt" onClick={together.onOpen}>PLAY TOGETHER</button>
-          <button className="go alt" onClick={together.onJoin}>JOIN GAME</button>
-        </div>
-      )}
+      <div className="pair">
+        <button className="go alt" onClick={together.onOpen}>PLAY TOGETHER</button>
+        <button className="go alt" onClick={together.onJoin}>JOIN GAME</button>
+      </div>
       {checked > 0 && <button className="quit" onClick={onSongs}>Song check: {problems ? `${problems} to fix` : 'all good'}</button>}
     </div>
   </>

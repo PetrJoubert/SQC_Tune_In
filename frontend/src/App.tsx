@@ -22,7 +22,7 @@ const PREVIEW_MS = 2500
 const newSeed = () => Math.floor(Math.random() * 4294967296)
 const firstState = (): State => ({ screen: 'home', settings: loadSettings(), hosts: [], host: 'frog', game: null })
 
-export function App({ together }: { together?: Together | undefined }) {
+export function App({ together }: { together: Together }) {
   const [state, setState] = useState(firstState)
   const latest = useRef(state)
   const [deck, setDeck] = useState<Song[]>([])
