@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { clipPlayer } from './audio/clipPlayer'
+import { music } from './audio/music'
 import { cheer, groan, jingle } from './audio/sfx'
+import { TUNE_BPM } from './audio/tune'
 import { enoughSongs, matchingSongs } from './game/deck'
 import { loadDeck } from './game/loadDeck'
 import type { Answer } from './game/rules'
@@ -8,10 +10,13 @@ import { hostNow, playerNow, reduce, type Action } from './game/state'
 import { loadLog, loadSettings, playable, saveLog, saveSettings, type ClipResult } from './game/storage'
 import type { Song, State } from './game/types'
 import { CALM } from './hosts/mood'
+import { Crew } from './hosts/Crew'
 import { Phone } from './hosts/Phone'
 import { speech } from './hosts/speech'
 import { line, type Cue } from './hosts/voice'
+import { Waves } from './hosts/Waves'
 import { Brand, Home, type Together } from './screens/Home'
+import { MusicButton } from './screens/MusicButton'
 import { Question } from './screens/Question'
 import { Pick, Players, Settings } from './screens/Setup'
 import { Songs } from './screens/Songs'
@@ -19,6 +24,8 @@ import { End, Pass, Reveal } from './screens/Turns'
 
 const PREVIEW_BPM = 116
 const PREVIEW_MS = 2500
+/** The screens before a game. The music stops when the game starts, so it never covers a clip. */
+const WITH_MUSIC = new Set<State['screen']>(['home', 'songs', 'players', 'pick', 'settings'])
 const newSeed = () => Math.floor(Math.random() * 4294967296)
 const firstState = (): State => ({ screen: 'home', settings: loadSettings(), hosts: [], host: 'frog', game: null })
 
@@ -45,6 +52,12 @@ export function App({ together }: { together: Together }) {
   }, [])
   useEffect(fetchDeck, [fetchDeck])
   useEffect(() => speech.say(line('frog', 'home')), [])
+  const withMusic = WITH_MUSIC.has(screen)
+  const musicOn = useSyncExternalStore(music.subscribe, music.isPlaying)
+  useEffect(() => {
+    music.allow(withMusic)
+    return () => music.allow(false)
+  }, [withMusic])
   useEffect(() => saveSettings(settings), [settings])
   useEffect(() => saveLog(log), [log])
 
@@ -159,7 +172,7 @@ export function App({ together }: { together: Together }) {
         return (
           <Pick
             players={settings.players} taken={state.hosts} host={state.host} onChoose={choose} onQuit={quit}
-            onPreview={(id) => { act({ type: 'preview', host: id }, 'home'); nod(true); jingle() }}
+            onPreview={(id) => { act({ type: 'preview', host: id }, 'home'); nod(true); if (!musicOn) jingle() }}
           />
         )
       case 'settings':
@@ -190,10 +203,12 @@ export function App({ together }: { together: Together }) {
   }
 
   const playing = nodding || (screen === 'question' && player.status === 'playing')
-  const bpm = nodding || !game ? PREVIEW_BPM : game.question.song.bpm
+  const bpm = nodding && musicOn ? TUNE_BPM : nodding || !game ? PREVIEW_BPM : game.question.song.bpm
   return (
     <Phone
-      host={host} screen={screen} mood={mood} bpm={playing ? bpm : 0} onPoke={poke} brand={screen === 'home' && <Brand />}
+      host={host} screen={screen} mood={mood} bpm={playing ? bpm : 0} bop={musicOn ? TUNE_BPM : 0} onPoke={poke}
+      crew={screen === 'home' && <Crew host={host} />}
+      brand={<>{withMusic && <Waves />}{screen === 'home' && <Brand />}{withMusic && <MusicButton />}</>}
       size={screen === 'settings' || screen === 'songs' ? 'small' : screen === 'question' ? 'jam' : 'big'}
     >
       {view()}

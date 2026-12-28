@@ -223,3 +223,56 @@ input.code::placeholder{color:#8a8a8a}
 .crew .me{box-shadow:0 0 0 2px var(--ink)}
 input.name{width:100%;font:inherit;font-size:22px;text-align:center;color:var(--ink);background:var(--w);border:3px solid var(--ink);border-radius:var(--hand);padding:8px 12px;min-height:44px}
 input.name::placeholder{color:#777}
+
+/* background music: the button, and a gentle bop with the eyes open */
+#music{position:absolute;z-index:2;right:14px;bottom:calc(env(safe-area-inset-bottom) + 10px);width:44px;height:44px;padding:7px;background:var(--w);color:var(--ink);border:3px solid var(--ink);border-radius:50%}
+#music svg{display:block;width:100%;height:100%}
+.s-home #music{top:calc(env(safe-area-inset-top) + 74px);right:19px;bottom:auto}
+.bop #host .head{animation:bop var(--beat,.5s) ease-in-out infinite}
+@keyframes bop{0%,100%{transform:translateY(-2px) rotate(-3deg)}40%{transform:translateY(5px) rotate(3deg)}}
+.bop #host svg{animation:sway calc(var(--beat,.5s)*4) ease-in-out infinite;transform-origin:50% 95%}
+.bop #host .pip{animation:pip var(--beat,.5s) ease-in-out infinite}
+
+/* soundwaves behind everything, while the music plays */
+#waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* home screen: a small crowd, dancing while the music plays */
+#crew{position:relative;flex:1 1 0;min-height:0;width:100%;max-width:370px;max-height:300px}
+.dancer{position:absolute;bottom:0;width:39%;height:66%;padding:0}
+.dancer span{display:block;width:100%;height:100%}
+.dancer svg{display:block;width:100%;height:100%;overflow:visible}
+.dancer.d0{left:30.5%;z-index:3}
+.dancer.d1{left:-2%;z-index:2}
+.dancer.d2{right:-2%;z-index:2}
+.dancer.d3{left:15%;bottom:36%;width:35%;height:60%;z-index:1}
+.dancer.d4{right:15%;bottom:36%;width:35%;height:60%;z-index:1}
+.dancer.d3 svg>g>path:first-child,.dancer.d4 svg>g>path:first-child{display:none}
+.talking .speaking .shut{animation:off .22s steps(1) infinite}
+.talking .speaking .open{display:inline;animation:on .22s steps(1) infinite}
+.dancing .rig{animation:hop var(--beat) ease-in-out infinite}
+@keyframes hop{0%,100%{transform:scale(1.06,.92)}50%{transform:translateY(-13px) scale(.97,1.05)}}
+.dancing .head{animation:groove calc(var(--beat)*2) ease-in-out infinite}
+@keyframes groove{0%,50%,100%{transform:translateY(5px)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.dancing .armL{animation:waveL calc(var(--beat)*2) ease-in-out infinite}
+.dancing .armR{animation:waveR calc(var(--beat)*2) ease-in-out infinite}
+@keyframes waveL{0%,100%{transform:rotate(0)}50%{transform:rotate(70deg)}}
+@keyframes waveR{0%,100%{transform:rotate(-70deg)}50%{transform:rotate(0)}}
+.dancing svg{animation:sway calc(var(--beat)*4) ease-in-out infinite;transform-origin:50% 95%}
+.dancing .pip{animation:pip var(--beat) ease-in-out infinite}
+.dancing .tail{animation:wag var(--beat) ease-in-out infinite}
+.dancing .fx{animation:float calc(var(--beat)*3) ease-out infinite}
+.dancing .f3,.dancing .f2{animation:none}
+/* the outer two step from side to side; the back two throw both arms up */
+.dancing .d1 svg,.dancing .d2 svg{animation:step calc(var(--beat)*4) ease-in-out infinite}
+.dancing .d2 svg{animation-direction:reverse}
+@keyframes step{0%,50%,100%{transform:translateX(0)}25%{transform:translateX(-7%) rotate(-5deg)}75%{transform:translateX(7%) rotate(5deg)}}
+.dancing .d3 .armL,.dancing .d4 .armL{animation:upL var(--beat) ease-in-out infinite}
+.dancing .d3 .armR,.dancing .d4 .armR{animation:upR var(--beat) ease-in-out infinite}
+@keyframes upL{0%,100%{transform:rotate(85deg)}50%{transform:rotate(115deg)}}
+@keyframes upR{0%,100%{transform:rotate(-85deg)}50%{transform:rotate(-115deg)}}
+.dancer .leap{animation:leap .5s ease-out 2}
+/* a short phone: the title takes one line, so the crowd gets the room */
+@media (max-height:600px){.s-home h1 br{display:none}}
+/* last, so it wins: everyone joins at the right point of the bar */
+.dancing .dancer.dancer svg,.dancing .dancer.dancer svg *{animation-delay:var(--late,0s)}
+@keyframes leap{35%{transform:translateY(-26px) scale(.95,1.07)}70%{transform:scale(1.07,.92)}}

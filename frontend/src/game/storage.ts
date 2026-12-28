@@ -58,6 +58,10 @@ export const loadName = (): string => {
 }
 export const saveName = (name: string): void => write('tunein.name', name)
 
+/** Background music stays on unless this phone switched it off. */
+export const loadMusic = (): boolean => read('tunein.music') !== false
+export const saveMusic = (on: boolean): void => write('tunein.music', on)
+
 /** The last room this phone opened, so it can be deleted when the next one opens. */
 export const loadRoomCode = (): unknown => read('tunein.room')
 export const saveRoomCode = (code: string | null): void => write('tunein.room', code)

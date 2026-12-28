@@ -4,7 +4,7 @@ import { Drawing } from './Host'
 import { speech } from './speech'
 import { HOST_NAMES } from './voice'
 
-function Bubble() {
+export function Bubble() {
   const shown = useSyncExternalStore(speech.subscribe, () => speech.shown)
   const text = useSyncExternalStore(speech.subscribe, () => speech.text)
   return (

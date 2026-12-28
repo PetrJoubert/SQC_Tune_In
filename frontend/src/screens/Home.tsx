@@ -18,7 +18,7 @@ const Title = ({ host }: { host: HostId }) =>
       </svg>
     </h1>
   ) : (
-    <h1 aria-label="Tune In">TUNE<br />IN</h1>
+    <h1 aria-label="Tune In">TUNE <br />IN</h1>
   )
 
 export const Home = ({ host, checked, problems, onStart, onSongs, together }: {

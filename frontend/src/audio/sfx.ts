@@ -1,12 +1,11 @@
 /** Short beeps for right, wrong and choosing a host. Never essential, so failures are ignored. */
-let context: AudioContext | undefined
+import { audioContext } from './context'
 
 function sfx(notes: number[], gap: number): void {
   try {
-    context ??= new AudioContext()
+    const context = audioContext()
     void context.resume()
     notes.forEach((frequency, i) => {
-      if (!context) return
       const at = context.currentTime + (i * gap) / 1000
       const tone = context.createOscillator()
       const volume = context.createGain()
