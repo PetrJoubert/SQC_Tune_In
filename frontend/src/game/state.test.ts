@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import sample from '../fixtures/deck.sample.json'
-import { draw, makeChoices, matchingSongs, randomFrom } from './deck'
+import { draw, inGenre, makeChoices, matchingSongs, randomFrom } from './deck'
 import { canReplay, fiftyReady, gameOver, hostNow, playerNow, reduce, roundNow, type Action } from './state'
 import { DEFAULTS, cleanSettings, playable } from './storage'
 import { CLASSICAL, type Game, type Level, type Mode, type Settings, type Song, type State } from './types'
@@ -38,10 +38,31 @@ const reply = (state: State, right: boolean, seconds = 99): State =>
 
 describe('songs', () => {
   it('filters by year and genre', () => {
-    const some = matchingSongs(deck, { from: 1980, to: 1999, genres: ['Pop', 'Rock'] })
+    const some = matchingSongs(deck, { from: 1980, to: 1999, genres: ['Pop', 'Rock'], playlist: null })
     expect(some.length).toBeGreaterThan(0)
     expect(some.every((s) => s.year >= 1980 && s.year <= 1999 && ['Pop', 'Rock'].includes(s.genre))).toBe(true)
-    expect(matchingSongs(deck, { from: 1950, to: null, genres: [] })).toHaveLength(deck.length)
+    expect(matchingSongs(deck, { from: 1950, to: null, genres: [], playlist: null })).toHaveLength(deck.length)
+  })
+  it('knows songs with several genres, and the 80s and 90s by year', () => {
+    const pick = (genres: string[], from = 1950) => matchingSongs(deck, { from, to: null, genres, playlist: null })
+    expect(pick(['Disco']).map((s) => s.id)).toEqual(deck.filter((s) => s.also?.includes('Disco')).map((s) => s.id))
+    expect(pick(['Disco']).length).toBeGreaterThan(0)
+    expect(pick(['80s']).map((s) => s.year).every((y) => y >= 1980 && y <= 1989)).toBe(true)
+    // A decade counts whatever the year slider says; the other genres still follow it.
+    expect(pick(['90s'], 2010)).toEqual(pick(['90s']))
+    const both = pick(['90s', 'Rock'], 2010)
+    expect(both).toEqual(deck.filter((s) => inGenre(s, '90s') || (s.genre === 'Rock' && s.year >= 2010)))
+  })
+  it('plays a playlist exactly as it is, whatever the years and genres say', () => {
+    const list = deck.filter((s) => s.lists?.includes('Golden Oldies'))
+    expect(matchingSongs(deck, { from: 2015, to: null, genres: ['Dance'], playlist: 'Golden Oldies' })).toEqual(list)
+    let state = begin({ playlist: 'Golden Oldies', from: 2015, twists: [], target: 2000 })
+    const ids = new Set<number>()
+    for (let turn = 0; turn < list.length; turn++) {
+      ids.add(gameOf(state).question.song.id)
+      state = run(reply(state, false), { type: 'next' })
+    }
+    expect(ids).toEqual(new Set(list.map((s) => s.id)))
   })
   it('plays every song before repeating, and never twice running', () => {
     const random = randomFrom(3)
@@ -71,12 +92,20 @@ describe('songs', () => {
     expect(makeChoices('title', era[0] as Song, [], [...rest, ...era], 'Hard', randomFrom(1)).toSorted()).toEqual(['t1', 't2', 't3', 't4'])
     expect(makeChoices('title', era[0] as Song, [], [...rest, ...era.slice(0, 2)], 'Hard', randomFrom(1))).toContain('t2')
   })
+  it('never offers two answers that overlap', () => {
+    const make = (id: number, title: string, artist: string): Song => ({ ...(deck[0] as Song), id, title, artist })
+    const songs = [make(1, 'Snoekie', 'Bok & Robbie'), make(2, 'Snoekie (Live)', 'Bok'), make(3, 'snoekie!', 'Robbie'), make(4, 'B', 'Kurt'), make(5, 'C', 'Kurt & Bok'), make(6, 'D', 'Steve'), make(7, 'E', 'Laurika')]
+    for (let seed = 0; seed < 20; seed++) {
+      expect(makeChoices('artist', songs[0] as Song, songs, songs, 'Medium', randomFrom(seed)).toSorted()).toEqual(['Bok & Robbie', 'Kurt', 'Laurika', 'Steve'])
+      expect(makeChoices('title', songs[0] as Song, songs, songs, 'Medium', randomFrom(seed)).filter((t) => /snoekie/i.test(t))).toEqual(['Snoekie'])
+    }
+  })
 })
 
 describe('classical music', () => {
   const old: Song[] = Array.from({ length: 25 }, (_, i) => ({ ...(deck[0] as Song), id: 900 + i, title: `Op. ${i}`, artist: `Composer ${i % 9}`, year: 1700 + i, genre: CLASSICAL }))
   const mixed = [...deck, ...old]
-  const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres }).filter((s) => s.genre === CLASSICAL).length
+  const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres, playlist: null }).filter((s) => s.genre === CLASSICAL).length
   const play = (settings: Partial<Settings>, seed = 1) =>
     run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl'], host: 'frog', game: null }, { type: 'start', deck: mixed, seed })
 
@@ -91,7 +120,7 @@ describe('classical music', () => {
   it('treats newer pieces like any other song', () => {
     const modern: Song[] = Array.from({ length: 6 }, (_, i) => ({ ...(old[0] as Song), id: 950 + i, title: `Film ${i}`, artist: `Pianist ${i}`, year: 2000 + i }))
     const all = [...mixed, ...modern]
-    expect(matchingSongs(all, { from: 2003, to: null, genres: [CLASSICAL] })).toHaveLength(old.length + 3)
+    expect(matchingSongs(all, { from: 2003, to: null, genres: [CLASSICAL], playlist: null })).toHaveLength(old.length + 3)
     // Wrong answers never mix composers with today's performers.
     for (const choice of makeChoices('artist', modern[0] as Song, all, all, 'Medium', randomFrom(1))) expect(choice).toContain('Pianist')
     for (const choice of makeChoices('artist', old[0] as Song, all, all, 'Hard', randomFrom(1))) expect(choice).toContain('Composer')
@@ -245,6 +274,8 @@ describe('saved settings', () => {
     for (const bad of [null, 'x', 3, [], { modes: [], clip: 7, players: 9, to: 'x' }]) expect(cleanSettings(bad, 2026)).toEqual(DEFAULTS)
   })
   it('keeps good values and drops unknown ones', () => {
+    expect(cleanSettings({ playlist: 'Afrikaans', genres: ['90s'] }, 2027)).toMatchObject({ playlist: 'Afrikaans', genres: ['90s'] })
+    expect(cleanSettings({ playlist: 'Nope' }, 2027).playlist).toBeNull()
     expect(cleanSettings({ genres: ['Pop', 'Polka'], modes: ['year', 'nope'], to: 2026, from: 1960 }, 2027)).toMatchObject({ genres: ['Pop'], modes: ['year'], to: 2026, from: 1960 })
   })
   it('leaves out reported songs only', () => {

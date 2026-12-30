@@ -7,7 +7,14 @@
   "genre": "Pop",
   "bpm": 112,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ],
+  "also": [
+   "Disco"
+  ]
  },
  {
   "id": 2,
@@ -17,7 +24,10 @@
   "genre": "Rock",
   "bpm": 100,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 3,
@@ -27,7 +37,11 @@
   "genre": "Hip-hop",
   "bpm": 128,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 4,
@@ -37,7 +51,10 @@
   "genre": "Dance",
   "bpm": 92,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 5,
@@ -47,7 +64,11 @@
   "genre": "Pop",
   "bpm": 118,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 6,
@@ -57,7 +78,10 @@
   "genre": "Rock",
   "bpm": 124,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 7,
@@ -67,7 +91,10 @@
   "genre": "Hip-hop",
   "bpm": 96,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 8,
@@ -77,7 +104,11 @@
   "genre": "Dance",
   "bpm": 104,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 9,
@@ -87,7 +118,14 @@
   "genre": "Pop",
   "bpm": 108,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ],
+  "also": [
+   "Disco"
+  ]
  },
  {
   "id": 10,
@@ -97,7 +135,10 @@
   "genre": "Rock",
   "bpm": 122,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 11,
@@ -107,7 +148,11 @@
   "genre": "Hip-hop",
   "bpm": 98,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 12,
@@ -117,7 +162,10 @@
   "genre": "Dance",
   "bpm": 116,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 13,
@@ -127,7 +175,11 @@
   "genre": "Pop",
   "bpm": 90,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 14,
@@ -137,7 +189,10 @@
   "genre": "Rock",
   "bpm": 110,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 15,
@@ -147,7 +202,11 @@
   "genre": "Hip-hop",
   "bpm": 102,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 16,
@@ -157,7 +216,11 @@
   "genre": "Dance",
   "bpm": 126,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 17,
@@ -167,7 +230,14 @@
   "genre": "Pop",
   "bpm": 104,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ],
+  "also": [
+   "Disco"
+  ]
  },
  {
   "id": 18,
@@ -177,7 +247,11 @@
   "genre": "Pop",
   "bpm": 120,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 19,
@@ -187,7 +261,11 @@
   "genre": "Pop",
   "bpm": 96,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 20,
@@ -197,7 +275,10 @@
   "genre": "Pop",
   "bpm": 88,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 21,
@@ -207,7 +288,11 @@
   "genre": "Rock",
   "bpm": 126,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 22,
@@ -217,7 +302,11 @@
   "genre": "Rock",
   "bpm": 138,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 23,
@@ -227,7 +316,10 @@
   "genre": "Rock",
   "bpm": 132,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits"
+  ]
  },
  {
   "id": 24,
@@ -237,7 +329,11 @@
   "genre": "Rock",
   "bpm": 124,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Forever Hits",
+   "Golden Oldies"
+  ]
  },
  {
   "id": 25,
@@ -247,7 +343,13 @@
   "genre": "Hip-hop",
   "bpm": 94,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Golden Oldies"
+  ],
+  "also": [
+   "Disco"
+  ]
  },
  {
   "id": 26,
@@ -257,7 +359,10 @@
   "genre": "Hip-hop",
   "bpm": 90,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Golden Oldies"
+  ]
  },
  {
   "id": 27,
@@ -287,7 +392,10 @@
   "genre": "Dance",
   "bpm": 128,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Golden Oldies"
+  ]
  },
  {
   "id": 30,
@@ -327,7 +435,13 @@
   "genre": "Pop",
   "bpm": 108,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Golden Oldies"
+  ],
+  "also": [
+   "Disco"
+  ]
  },
  {
   "id": 34,
@@ -347,7 +461,10 @@
   "genre": "Rock",
   "bpm": 140,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Golden Oldies"
+  ]
  },
  {
   "id": 36,
@@ -377,7 +494,10 @@
   "genre": "Hip-hop",
   "bpm": 102,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Golden Oldies"
+  ]
  },
  {
   "id": 39,
@@ -387,7 +507,10 @@
   "genre": "Dance",
   "bpm": 136,
   "previewUrl": "",
-  "storeUrl": ""
+  "storeUrl": "",
+  "lists": [
+   "Golden Oldies"
+  ]
  },
  {
   "id": 40,

@@ -5,19 +5,29 @@ export interface Song {
   title: string
   artist: string
   year: number
+  /** The main one; wrong answers come from it. */
   genre: string
+  /** Other genres it also belongs to. */
+  also?: string[]
+  /** Playlists it is on. */
+  lists?: string[]
   bpm: number
   /** Empty in the made-up sample deck: the clip is then silent. */
   previewUrl: string
   storeUrl: string
 }
 
+/** Chosen like a genre, but worked out from the year. The number is the first year. */
+export const DECADES: Partial<Record<string, number>> = { '80s': 1980, '90s': 1990 }
 export const GENRES = [
+  '80s', '90s',
   'Pop', 'Rock', 'Indie', 'Metal', 'Hip-hop', 'R&B', 'Soul & Funk', 'Disco', 'Dance', 'House', 'Country',
   'Jazz', 'Blues', 'Reggae', 'Latin', 'K-pop', 'Afrobeats', 'Amapiano', 'Kwaito', 'Afrikaans', 'Gospel', 'Classical / Opera',
 ]
 /** Its music from before FIRST_YEAR names the composer as the artist, and is dated by when it was written. */
 export const CLASSICAL = 'Classical / Opera'
+/** Petr's own lists, in tools/songs.csv. Each is played on its own and exactly as it is. */
+export const PLAYLISTS = ['Forever Hits', 'Golden Oldies', 'Opera and War', 'Afrikaans']
 export const MODES = ['title', 'artist', 'year', 'timeline'] as const
 export const MODE_NAMES = { title: 'Song', artist: 'Artist', year: 'Year', timeline: 'Timeline' }
 export const TARGETS = [500, 1000, 1500, 2000]
@@ -40,6 +50,8 @@ export interface Settings {
   to: number | null
   /** Empty means all. */
   genres: string[]
+  /** Plays this list instead of the years and genres; null means no playlist. */
+  playlist: string | null
   modes: Mode[]
   target: number
   level: Level

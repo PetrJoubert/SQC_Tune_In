@@ -30,6 +30,9 @@ GENRES = {
     "Country", "Jazz", "Blues", "Reggae", "Latin", "K-pop", "Afrobeats", "Amapiano", "Kwaito",
     "Afrikaans", "Gospel", "Classical / Opera",
 }
+# Must match PLAYLISTS in frontend/src/game/types.ts.
+PLAYLISTS = {"Forever Hits", "Golden Oldies", "Opera and War", "Afrikaans"}
+FIELDS = ["artist", "title", "year", "genre", "appleId", "playlists"]
 
 # Additions that do not change the recording. Any other addition (live, remix, karaoke...) stays in
 # the title, so it no longer equals the title in songs.csv and is rejected.
@@ -156,14 +159,22 @@ def lookup(track_ids: list[str]) -> dict[str, dict]:
     return found
 
 
+def several(cell: str | None) -> list[str]:
+    """'Rock|Pop' -> ['Rock', 'Pop']. The first genre is the main one."""
+    return [part.strip() for part in (cell or "").split("|") if part.strip()]
+
+
 def read_songs(path: Path = SONGS) -> list[dict]:
     with path.open(encoding="utf-8-sig", newline="") as file:
         songs = list(csv.DictReader(file))
     seen, problems = set(), []
     for line, song in enumerate(songs, start=2):
         key = (compact(song["artist"]), compact(song["title"]))
-        if song["genre"] not in GENRES:
+        song["genres"], song["lists"] = several(song["genre"]), several(song.get("playlists"))
+        if not song["genres"] or not set(song["genres"]) <= GENRES:
             problems.append(f"line {line}: unknown genre {song['genre']!r}")
+        if not set(song["lists"]) <= PLAYLISTS:
+            problems.append(f"line {line}: unknown playlist {song['playlists']!r}")
         if not re.fullmatch(r"(1[5-9]|20)\d\d", song["year"] or ""):
             problems.append(f"line {line}: bad year {song['year']!r}")
         if key in seen:
@@ -193,7 +204,10 @@ def main() -> None:
             "id": track["trackId"],
             # Names come from songs.csv: Apple's can carry extras that give the answer away.
             "title": song["title"], "artist": song["artist"], "year": int(song["year"]),
-            "genre": song["genre"], "bpm": DEFAULT_BPM,
+            "genre": song["genres"][0],
+            **({"also": song["genres"][1:]} if song["genres"][1:] else {}),
+            **({"lists": song["lists"]} if song["lists"] else {}),
+            "bpm": DEFAULT_BPM,
             "previewUrl": track["previewUrl"], "storeUrl": track.get("trackViewUrl", ""),
         })
 
@@ -201,12 +215,14 @@ def main() -> None:
     lines = ",\n".join(json.dumps(entry, ensure_ascii=False) for entry in deck)
     DECK.write_text(f"[\n{lines}\n]\n", encoding="utf-8", newline="\n")
     with UNMATCHED.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, ["artist", "title", "year", "genre", "appleId"], lineterminator="\n")
+        writer = csv.DictWriter(file, FIELDS, lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(unmatched)
     print(f"\n{len(deck)} songs in deck.json, {len(unmatched)} in unmatched.csv")
-    for genre, count in sorted(Counter(s["genre"] for s in deck).items()):
-        print(f"  {genre}: {count}")
+    for name, count in sorted(Counter(g for s in deck for g in (s["genre"], *s.get("also", []))).items()):
+        print(f"  {name}: {count}")
+    for name, count in sorted(Counter(p for s in deck for p in s.get("lists", [])).items()):
+        print(f"  Playlist {name}: {count}")
 
 
 if __name__ == "__main__":

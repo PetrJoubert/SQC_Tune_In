@@ -3,7 +3,7 @@
 import unittest
 from unittest.mock import patch
 
-from build_deck import choose, lookup, same_artist, same_title
+from build_deck import choose, lookup, read_songs, same_artist, same_title, several
 
 
 def track(artist, title, year=2000, album="", **extra):
@@ -59,6 +59,15 @@ class ExactRecordings(unittest.TestCase):
         with patch("build_deck.search", side_effect=replies) as search:
             self.assertEqual(list(lookup(ids)), ["7"])
         self.assertEqual([call.args[1] for call in search.call_args_list], ["lookup", "lookup"])
+
+
+class SongList(unittest.TestCase):
+    def test_a_cell_can_hold_several(self):
+        self.assertEqual(several("Rock| Pop"), ["Rock", "Pop"])
+        self.assertEqual(several(None), [])
+
+    def test_the_real_list_is_sound(self):
+        read_songs()  # stops with the line numbers if anything is wrong
 
 
 if __name__ == "__main__":

@@ -2,9 +2,10 @@ import type { ReactNode } from 'react'
 import type { HostId } from '../hosts/art'
 import { Drawing } from '../hosts/Host'
 import { HOST_NAMES, PLAYER_LINES, SAY } from '../hosts/voice'
+import { inGenre } from '../game/deck'
 import { HOST_IDS } from '../game/state'
 import {
-  CLIPS, FIRST_YEAR, GENRES, LEVELS, MIN_SONGS, MODES, MODE_NAMES, TARGETS, THIS_YEAR, TWISTS, type Settings as Values, type Song,
+  CLIPS, FIRST_YEAR, GENRES, LEVELS, MIN_SONGS, MODES, MODE_NAMES, PLAYLISTS, TARGETS, THIS_YEAR, TWISTS, type Settings as Values, type Song,
 } from '../game/types'
 import { Chips, Go, Quit } from './parts'
 
@@ -64,7 +65,9 @@ interface SettingsProps {
 
 export function Settings({ values, deck, matching, ready, problem, shared = false, onSet, onSay, onReload, onPlay, onQuit }: SettingsProps) {
   const to = values.to ?? THIS_YEAR
-  const available = GENRES.filter((genre) => deck.some((song) => song.genre === genre))
+  const available = GENRES.filter((genre) => deck.some((song) => inGenre(song, genre)))
+  const listed = (playlist: string) => deck.filter((song) => song.lists?.includes(playlist)).length
+  const playlists = PLAYLISTS.filter(listed)
   const say = (key: string | number, on = true, name = String(key)) => onSay(on ? (SAY[key] ?? '') : (SAY.off ?? '').replace('{v}', name))
 
   const setYear = (end: 'from' | 'to', year: number) => {
@@ -90,6 +93,27 @@ export function Settings({ values, deck, matching, ready, problem, shared = fals
   return (
     <>
       <div id="content">
+        {playlists.length > 0 && (
+          <div className="panel">
+            <p className="lab">Choose the music by</p>
+            <div className="pair">
+              <button className="chip" aria-pressed={!values.playlist} onClick={() => { onSet({ playlist: null }); say('Genres') }}>Genres</button>
+              <button className="chip" aria-pressed={Boolean(values.playlist)} onClick={() => { onSet({ playlist: values.playlist ?? playlists[0] ?? null }); say('Playlists') }}>Playlists</button>
+            </div>
+          </div>
+        )}
+        {values.playlist ? (
+        <div className="panel">
+          <p className="lab">Pick a playlist</p>
+          <div className="lists">
+            {playlists.map((playlist) => (
+              <button key={playlist} className="chip" aria-pressed={playlist === values.playlist} onClick={() => { onSet({ playlist }); say(playlist === 'Afrikaans' ? 'list Afrikaans' : playlist) }}>
+                {playlist}<small>{listed(playlist)} songs</small>
+              </button>
+            ))}
+          </div>
+        </div>
+        ) : (<>
         <div className="panel">
           <p className="lab">Music from {values.from}{values.from === FIRST_YEAR && ' or earlier'} to {to}</p>
           {slider('from', 'Earliest year', values.from)}
@@ -100,6 +124,7 @@ export function Settings({ values, deck, matching, ready, problem, shared = fals
           <button className="chip all" aria-pressed={!values.genres.length} onClick={() => { onSet({ genres: [] }); say('All') }}>All genres</button>
           <Chips options={available} chosen={(g) => values.genres.includes(g)} onTap={setGenre} />
         </div>
+        </>)}
         <div className="panel">
           <p className="lab">Game modes (pick one or more)</p>
           <Chips

@@ -66,7 +66,7 @@ def fetch(artists: list[str]) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    songs = [song for song in read_songs() if song["genre"] != "Classical / Opera" or int(song["year"]) >= 1950]  # older pieces are dated by when they were written
+    songs = [song for song in read_songs() if song["genres"][0] != "Classical / Opera" or int(song["year"]) >= 1950]  # older pieces are dated by when they were written
     missing = [a for a in dict.fromkeys(s["artist"] for s in songs) if not cache_file(a).exists()]
     with ThreadPoolExecutor(PARALLEL) as pool:
         list(pool.map(fetch, [missing[i:i + BATCH] for i in range(0, len(missing), BATCH)]))

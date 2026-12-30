@@ -1,8 +1,8 @@
 /** What this phone remembers. Private browsing can block storage, so every access may fail quietly. */
-import { CLIPS, FIRST_YEAR, GENRES, LEVELS, MODES, TARGETS, THIS_YEAR, TWISTS, type Settings, type Song } from './types'
+import { CLIPS, FIRST_YEAR, GENRES, LEVELS, MODES, PLAYLISTS, TARGETS, THIS_YEAR, TWISTS, type Settings, type Song } from './types'
 
 export const DEFAULTS: Settings = {
-  players: 2, from: 1970, to: null, genres: [], modes: ['title'], target: 1000, level: 'Medium', clip: 10, twists: ['Steal', '50/50'],
+  players: 2, from: 1970, to: null, genres: [], playlist: null, modes: ['title'], target: 1000, level: 'Medium', clip: 10, twists: ['Steal', '50/50'],
 }
 
 const read = (key: string): unknown => {
@@ -34,6 +34,7 @@ export function cleanSettings(saved: unknown, thisYear: number): Settings {
     players: oneOf(s.players, [1, 2, 3, 4], DEFAULTS.players),
     from: Math.min(from, to ?? thisYear), to,
     genres: someOf(s.genres, GENRES, DEFAULTS.genres),
+    playlist: oneOf<string | null>(s.playlist as string, PLAYLISTS, null),
     modes: modes.length ? modes : DEFAULTS.modes,
     target: oneOf(s.target, TARGETS, DEFAULTS.target),
     level: oneOf(s.level, LEVELS, DEFAULTS.level),

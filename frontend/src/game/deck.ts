@@ -1,5 +1,5 @@
 import { CHOICES } from './rules'
-import { CLASSICAL, FIRST_YEAR, MIN_SONGS, type Level, type Mode, type Random, type Settings, type Song } from './types'
+import { CLASSICAL, DECADES, FIRST_YEAR, MIN_SONGS, type Level, type Mode, type Random, type Settings, type Song } from './types'
 
 /** A small repeatable random source (mulberry32), so a game can be replayed from its seed. */
 export function randomFrom(seed: number): Random {
@@ -27,11 +27,19 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
 /** Older classical music and opera: the "artist" is the composer. Newer pieces name the performer, like any other song. */
 export const isComposed = (song: Song): boolean => song.genre === CLASSICAL && song.year < FIRST_YEAR
 
-export function matchingSongs(deck: Song[], settings: Pick<Settings, 'from' | 'to' | 'genres'>): Song[] {
-  const { from, to, genres } = settings
-  // The earliest setting means "or earlier". Picking Classical / Opera by name brings in its old pieces whatever the years.
+/** A song can belong to several genres, and also to a decade. */
+export function inGenre(song: Song, genre: string): boolean {
+  const start = DECADES[genre]
+  if (start) return song.year >= start && song.year < start + 10
+  return song.genre === genre || Boolean(song.also?.includes(genre))
+}
+
+export function matchingSongs(deck: Song[], settings: Pick<Settings, 'from' | 'to' | 'genres' | 'playlist'>): Song[] {
+  const { from, to, genres, playlist } = settings
+  if (playlist) return deck.filter((s) => s.lists?.includes(playlist))
+  // The earliest setting means "or earlier". A decade, or Classical / Opera for its old pieces, counts whatever the years.
   const inYears = (s: Song) => (s.year >= from || from === FIRST_YEAR) && s.year <= (to ?? Infinity)
-  return deck.filter((s) => (genres.length ? genres.includes(s.genre) && (isComposed(s) || inYears(s)) : inYears(s)))
+  return deck.filter((s) => (genres.length ? genres.some((g) => inGenre(s, g) && (DECADES[g] || isComposed(s) || inYears(s))) : inYears(s)))
 }
 
 /** Year and Timeline cannot use music from before the year slider starts. */
@@ -58,7 +66,16 @@ export function draw(queue: Song[], matching: Song[], random: Random, mode: Mode
 
 const decade = (song: Song) => Math.floor(song.year / 10)
 
-/** The right answer plus wrong ones, in random order. Each pool is used up before widening to the next. */
+/** What an answer says, for comparing: "Snoekie (Live)" is "snoekie"; "A & B" is both "a" and "b". */
+function says(field: 'title' | 'artist', text: string): string[] {
+  const parts = field === 'artist' ? text.split(/\s*(?:,|&)\s*/) : [text]
+  return parts.map((part) => {
+    const plain = part.replace(/[([].*?[)\]]/g, '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+    return plain || part
+  })
+}
+
+/** The right answer plus wrong ones, in random order. No two answers may overlap, such as an artist and their duet. Each pool is used up before widening to the next. */
 export function makeChoices(
   field: 'title' | 'artist', song: Song, matching: Song[], deck: Song[], level: Level, random: Random,
 ): string[] {
@@ -69,12 +86,16 @@ export function makeChoices(
     Medium: [matching.filter(sameGenre), deck.filter(sameGenre), deck],
     Hard: [deck.filter(sameEra), deck.filter(sameGenre), deck],
   }
-  const choices = new Set([song[field]])
+  const choices = [song[field]]
+  const said = new Set(says(field, song[field]))
   for (const pool of pools[level]) {
     for (const other of shuffle(pool, random)) {
-      if (choices.size >= CHOICES[level]) break
-      choices.add(other[field])
+      if (choices.length >= CHOICES[level]) break
+      const meaning = says(field, other[field])
+      if (meaning.some((part) => said.has(part))) continue
+      choices.push(other[field])
+      for (const part of meaning) said.add(part)
     }
   }
-  return shuffle([...choices], random)
+  return shuffle(choices, random)
 }

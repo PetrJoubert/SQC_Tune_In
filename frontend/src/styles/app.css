@@ -279,3 +279,9 @@ input.name::placeholder{color:#777}
 /* last, so it wins: everyone joins at the right point of the bar */
 .dancing .dancer.dancer svg,.dancing .dancer.dancer svg *{animation-delay:var(--late,0s)}
 @keyframes leap{35%{transform:translateY(-26px) scale(.95,1.07)}70%{transform:scale(1.07,.92)}}
+
+/* settings: a playlist instead of genres */
+.pair .chip{width:100%}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lists .chip{padding:6px 4px;line-height:1.15}
+.lists small{display:block;font-size:14px}

@@ -13,7 +13,7 @@ export const COUNTDOWN_MS = 3500
 /** How long the others wait before they may choose to carry on without someone. */
 export const PATIENCE_SECONDS = 30
 /** Raise this when a change to the rules or the drawing of songs would make old and new versions disagree. */
-const RULES_VERSION = 2
+const RULES_VERSION = 3
 
 export interface Reply {
   answer: Answer
@@ -81,7 +81,7 @@ export interface SharedGame {
 /** Phones with a different song list, or different rules, would see different questions. */
 export function deckMark(deck: Song[]): string {
   let hash = 0x811c9dc5
-  for (const char of JSON.stringify(deck.map((s) => [s.id, s.title, s.artist, s.year, s.genre]))) {
+  for (const char of JSON.stringify(deck.map((s) => [s.id, s.title, s.artist, s.year, s.genre, s.also, s.lists]))) {
     hash = Math.imul(hash ^ (char.codePointAt(0) ?? 0), 0x01000193)
   }
   return `${RULES_VERSION}-${deck.length}-${(hash >>> 0).toString(36)}`
