@@ -1,7 +1,18 @@
 import { useState } from 'react'
+import { cleanName } from '../online/room'
 
 export const Go = ({ children, onClick, disabled }: { children: string; onClick: () => void; disabled?: boolean }) => (
   <button className="go" onClick={onClick} disabled={disabled}>{children}</button>
+)
+
+export const NameInput = ({ name, onName }: { name: string; onName: (name: string) => void }) => (
+  <div>
+    <input
+      className="name" aria-label="Your name" aria-describedby="name-note" placeholder="Your name" value={name} onChange={(e) => onName(cleanName(e.target.value))}
+      autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
+    />
+    <p id="name-note" className="small">Also shown on Insights, which anyone can see</p>
+  </div>
 )
 
 /** Asks first when a game would be lost, because the phone is being passed around. */

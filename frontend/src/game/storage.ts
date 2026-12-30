@@ -63,6 +63,16 @@ export const loadName = (): string => {
 }
 export const saveName = (name: string): void => write('tunein.name', name)
 
+/** The names last typed for a game on this phone, by player. The first one falls back to the name from shared games. */
+export const loadNames = (): string[] => {
+  const names = read('tunein.names')
+  return Array.from({ length: 4 }, (_, i) => {
+    const name: unknown = Array.isArray(names) ? names[i] : null
+    return typeof name === 'string' ? name : i ? '' : loadName()
+  })
+}
+export const saveNames = (names: string[]): void => write('tunein.names', names)
+
 /** Background music stays on unless this phone switched it off. */
 export const loadMusic = (): boolean => read('tunein.music') !== false
 export const saveMusic = (on: boolean): void => write('tunein.music', on)

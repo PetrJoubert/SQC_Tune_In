@@ -7,18 +7,20 @@ import { enoughSongs, matchingSongs } from './game/deck'
 import { loadDeck } from './game/loadDeck'
 import type { Answer } from './game/rules'
 import { badConnection, hostNow, playerNow, reduce, type Action } from './game/state'
-import { loadLog, loadSettings, playable, saveLog, saveSettings, type ClipResult } from './game/storage'
+import { loadLog, loadNames, loadSettings, playable, saveLog, saveNames, saveSettings, type ClipResult } from './game/storage'
 import type { Song, State } from './game/types'
 import { CALM } from './hosts/mood'
 import { Crew } from './hosts/Crew'
+import { playerName } from './hosts/names'
 import { Phone } from './hosts/Phone'
 import { speech } from './hosts/speech'
 import { line, type Cue } from './hosts/voice'
 import { Waves } from './hosts/Waves'
-import { countAnswer, countGame } from './online/insights'
+import { countAnswer, countGame, countName } from './online/insights'
 import { Brand, Home, type Together } from './screens/Home'
 import { Insights, InsightsButton } from './screens/Insights'
 import { MusicButton } from './screens/MusicButton'
+import { NameInput } from './screens/parts'
 import { Question } from './screens/Question'
 import { Pick, Players, Settings } from './screens/Setup'
 import { Songs } from './screens/Songs'
@@ -29,7 +31,7 @@ const PREVIEW_MS = 2500
 /** The screens before a game. The music stops when the game starts, so it never covers a clip. */
 const WITH_MUSIC = new Set<State['screen']>(['home', 'songs', 'insights', 'players', 'pick', 'settings'])
 const newSeed = () => Math.floor(Math.random() * 4294967296)
-const firstState = (): State => ({ screen: 'home', settings: loadSettings(), hosts: [], host: 'frog', game: null })
+const firstState = (): State => ({ screen: 'home', settings: loadSettings(), hosts: [], names: [], host: 'frog', game: null })
 
 export function App({ together }: { together: Together }) {
   const [state, setState] = useState(firstState)
@@ -42,8 +44,10 @@ export function App({ together }: { together: Together }) {
   const nodTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   /** When sound first started for this attempt, for the speed bonus. */
   const startedAt = useRef<number | null>(null)
-  /** Whether this game is in the insights: it counts from the first answer. */
-  const gameCounted = useRef(false)
+  /** Who has answered in this game, for the insights: the game and each name count from their first answer. */
+  const answered = useRef(new Set<number>())
+  /** The name boxes, by player. */
+  const [typed, setTyped] = useState(loadNames)
   const player = useSyncExternalStore(clipPlayer.subscribe, clipPlayer.getState)
 
   const { screen, settings, game } = state
@@ -82,7 +86,7 @@ export function App({ together }: { together: Together }) {
       feel('')
       nod(false)
     }
-    if (cue) speech.say(line(hostNow(after), cue, after.game ? `Player ${playerNow(after.game) + 1}` : ''))
+    if (cue) speech.say(line(hostNow(after), cue, after.game ? playerName(after.names, playerNow(after.game)) : ''))
     return after
   }
   const record = (song: Song, result: ClipResult) =>
@@ -122,16 +126,17 @@ export function App({ together }: { together: Together }) {
   }
   const answer = (given: Answer) => {
     const seconds = startedAt.current === null ? Infinity : (performance.now() - startedAt.current) / 1000
-    const mode = latest.current.game?.question.mode
+    const before = latest.current.game
     const after = act({ type: 'answer', answer: given, seconds })
-    if (!after.game || !mode) return
-    if (!gameCounted.current) countGame('one', after.settings)
-    gameCounted.current = true
-    countAnswer(mode, (after.game.outcome?.points ?? 0) > 0)
+    if (!after.game || !before) return
+    if (!answered.current.size) countGame('one', after.settings)
+    if (!answered.current.has(playerNow(before))) countName(after.names[playerNow(before)] ?? '')
+    answered.current.add(playerNow(before))
+    countAnswer(before.question.mode, (after.game.outcome?.points ?? 0) > 0)
     if (after.screen === 'pass') {
       feel('sad')
       groan()
-      speech.say(`Missed it! Player ${playerNow(after.game) + 1}, steal it for 50!`)
+      speech.say(`Missed it! ${playerName(after.names, playerNow(after.game))}, steal it for 50!`)
       return
     }
     const won = (after.game.outcome?.points ?? 0) > 0
@@ -143,10 +148,10 @@ export function App({ together }: { together: Together }) {
   const next = () => {
     const after = act({ type: 'next' })
     if (after.screen === 'end') feel('happy', true)
-    speech.say(line(hostNow(after), after.screen === 'end' ? 'end' : 'ready', after.game ? `Player ${playerNow(after.game) + 1}` : ''))
+    speech.say(line(hostNow(after), after.screen === 'end' ? 'end' : 'ready', after.game ? playerName(after.names, playerNow(after.game)) : ''))
   }
   const choose = () => {
-    const after = act({ type: 'choose' })
+    const after = act({ type: 'choose', name: typed[state.hosts.length] ?? '' })
     nod(false)
     if (after.screen === 'pick') speech.say(`Player ${after.hosts.length + 1}, your turn to pick.`)
     else speech.say(line(hostNow(after), 'settings'))
@@ -178,6 +183,11 @@ export function App({ together }: { together: Together }) {
       case 'pick':
         return (
           <Pick
+            extra={<NameInput name={typed[state.hosts.length] ?? ''} onName={(name) => {
+              const names = typed.with(state.hosts.length, name)
+              setTyped(names)
+              saveNames(names)
+            }} />}
             players={settings.players} taken={state.hosts} host={state.host} onChoose={choose} onQuit={quit}
             onPreview={(id) => { act({ type: 'preview', host: id }, 'home'); nod(true); if (!musicOn) jingle() }}
           />
@@ -186,14 +196,14 @@ export function App({ together }: { together: Together }) {
         return (
           <Settings
             values={settings} deck={songs} matching={matching.length} ready={enoughSongs(matching, settings.modes)} problem={problem} onSet={set} onSay={speech.say} onReload={() => { setProblem(''); fetchDeck() }}
-            onPlay={() => { gameCounted.current = false; act({ type: 'start', deck: songs, seed: newSeed() }, 'ready') }} onQuit={quit}
+            onPlay={() => { answered.current = new Set(); act({ type: 'start', deck: songs, seed: newSeed() }, 'ready') }} onQuit={quit}
           />
         )
     }
     if (!game) return null
     switch (screen) {
       case 'pass':
-        return <Pass game={game} settings={settings} host={host} onReady={ready} onQuit={quit} />
+        return <Pass names={state.names} game={game} settings={settings} host={host} onReady={ready} onQuit={quit} />
       case 'question':
         return (
           <Question
@@ -203,9 +213,9 @@ export function App({ together }: { together: Together }) {
           />
         )
       case 'reveal':
-        return <Reveal game={game} settings={settings} onNext={next} onQuit={quit} />
+        return <Reveal names={state.names} game={game} settings={settings} onNext={next} onQuit={quit} />
       case 'end':
-        return <End scores={game.scores} hosts={state.hosts} onAgain={() => act({ type: 'again' }, 'settings')} onQuit={quit} />
+        return <End names={state.names} scores={game.scores} hosts={state.hosts} onAgain={() => act({ type: 'again' }, 'settings')} onQuit={quit} />
     }
   }
 

@@ -55,10 +55,10 @@ function Body({ numbers }: { numbers: Numbers }) {
       </div>
       <p className="tag">{plain(games - shared)} on one phone · {plain(shared)} together · {plain(phones)} {phones === 1 ? 'phone' : 'phones'}</p>
       <Week days={days} />
-      {people.length > 0 && <Bars title="Shared games by player" rows={people.map(({ label, count }) => ({ label, value: plain(count), share: count / (people[0]?.count ?? 1) }))} />}
+      {people.length > 0 && <Bars title="Games by player" rows={people.map(({ label, count }) => ({ label, value: plain(count), share: count / (people[0]?.count ?? 1) }))} />}
       {music.length > 0 && <Bars title="Most chosen music (games)" rows={music.map(({ label, count }) => ({ label, value: plain(count), share: count / (music[0]?.count ?? 1) }))} />}
       {modes.length > 0 && <Bars title="Answered right, by question" rows={modes.map((m) => ({ label: MODE_NAMES[m.mode], value: `${percent(m.right, m.asked)}%`, share: m.right / m.asked }))} />}
-      <p className="small">Counted since 30 December 2026. Players are counted by the name they type for a shared game. The same name counts as one player.</p>
+      <p className="small">Counted since 30 December 2026. Players are counted by the name they type. The same name counts as one player.</p>
     </>
   )
 }

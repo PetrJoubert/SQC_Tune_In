@@ -114,6 +114,8 @@ export interface State {
   settings: Settings
   /** Hosts chosen so far, by player. */
   hosts: HostId[]
+  /** What the players typed, in the same order; empty for no name. */
+  names: string[]
   /** The host on screen outside a game. */
   host: HostId
   game: Game | null

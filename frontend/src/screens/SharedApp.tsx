@@ -22,8 +22,9 @@ import { openBackend, type Backend } from '../online/backend'
 import { inviteLink, isCode, isTooOld, newCode, packSetup, readRoom, whatsappLink } from '../online/room'
 import { MusicButton } from './MusicButton'
 import { Question } from './Question'
+import { NameInput } from './parts'
 import { Pick, Settings } from './Setup'
-import { EnterCode, Final, GetReady, Lobby, NameInput, Notice, Ready, Results, Waiting } from './Shared'
+import { EnterCode, Final, GetReady, Lobby, Notice, Ready, Results, Waiting } from './Shared'
 
 const PREVIEW_BPM = 116
 const PREVIEW_MS = 2500
@@ -185,7 +186,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   /** Replay, 50/50 and "heard" work as in the one-phone game. */
   const actOwn = (action: Action) => {
     if (!room || !ownNow.current) return
-    setOwnNow(reduce({ screen: 'question', settings: room.settings, hosts: [], host: 'frog', game: ownNow.current }, action).game)
+    setOwnNow(reduce({ screen: 'question', settings: room.settings, hosts: [], names: [], host: 'frog', game: ownNow.current }, action).game)
   }
 
   const quit = () => {

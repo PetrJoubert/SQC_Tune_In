@@ -3,6 +3,9 @@ import { HOST_NAMES } from './voice'
 
 export const nameOf = (seat: Seat): string => seat.name || HOST_NAMES[seat.host]
 
+/** In a one-phone game. Players count from 0. */
+export const playerName = (names: string[], player: number): string => names[player] || `Player ${player + 1}`
+
 /** "Anna", "Anna and Ben", "Anna, Ben and 3 more". */
 export function listNames(seats: Seat[]): string {
   const names = seats.map(nameOf)

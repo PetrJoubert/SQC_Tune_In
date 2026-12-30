@@ -10,7 +10,7 @@ export type Action =
   | { type: 'show'; screen: 'home' | 'players' | 'songs' | 'insights' }
   | { type: 'pick' }
   | { type: 'preview'; host: HostId }
-  | { type: 'choose' }
+  | { type: 'choose'; name: string }
   | { type: 'set'; settings: Partial<Settings> }
   | { type: 'start'; deck: Song[]; seed: number }
   | { type: 'ready' }
@@ -121,14 +121,15 @@ export function reduce(state: State, action: Action): State {
     case 'show':
       return { ...state, screen: action.screen, host: hostNow(state), game: null }
     case 'pick':
-      return { ...state, screen: 'pick', hosts: [] }
+      return { ...state, screen: 'pick', hosts: [], names: [] }
     case 'preview':
       return state.hosts.includes(action.host) ? state : { ...state, host: action.host }
     case 'choose': {
       if (state.hosts.includes(state.host)) return state
       const hosts = [...state.hosts, state.host]
-      if (hosts.length >= settings.players) return { ...state, hosts, screen: 'settings' }
-      return { ...state, hosts, host: HOST_IDS.find((id) => !hosts.includes(id)) ?? state.host }
+      const names = [...state.names, action.name.trim()]
+      if (hosts.length >= settings.players) return { ...state, hosts, names, screen: 'settings' }
+      return { ...state, hosts, names, host: HOST_IDS.find((id) => !hosts.includes(id)) ?? state.host }
     }
     case 'set':
       return { ...state, settings: { ...settings, ...action.settings } }

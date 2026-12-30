@@ -1,14 +1,15 @@
 import type { HostId } from '../hosts/art'
 import { Drawing } from '../hosts/Host'
+import { playerName } from '../hosts/names'
 import { HOST_NAMES } from '../hosts/voice'
 import { isTie, progress, ranking } from '../game/rules'
 import { gameOver, isDoubleRound, playerNow, roundNow } from '../game/state'
 import type { Game, Settings } from '../game/types'
 import { Go, Quit } from './parts'
 
-export function Pass({ game, settings, host, onReady, onQuit }: { game: Game; settings: Settings; host: HostId; onReady: () => void; onQuit: () => void }) {
+export function Pass({ names, game, settings, host, onReady, onQuit }: { names: string[]; game: Game; settings: Settings; host: HostId; onReady: () => void; onQuit: () => void }) {
   const player = playerNow(game)
-  const name = `Player ${player + 1}`
+  const name = playerName(names, player)
   return (
     <>
       <div id="content">
@@ -23,7 +24,7 @@ export function Pass({ game, settings, host, onReady, onQuit }: { game: Game; se
   )
 }
 
-export function Reveal({ game, settings, onNext, onQuit }: { game: Game; settings: Settings; onNext: () => void; onQuit: () => void }) {
+export function Reveal({ names, game, settings, onNext, onQuit }: { names: string[]; game: Game; settings: Settings; onNext: () => void; onQuit: () => void }) {
   const { song } = game.question
   if (!game.outcome) return null
   const { player, points, notes } = game.outcome
@@ -32,7 +33,7 @@ export function Reveal({ game, settings, onNext, onQuit }: { game: Game; setting
       <div id="content">
         <div className="flip"><p className="yr">{song.year}</p><p className="sn">{song.title}</p><p>{song.artist}</p></div>
         <p className="big-n">+{points}</p>
-        <p className="tag">{[`Player ${player + 1}`, ...notes].join(' · ')}</p>
+        <p className="tag">{[playerName(names, player), ...notes].join(' · ')}</p>
         {song.storeUrl && <a className="store" href={song.storeUrl} target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>}
       </div>
       <div id="foot">
@@ -43,15 +44,15 @@ export function Reveal({ game, settings, onNext, onQuit }: { game: Game; setting
   )
 }
 
-export function End({ scores, hosts, onAgain, onQuit }: { scores: number[]; hosts: HostId[]; onAgain: () => void; onQuit: () => void }) {
+export function End({ names, scores, hosts, onAgain, onQuit }: { names: string[]; scores: number[]; hosts: HostId[]; onAgain: () => void; onQuit: () => void }) {
   const order = ranking(scores)
   return (
     <>
       <div id="content">
-        <h2>{scores.length === 1 ? 'Your score' : isTie(scores) ? "It's a tie!" : `Player ${(order[0] ?? 0) + 1} wins!`}</h2>
+        <h2>{scores.length === 1 ? 'Your score' : isTie(scores) ? "It's a tie!" : `${playerName(names, order[0] ?? 0)} wins!`}</h2>
         <div className="scores">
           {order.map((player) => (
-            <div key={player}><i className="face"><Drawing id={hosts[player] ?? 'frog'} /></i><span>Player {player + 1}</span><b>{scores[player]}</b></div>
+            <div key={player}><i className="face"><Drawing id={hosts[player] ?? 'frog'} /></i><span className="who">{playerName(names, player)}</span><b>{scores[player]}</b></div>
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import sample from '../fixtures/deck.sample.json'
+import { playerName } from '../hosts/names'
 import { draw, inGenre, makeChoices, matchingSongs, randomFrom } from './deck'
 import { badConnection, canReplay, fiftyReady, gameOver, hostNow, playerNow, reduce, roundNow, type Action } from './state'
 import { DEFAULTS, cleanSettings, playable } from './storage'
@@ -10,7 +11,7 @@ const everything: Partial<Settings> = { from: 1950, modes: ['title', 'artist', '
 
 const run = (state: State, ...actions: Action[]) => actions.reduce(reduce, state)
 const begin = (settings: Partial<Settings> = {}, seed = 1): State =>
-  run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl', 'cat', 'lion'], host: 'frog', game: null }, { type: 'start', deck, seed })
+  run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl', 'cat', 'lion'], names: [], host: 'frog', game: null }, { type: 'start', deck, seed })
 const gameOf = (state: State): Game => {
   if (!state.game) throw new Error('no game')
   return state.game
@@ -114,7 +115,7 @@ describe('classical music', () => {
   const mixed = [...deck, ...old]
   const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres, playlists: [] }).filter((s) => s.genre === CLASSICAL).length
   const play = (settings: Partial<Settings>, seed = 1) =>
-    run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl'], host: 'frog', game: null }, { type: 'start', deck: mixed, seed })
+    run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl'], names: [], host: 'frog', game: null }, { type: 'start', deck: mixed, seed })
 
   it('joins when picked by name, or with all genres from the earliest year', () => {
     expect([count(1980, [CLASSICAL], 1990), count(1950, []), count(1970, []), count(1950, ['Pop'])]).toEqual([25, 25, 0, 0])
@@ -249,6 +250,16 @@ describe('a clip that does not work', () => {
     const state = run(reply(begin(), false), { type: 'ready' }, { type: 'skip' })
     expect(state.screen).toBe('reveal')
     expect(gameOf(state).scores).toEqual([0, 0])
+  })
+})
+
+describe('players', () => {
+  it('keeps names in the order of the players, and starts afresh for a new pick', () => {
+    const home: State = { screen: 'home', settings: { ...DEFAULTS, players: 2 }, hosts: [], names: [], host: 'frog', game: null }
+    const picked = run(home, { type: 'pick' }, { type: 'choose', name: 'Ann ' }, { type: 'choose', name: '' })
+    expect([picked.screen, picked.names, picked.hosts.length]).toEqual(['settings', ['Ann', ''], 2])
+    expect(picked.names.map((_, i) => playerName(picked.names, i))).toEqual(['Ann', 'Player 2'])
+    expect(run(picked, { type: 'pick' }).names).toEqual([])
   })
 })
 

@@ -1,6 +1,6 @@
 /**
  * Totals over all games, for the Insights page. A phone only ever adds 1 to a few shared counters. The only thing kept about a
- * player is the name they typed for a shared game, with its number of games. Anyone can read it. Plain web requests, so the one-phone game still never loads the Firebase library.
+ * player is the name they typed, with its number of games. Anyone can read it. Plain web requests, so the one-phone game still never loads the Firebase library.
  */
 import { GENRES, MODES, PLAYLISTS, type Mode, type Settings } from '../game/types'
 import { saveCounted, wasCounted } from '../game/storage'
@@ -14,9 +14,9 @@ export interface Insights {
   shared: number
   /** Phones that have played, with or without a name. */
   phones: number
-  /** Different names used in shared games. */
+  /** Different names used. */
   names: number
-  /** Shared games by name, most first. */
+  /** Games by name, most first. */
   people: Bar[]
   answers: number
   right: number
