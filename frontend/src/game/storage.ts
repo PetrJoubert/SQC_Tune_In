@@ -67,6 +67,13 @@ export const saveName = (name: string): void => write('tunein.name', name)
 export const loadMusic = (): boolean => read('tunein.music') !== false
 export const saveMusic = (on: boolean): void => write('tunein.music', on)
 
+/** Whether this phone has been counted as a player. */
+export const wasCounted = (): boolean => read('tunein.counted') === true
+export const saveCounted = (): void => write('tunein.counted', true)
+/** The last shared game this phone counted, so a reload does not count it twice. */
+export const loadCountedRoom = (): unknown => read('tunein.countedroom')
+export const saveCountedRoom = (code: string): void => write('tunein.countedroom', code)
+
 /** The last room this phone opened, so it can be deleted when the next one opens. */
 export const loadRoomCode = (): unknown => read('tunein.room')
 export const saveRoomCode = (code: string | null): void => write('tunein.room', code)

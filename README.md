@@ -5,7 +5,7 @@ A music quiz. A short clip plays, you answer, and the song is revealed. Play it 
 - **One phone:** 1 to 4 players pass it around. Tap **START**.
 - **Several phones:** 2 to 10 players, each on their own phone, on any network. Tap **PLAY TOGETHER** and send the invite, or tap **JOIN GAME** and type the code.
 
-It is a static web app with no accounts and no analytics. Only shared games use an online database (see below).
+It is a static web app with no accounts and no tracking. Shared games use an online database (see below), and the Insights page keeps a few totals there, such as the number of games played. The only thing kept about a player there is the name they type for a shared game, with its number of games. Anyone can read it.
 
 ## Run it on your PC
 

@@ -5,7 +5,7 @@
  */
 import { deleteApp, initializeApp } from 'firebase/app'
 import { deleteUser, inMemoryPersistence, initializeAuth, signInAnonymously } from 'firebase/auth'
-import { get, getDatabase, ref, remove, serverTimestamp, set, update } from 'firebase/database'
+import { get, getDatabase, increment, ref, remove, serverTimestamp, set, update } from 'firebase/database'
 import { firebaseConfig } from './src/online/firebaseConfig.ts'
 
 const apps = []
@@ -102,6 +102,22 @@ try {
   await no('going back a question', () => set(owner.at(`${room}/step`), 1))
   await ok('the friend cancels the question', () => set(friend.at(`${room}/cancelled/s2`), true))
   await no('writing outside a room', () => set(owner.at('junk'), 1))
+
+  // Insights: anyone may read the totals and add 1 to them, nothing else. "checks" is a spare counter, so this never changes the real ones.
+  const today = Math.floor(Date.now() / 86_400_000)
+  const add = (path, by = 1) => set(nobody.at(`stats/${path}`), increment(by))
+  await ok('reading the totals without signing in', () => get(nobody.at('stats')))
+  await ok('adding 1 to today', () => add(`checks/d${today}`))
+  await no('adding 2', () => add(`checks/d${today}`, 2))
+  await no('taking 1 away', () => add(`checks/d${today}`, -1))
+  await no('adding to another day', () => add(`checks/d${today - 1}`))
+  for (const path of ['games/one', 'games/shared', 'players', 'names/Ann', 'music/All', 'modes/title/asked', 'modes/title/right', `days/d${today}`]) await no(`adding 2 to ${path}`, () => add(path, 2))
+  await no('wiping the totals', () => remove(owner.at('stats')))
+  await no('wiping one total', () => remove(owner.at(`stats/checks/d${today}`)))
+  await no('an invented kind of music', () => add('music/junk'))
+  await no('an invented kind of question', () => add('modes/junk/asked'))
+  await no('a name that is too long for the totals', () => add(`names/${'x'.repeat(25)}`))
+  await no('an invented total', () => add('junk'))
 } finally {
   await ok('the owner deletes the room', () => remove(owner.at(room)))
   await Promise.allSettled([owner, friend, stranger].map((who) => deleteUser(who.user)))

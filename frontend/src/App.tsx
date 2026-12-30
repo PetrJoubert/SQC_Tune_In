@@ -15,7 +15,9 @@ import { Phone } from './hosts/Phone'
 import { speech } from './hosts/speech'
 import { line, type Cue } from './hosts/voice'
 import { Waves } from './hosts/Waves'
+import { countAnswer, countGame } from './online/insights'
 import { Brand, Home, type Together } from './screens/Home'
+import { Insights, InsightsButton } from './screens/Insights'
 import { MusicButton } from './screens/MusicButton'
 import { Question } from './screens/Question'
 import { Pick, Players, Settings } from './screens/Setup'
@@ -25,7 +27,7 @@ import { End, Pass, Reveal } from './screens/Turns'
 const PREVIEW_BPM = 116
 const PREVIEW_MS = 2500
 /** The screens before a game. The music stops when the game starts, so it never covers a clip. */
-const WITH_MUSIC = new Set<State['screen']>(['home', 'songs', 'players', 'pick', 'settings'])
+const WITH_MUSIC = new Set<State['screen']>(['home', 'songs', 'insights', 'players', 'pick', 'settings'])
 const newSeed = () => Math.floor(Math.random() * 4294967296)
 const firstState = (): State => ({ screen: 'home', settings: loadSettings(), hosts: [], host: 'frog', game: null })
 
@@ -40,6 +42,8 @@ export function App({ together }: { together: Together }) {
   const nodTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   /** When sound first started for this attempt, for the speed bonus. */
   const startedAt = useRef<number | null>(null)
+  /** Whether this game is in the insights: it counts from the first answer. */
+  const gameCounted = useRef(false)
   const player = useSyncExternalStore(clipPlayer.subscribe, clipPlayer.getState)
 
   const { screen, settings, game } = state
@@ -118,8 +122,12 @@ export function App({ together }: { together: Together }) {
   }
   const answer = (given: Answer) => {
     const seconds = startedAt.current === null ? Infinity : (performance.now() - startedAt.current) / 1000
+    const mode = latest.current.game?.question.mode
     const after = act({ type: 'answer', answer: given, seconds })
-    if (!after.game) return
+    if (!after.game || !mode) return
+    if (!gameCounted.current) countGame('one', after.settings)
+    gameCounted.current = true
+    countAnswer(mode, (after.game.outcome?.points ?? 0) > 0)
     if (after.screen === 'pass') {
       feel('sad')
       groan()
@@ -163,6 +171,8 @@ export function App({ together }: { together: Together }) {
       }
       case 'songs':
         return <Songs deck={deck} log={log} onClear={() => setLog({})} onBack={quit} />
+      case 'insights':
+        return <Insights onBack={quit} />
       case 'players':
         return <Players count={settings.players} onSet={set} onSay={speech.say} onNext={() => act({ type: 'pick' }, 'home')} onQuit={quit} />
       case 'pick':
@@ -176,7 +186,7 @@ export function App({ together }: { together: Together }) {
         return (
           <Settings
             values={settings} deck={songs} matching={matching.length} ready={enoughSongs(matching, settings.modes)} problem={problem} onSet={set} onSay={speech.say} onReload={() => { setProblem(''); fetchDeck() }}
-            onPlay={() => act({ type: 'start', deck: songs, seed: newSeed() }, 'ready')} onQuit={quit}
+            onPlay={() => { gameCounted.current = false; act({ type: 'start', deck: songs, seed: newSeed() }, 'ready') }} onQuit={quit}
           />
         )
     }
@@ -205,8 +215,8 @@ export function App({ together }: { together: Together }) {
     <Phone
       host={host} screen={screen} mood={mood} bpm={playing ? bpm : 0} bop={musicOn ? TUNE_BPM : 0} onPoke={poke}
       crew={screen === 'home' && <Crew host={host} />}
-      brand={<>{withMusic && <Waves />}{screen === 'home' && <Brand />}{withMusic && <MusicButton />}</>}
-      size={screen === 'settings' || screen === 'songs' ? 'small' : screen === 'question' ? 'jam' : 'big'}
+      brand={<>{withMusic && <Waves />}{screen === 'home' && <Brand />}{withMusic && <MusicButton />}{screen === 'home' && <InsightsButton onOpen={() => act({ type: 'show', screen: 'insights' })} />}</>}
+      size={screen === 'settings' || screen === 'songs' || screen === 'insights' ? 'small' : screen === 'question' ? 'jam' : 'big'}
     >
       {view()}
     </Phone>

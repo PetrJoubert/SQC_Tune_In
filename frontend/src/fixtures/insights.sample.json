@@ -1,0 +1,13 @@
+{
+  "games": { "one": 148, "shared": 64 },
+  "players": 57,
+  "names": { "Ann": 31, "ann": 4, "Ben": 27, "Dr Vinyl": 22, "Cleo": 14, "Disco Dan": 9, "Eve": 3 },
+  "days": [9, 14, 3, 0, 6, 11, 8],
+  "music": { "All": 71, "80s": 52, "90s": 38, "list-Golden-Oldies": 33, "list-Afrikaans": 29, "Rock": 21 },
+  "modes": {
+    "title": { "asked": 1804, "right": 1190 },
+    "artist": { "asked": 911, "right": 566 },
+    "year": { "asked": 640, "right": 243 },
+    "timeline": { "asked": 402, "right": 275 }
+  }
+}

@@ -7,7 +7,7 @@ import type { Game, Mode, Random, Settings, Song, State } from './types'
 export const HOST_IDS = ['frog', 'elephant', 'owl', 'radio', 'cat', 'squid', 'giraffe', 'lion', 'panda', 'sloth'] as const satisfies readonly (keyof typeof HOSTS)[]
 
 export type Action =
-  | { type: 'show'; screen: 'home' | 'players' | 'songs' }
+  | { type: 'show'; screen: 'home' | 'players' | 'songs' | 'insights' }
   | { type: 'pick' }
   | { type: 'preview'; host: HostId }
   | { type: 'choose' }

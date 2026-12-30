@@ -107,7 +107,7 @@ export interface Game {
   outcome: Outcome | null
 }
 
-export type Screen = 'home' | 'players' | 'pick' | 'settings' | 'pass' | 'question' | 'reveal' | 'end' | 'songs'
+export type Screen = 'home' | 'players' | 'pick' | 'settings' | 'pass' | 'question' | 'reveal' | 'end' | 'songs' | 'insights'
 
 export interface State {
   screen: Screen

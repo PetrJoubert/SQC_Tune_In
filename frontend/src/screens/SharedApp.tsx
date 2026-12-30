@@ -6,10 +6,10 @@ import { cheer, groan, jingle } from '../audio/sfx'
 import { TUNE_BPM } from '../audio/tune'
 import { enoughSongs, matchingSongs } from '../game/deck'
 import { loadDeck } from '../game/loadDeck'
-import type { Answer } from '../game/rules'
+import { basePoints, type Answer } from '../game/rules'
 import { clipStart, deckMark, leader, mayCarryOn, nextMove, ownGame, playShared, waitingFor, type Room } from '../game/shared'
 import { HOST_IDS, reduce, type Action } from '../game/state'
-import { loadLog, loadName, loadRoomCode, loadSharedSettings, playable, saveLog, saveName, saveRoomCode, saveSharedSettings } from '../game/storage'
+import { loadCountedRoom, loadLog, loadName, loadRoomCode, loadSharedSettings, playable, saveCountedRoom, saveLog, saveName, saveRoomCode, saveSharedSettings } from '../game/storage'
 import type { Game, Song } from '../game/types'
 import type { HostId } from '../hosts/art'
 import { CALM, type Mood } from '../hosts/mood'
@@ -17,6 +17,7 @@ import { Phone } from '../hosts/Phone'
 import { speech } from '../hosts/speech'
 import { line } from '../hosts/voice'
 import { Waves } from '../hosts/Waves'
+import { countAnswer, countGame, countName } from '../online/insights'
 import { openBackend, type Backend } from '../online/backend'
 import { inviteLink, isCode, isTooOld, newCode, packSetup, readRoom, whatsappLink } from '../online/room'
 import { MusicButton } from './MusicButton'
@@ -304,7 +305,14 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     clipPlayer.stop()
     setSent(mine.question.serial)
     // Normally refused only when the question has just closed, and the results are then on their way. Otherwise let them try again.
-    backend.answer(code, mine.question.serial, { answer: given, seconds: Math.min(seconds, 3600), fifty: mine.cut.length > 0 }).catch(() => { setSent(0); setRefused(mine.question.serial) })
+    backend.answer(code, mine.question.serial, { answer: given, seconds: Math.min(seconds, 3600), fifty: mine.cut.length > 0 }).then(() => {
+      const { mode, song } = mine.question
+      countAnswer(mode, basePoints(mode, song, given, mine.timelines[0] ?? []) > 0)
+      if (!room || loadCountedRoom() === code) return
+      saveCountedRoom(code)
+      countName(room.seats[seat]?.name ?? '')
+      if (room.owner === me) countGame('shared', room.settings) // one phone counts the game: the one that opened it
+    }, () => { setSent(0); setRefused(mine.question.serial) })
   }
   /** Offered only when the clip did not load on this phone. */
   const newSong = () => {

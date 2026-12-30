@@ -9,10 +9,13 @@ import { cleanName, isCode, readCode } from '../online/room'
 import { Go, Quit } from './parts'
 
 export const NameInput = ({ name, onName }: { name: string; onName: (name: string) => void }) => (
-  <input
-    className="name" aria-label="Your name" placeholder="Your name" value={name} onChange={(e) => onName(cleanName(e.target.value))}
-    autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
-  />
+  <div>
+    <input
+      className="name" aria-label="Your name" aria-describedby="name-note" placeholder="Your name" value={name} onChange={(e) => onName(cleanName(e.target.value))}
+      autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
+    />
+    <p id="name-note" className="small">Also shown on Insights, which anyone can see</p>
+  </div>
 )
 
 const Crew = ({ seats, me, done }: { seats: Seat[]; me: string; done?: (seat: Seat) => boolean }) => (
