@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { basePoints, canUseFifty, fitsSlot, isOver, modeForRound, ranking, score } from './rules'
+import { basePoints, canUseFifty, fitsSlot, isOver, isTie, modeForRound, progress, ranking, score } from './rules'
 import { DEFAULTS } from './storage'
 import type { Song, Twist } from './types'
 
@@ -60,21 +60,34 @@ describe('twists', () => {
 })
 
 describe('rounds and winning', () => {
+  const points = { endBy: 'points', target: 1000, questions: 5 } as const
   it('rotates modes in the order selected', () => {
     expect([0, 1, 2, 3].map((round) => modeForRound(['year', 'title', 'timeline'], round))).toEqual(['year', 'title', 'timeline', 'year'])
   })
   it('ends only after a full round', () => {
-    expect(isOver(0, [1000, 0], 1000)).toBe(false)
-    expect(isOver(1, [1000, 0], 1000)).toBe(true)
-    expect(isOver(1, [900, 950], 1000)).toBe(false)
+    expect(isOver(0, [1000, 0], points)).toBe(false)
+    expect(isOver(1, [1000, 0], points)).toBe(true)
+    expect(isOver(1, [900, 950], points)).toBe(false)
   })
   it('plays on after a tie at the top, but not lower down', () => {
-    expect(isOver(1, [1000, 1000], 1000)).toBe(false)
-    expect(isOver(2, [1200, 500, 500], 1000)).toBe(true)
+    expect(isOver(1, [1000, 1000], points)).toBe(false)
+    expect(isOver(2, [1200, 500, 500], points)).toBe(true)
   })
   it('ends a solo game on the turn that reaches the target', () => {
-    expect(isOver(4, [900], 1000)).toBe(false)
-    expect(isOver(5, [1000], 1000)).toBe(true)
+    expect(isOver(4, [900], points)).toBe(false)
+    expect(isOver(5, [1000], points)).toBe(true)
+  })
+  it('ends after a fixed number of questions each, whatever the scores', () => {
+    const five = { ...points, endBy: 'questions' } as const
+    expect(isOver(7, [3000, 0], five)).toBe(false)
+    expect(isOver(8, [3000, 0], five)).toBe(false) // the first player's fifth
+    expect(isOver(9, [0, 0], five)).toBe(true)
+    expect(isOver(4, [0], five)).toBe(true)
+    expect([isTie([200, 200, 100]), isTie([200, 100, 100]), isTie([100])]).toEqual([true, false, false])
+  })
+  it('says where a player stands', () => {
+    expect(progress({ ...DEFAULTS, ...points }, 2, 200)).toBe('Round 3 · 200 of 1000')
+    expect(progress({ ...DEFAULTS, endBy: 'questions' }, 2, 200)).toBe('Question 3 of 10 · 200 points')
   })
   it('ranks best first', () => expect(ranking([100, 300, 200])).toEqual([1, 2, 0]))
 })

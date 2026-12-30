@@ -18,8 +18,8 @@ export type Action =
   | { type: 'replay' }
   | { type: 'fifty' }
   | { type: 'answer'; answer: Answer; seconds: number }
-  /** The clip did not work: a new song, no penalty. `failed` is true when the app noticed by itself. */
-  | { type: 'skip'; failed: boolean }
+  /** The clip did not load and the player asked for a new song: no penalty. */
+  | { type: 'skip' }
   | { type: 'next' }
   | { type: 'again' }
 
@@ -27,8 +27,10 @@ export const playerNow = (game: Game): number => game.stealer ?? game.turn % gam
 export const roundNow = (game: Game): number => roundOf(game.turn, game.scores.length)
 export const isDoubleRound = (game: Game, settings: Settings): boolean =>
   settings.twists.includes('Double round') && roundNow(game) === game.doubleRound
-export const gameOver = (game: Game, settings: Settings): boolean => isOver(game.turn, game.scores, settings.target)
+export const gameOver = (game: Game, settings: Settings): boolean => isOver(game.turn, game.scores, settings)
 export const canReplay = (game: Game, settings: Settings): boolean => game.replays < REPLAYS[settings.level]
+/** Several clips in a row point to the connection, not to the songs. */
+export const badConnection = (game: Game): boolean => game.failures >= 2
 export const fiftyReady = (game: Game, settings: Settings): boolean =>
   canUseFifty(settings, game.question.mode, game.fiftyUsed[playerNow(game)] ?? true, game.stealer !== null)
 
@@ -98,7 +100,7 @@ function answer(game: Game, settings: Settings, given: Answer, seconds: number):
   return { screen: 'reveal', game: { ...scored, outcome: { player, points, notes } } }
 }
 
-function skip(game: Game, settings: Settings, failed: boolean): Pick<State, 'game' | 'screen'> {
+function skip(game: Game, settings: Settings): Pick<State, 'game' | 'screen'> {
   // The first player has already had a fair go, so a broken steal just ends the turn.
   if (game.stealer !== null) {
     return { screen: 'reveal', game: { ...game, outcome: { player: game.stealer, points: 0, notes: ['clip did not play'] } } }
@@ -108,7 +110,7 @@ function skip(game: Game, settings: Settings, failed: boolean): Pick<State, 'gam
     ...game,
     ...ask({ ...game, last: game.question.song }, game.question.mode, game.question.serial + 1, settings, random),
     fiftyUsed: game.cut.length ? replaceAt(game.fiftyUsed, player, false) : game.fiftyUsed,
-    failures: failed ? game.failures + 1 : 0,
+    failures: game.failures + 1,
   }))
   return { screen: 'question', game: next }
 }
@@ -159,7 +161,7 @@ export function reduce(state: State, action: Action): State {
     case 'answer':
       return state.screen === 'question' ? { ...state, ...answer(game, settings, action.answer, action.seconds) } : state
     case 'skip':
-      return state.screen === 'question' ? { ...state, ...skip(game, settings, action.failed) } : state
+      return state.screen === 'question' ? { ...state, ...skip(game, settings) } : state
     case 'next': {
       if (state.screen !== 'reveal') return state
       if (gameOver(game, settings)) return { ...state, screen: 'end' }

@@ -6,7 +6,7 @@ import { TUNE_BPM } from './audio/tune'
 import { enoughSongs, matchingSongs } from './game/deck'
 import { loadDeck } from './game/loadDeck'
 import type { Answer } from './game/rules'
-import { hostNow, playerNow, reduce, type Action } from './game/state'
+import { badConnection, hostNow, playerNow, reduce, type Action } from './game/state'
 import { loadLog, loadSettings, playable, saveLog, saveSettings, type ClipResult } from './game/storage'
 import type { Song, State } from './game/types'
 import { CALM } from './hosts/mood'
@@ -96,8 +96,7 @@ export function App({ together }: { together: Together }) {
       act({ type: 'heard' })
     } else if (status === 'error') {
       if (navigator.onLine) record(question.song, 'failed')
-      const after = act({ type: 'skip', failed: true })
-      if (after.screen === 'question') speech.say('That clip broke. Tap play for another song.')
+      speech.say('That clip did not load.')
     }
   }
 
@@ -106,12 +105,13 @@ export function App({ together }: { together: Together }) {
     act({ type: 'ready' }, 'listen')
     void play()
   }
-  const broken = () => {
-    const song = latest.current.game?.question.song
-    if (!song) return
-    record(song, 'reported')
+  /** Offered only when the clip did not load. The song is flagged, unless it just played for the first player or nothing loads. */
+  const newSong = () => {
+    const { game: now } = latest.current
+    if (!now) return
+    if (now.stealer === null && !badConnection(now)) record(now.question.song, 'reported')
     startedAt.current = null
-    const after = act({ type: 'skip', failed: false })
+    const after = act({ type: 'skip' })
     if (after.screen !== 'question') return
     speech.say("Noted. Here's another one.")
     void play()
@@ -187,7 +187,7 @@ export function App({ together }: { together: Together }) {
       case 'question':
         return (
           <Question
-            game={game} settings={settings} player={player} onPlay={() => void play()} onBroken={broken} onAnswer={answer} onQuit={quit}
+            game={game} settings={settings} player={player} onPlay={() => void play()} onNewSong={newSong} onAnswer={answer} onQuit={quit}
             onReplay={() => { act({ type: 'replay' }); void play() }}
             onFifty={() => { act({ type: 'fifty' }); speech.say('Two gone. No excuses now.') }}
           />

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import sample from '../fixtures/deck.sample.json'
 import { draw, inGenre, makeChoices, matchingSongs, randomFrom } from './deck'
-import { canReplay, fiftyReady, gameOver, hostNow, playerNow, reduce, roundNow, type Action } from './state'
+import { badConnection, canReplay, fiftyReady, gameOver, hostNow, playerNow, reduce, roundNow, type Action } from './state'
 import { DEFAULTS, cleanSettings, playable } from './storage'
 import { CLASSICAL, type Game, type Level, type Mode, type Settings, type Song, type State } from './types'
 
@@ -38,13 +38,13 @@ const reply = (state: State, right: boolean, seconds = 99): State =>
 
 describe('songs', () => {
   it('filters by year and genre', () => {
-    const some = matchingSongs(deck, { from: 1980, to: 1999, genres: ['Pop', 'Rock'], playlist: null })
+    const some = matchingSongs(deck, { from: 1980, to: 1999, genres: ['Pop', 'Rock'], playlists: [] })
     expect(some.length).toBeGreaterThan(0)
     expect(some.every((s) => s.year >= 1980 && s.year <= 1999 && ['Pop', 'Rock'].includes(s.genre))).toBe(true)
-    expect(matchingSongs(deck, { from: 1950, to: null, genres: [], playlist: null })).toHaveLength(deck.length)
+    expect(matchingSongs(deck, { from: 1950, to: null, genres: [], playlists: [] })).toHaveLength(deck.length)
   })
   it('knows songs with several genres, and the 80s and 90s by year', () => {
-    const pick = (genres: string[], from = 1950) => matchingSongs(deck, { from, to: null, genres, playlist: null })
+    const pick = (genres: string[], from = 1950) => matchingSongs(deck, { from, to: null, genres, playlists: [] })
     expect(pick(['Disco']).map((s) => s.id)).toEqual(deck.filter((s) => s.also?.includes('Disco')).map((s) => s.id))
     expect(pick(['Disco']).length).toBeGreaterThan(0)
     expect(pick(['80s']).map((s) => s.year).every((y) => y >= 1980 && y <= 1989)).toBe(true)
@@ -55,14 +55,21 @@ describe('songs', () => {
   })
   it('plays a playlist exactly as it is, whatever the years and genres say', () => {
     const list = deck.filter((s) => s.lists?.includes('Golden Oldies'))
-    expect(matchingSongs(deck, { from: 2015, to: null, genres: ['Dance'], playlist: 'Golden Oldies' })).toEqual(list)
-    let state = begin({ playlist: 'Golden Oldies', from: 2015, twists: [], target: 2000 })
+    expect(matchingSongs(deck, { from: 2015, to: null, genres: ['Dance'], playlists: ['Golden Oldies'] })).toEqual(list)
+    let state = begin({ playlists: ['Golden Oldies'], from: 2015, twists: [], target: 2000 })
     const ids = new Set<number>()
     for (let turn = 0; turn < list.length; turn++) {
       ids.add(gameOf(state).question.song.id)
       state = run(reply(state, false), { type: 'next' })
     }
     expect(ids).toEqual(new Set(list.map((s) => s.id)))
+  })
+  it('plays several playlists together, each song once', () => {
+    const [a, b, c] = deck as [Song, Song, Song]
+    const lists = [{ ...a, lists: ['Afrikaans'] }, { ...b, lists: ['Afrikaans', 'Forever Hits'] }, { ...c, lists: ['Golden Oldies'] }, { ...c, id: 0, lists: undefined }]
+    const pick = (...playlists: string[]) => matchingSongs(lists, { from: 2015, to: null, genres: [], playlists }).map((s) => s.id)
+    expect(pick('Forever Hits', 'Afrikaans')).toEqual([a.id, b.id])
+    expect(pick('Golden Oldies', 'Forever Hits')).toEqual([b.id, c.id])
   })
   it('plays every song before repeating, and never twice running', () => {
     const random = randomFrom(3)
@@ -105,7 +112,7 @@ describe('songs', () => {
 describe('classical music', () => {
   const old: Song[] = Array.from({ length: 25 }, (_, i) => ({ ...(deck[0] as Song), id: 900 + i, title: `Op. ${i}`, artist: `Composer ${i % 9}`, year: 1700 + i, genre: CLASSICAL }))
   const mixed = [...deck, ...old]
-  const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres, playlist: null }).filter((s) => s.genre === CLASSICAL).length
+  const count = (from: number, genres: string[], to: number | null = null) => matchingSongs(mixed, { from, to, genres, playlists: [] }).filter((s) => s.genre === CLASSICAL).length
   const play = (settings: Partial<Settings>, seed = 1) =>
     run({ screen: 'settings', settings: { ...DEFAULTS, from: 1950, ...settings }, hosts: ['frog', 'owl'], host: 'frog', game: null }, { type: 'start', deck: mixed, seed })
 
@@ -120,7 +127,7 @@ describe('classical music', () => {
   it('treats newer pieces like any other song', () => {
     const modern: Song[] = Array.from({ length: 6 }, (_, i) => ({ ...(old[0] as Song), id: 950 + i, title: `Film ${i}`, artist: `Pianist ${i}`, year: 2000 + i }))
     const all = [...mixed, ...modern]
-    expect(matchingSongs(all, { from: 2003, to: null, genres: [CLASSICAL], playlist: null })).toHaveLength(old.length + 3)
+    expect(matchingSongs(all, { from: 2003, to: null, genres: [CLASSICAL], playlists: [] })).toHaveLength(old.length + 3)
     // Wrong answers never mix composers with today's performers.
     for (const choice of makeChoices('artist', modern[0] as Song, all, all, 'Medium', randomFrom(1))) expect(choice).toContain('Pianist')
     for (const choice of makeChoices('artist', old[0] as Song, all, all, 'Hard', randomFrom(1))) expect(choice).toContain('Composer')
@@ -224,7 +231,7 @@ describe('a game', () => {
 describe('a clip that does not work', () => {
   it('brings a new song for the same player and mode, with no penalty and 50/50 returned', () => {
     const before = run(begin(), { type: 'ready' }, { type: 'fifty' }, { type: 'replay' })
-    const after = run(before, { type: 'skip', failed: false })
+    const after = run(before, { type: 'skip' })
     const [a, b] = [gameOf(before), gameOf(after)]
     expect(after.screen).toBe('question')
     expect(b.question.song.id).not.toBe(a.question.song.id)
@@ -232,13 +239,14 @@ describe('a clip that does not work', () => {
     expect(b).toMatchObject({ turn: a.turn, scores: a.scores, streaks: a.streaks, fiftyUsed: [false, false], cut: [], replays: 0, heard: false })
     expect(b.question.mode).toBe(a.question.mode)
   })
-  it('counts failures in a row until one plays', () => {
-    const failed = run(begin(), { type: 'ready' }, ...Array.from({ length: 3 }, (): Action => ({ type: 'skip', failed: true })))
-    expect(gameOf(failed).failures).toBe(3)
-    expect(gameOf(run(failed, { type: 'heard' })).failures).toBe(0)
+  it('blames the connection after two in a row, until a clip plays', () => {
+    const failed = run(begin(), { type: 'ready' }, ...Array.from({ length: 3 }, (): Action => ({ type: 'skip' })))
+    expect(badConnection(gameOf(failed))).toBe(true)
+    expect(badConnection(gameOf(run(failed, { type: 'heard' })))).toBe(false)
+    expect(badConnection(gameOf(run(begin(), { type: 'ready' }, { type: 'skip' })))).toBe(false)
   })
   it('ends the turn if it happens on a steal', () => {
-    const state = run(reply(begin(), false), { type: 'ready' }, { type: 'skip', failed: false })
+    const state = run(reply(begin(), false), { type: 'ready' }, { type: 'skip' })
     expect(state.screen).toBe('reveal')
     expect(gameOf(state).scores).toEqual([0, 0])
   })
@@ -254,7 +262,7 @@ describe('whole games', () => {
       while (state.screen !== 'end') {
         if (++steps > 3000) throw new Error('the game never ends')
         if (state.screen === 'reveal') state = run(state, { type: 'next' })
-        else if (luck() < 0.1) state = run(state, { type: 'ready' }, { type: 'skip', failed: false })
+        else if (luck() < 0.1) state = run(state, { type: 'ready' }, { type: 'skip' })
         else if (state.screen === 'question') state = reply(state, luck() < 0.6, luck() * 12)
         else state = reply(state, luck() < 0.6, luck() * 12)
       }
@@ -266,6 +274,13 @@ describe('whole games', () => {
       for (const line of game.timelines) expect(line).toEqual(line.toSorted((a, b) => a - b))
     }
   })
+  it.each([1, 3])('gives each of %i players the chosen number of questions', (players) => {
+    let state = begin({ players, endBy: 'questions', questions: 5, target: 500, twists: [] })
+    let asked = 0
+    for (; state.screen !== 'end'; asked++) state = run(reply(state, true), { type: 'next' })
+    expect(asked).toBe(5 * players)
+    expect(gameOf(state).scores).toEqual(Array(players).fill(500))
+  })
   it('is the same again from the same seed', () => expect(begin(everything, 7)).toEqual(begin(everything, 7)))
 })
 
@@ -274,9 +289,17 @@ describe('saved settings', () => {
     for (const bad of [null, 'x', 3, [], { modes: [], clip: 7, players: 9, to: 'x' }]) expect(cleanSettings(bad, 2026)).toEqual(DEFAULTS)
   })
   it('keeps good values and drops unknown ones', () => {
-    expect(cleanSettings({ playlist: 'Afrikaans', genres: ['90s'] }, 2027)).toMatchObject({ playlist: 'Afrikaans', genres: ['90s'] })
-    expect(cleanSettings({ playlist: 'Nope' }, 2027).playlist).toBeNull()
+    expect(cleanSettings({ playlists: ['Afrikaans', 'Nope', 'Forever Hits'], genres: ['90s'] }, 2027)).toMatchObject({ playlists: ['Afrikaans', 'Forever Hits'], genres: ['90s'] })
+    // Saved before several could be chosen.
+    expect(cleanSettings({ playlist: 'Afrikaans' }, 2027).playlists).toEqual(['Afrikaans'])
+    expect(cleanSettings({ playlist: null }, 2027).playlists).toEqual([])
     expect(cleanSettings({ genres: ['Pop', 'Polka'], modes: ['year', 'nope'], to: 2026, from: 1960 }, 2027)).toMatchObject({ genres: ['Pop'], modes: ['year'], to: 2026, from: 1960 })
+  })
+  it('keeps the sliders within their range and steps', () => {
+    expect(cleanSettings({ endBy: 'questions', target: 5000, questions: 25 }, 2027)).toMatchObject({ endBy: 'questions', target: 5000, questions: 25 })
+    for (const bad of [{ target: 5100, questions: 55 }, { target: 0, questions: 0 }, { target: 1050, questions: 7 }, { target: '900', questions: null }]) {
+      expect(cleanSettings(bad, 2027)).toMatchObject({ endBy: 'points', target: 1000, questions: 10 })
+    }
   })
   it('leaves out reported songs only', () => {
     const [a, b] = deck as [Song, Song]

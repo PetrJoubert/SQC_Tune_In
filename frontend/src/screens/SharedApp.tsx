@@ -72,6 +72,8 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
   const [clip, setClip] = useState<'loading' | 'loaded' | 'failed'>('loading')
   /** The step this phone has answered, before the room confirms it. */
   const [sent, setSent] = useState(0)
+  /** The step whose answer was refused, so the player knows to tap again. */
+  const [refused, setRefused] = useState(0)
   const [atFinal, setAtFinal] = useState(false)
   const [now, setNow] = useState(0)
   /** The host's mood, and the result it came after. A newer result replaces it. */
@@ -262,7 +264,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     if (status === 'playing') {
       startedAt.current ??= performance.now()
       actOwn({ type: 'heard' })
-    } else if (status === 'error') setOwnNow({ ...ownNow.current, failures: ownNow.current.failures + 2 }) // this phone only: PLAY, then Try again
+    }
   }
 
   const startAt = room ? clipStart(room) : null
@@ -302,11 +304,14 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
     clipPlayer.stop()
     setSent(mine.question.serial)
     // Normally refused only when the question has just closed, and the results are then on their way. Otherwise let them try again.
-    backend.answer(code, mine.question.serial, { answer: given, seconds: Math.min(seconds, 3600), fifty: mine.cut.length > 0 }).catch(() => setSent(0))
+    backend.answer(code, mine.question.serial, { answer: given, seconds: Math.min(seconds, 3600), fifty: mine.cut.length > 0 }).catch(() => { setSent(0); setRefused(mine.question.serial) })
   }
-  const broken = () => {
-    if (!backend || !code || !question) return
-    saveLog({ ...loadLog(), [question.song.id]: 'reported' })
+  /** Offered only when the clip did not load on this phone. */
+  const newSong = () => {
+    if (!backend || !code || !question || !room) return
+    // After two in a row it is more likely the connection than the songs.
+    const nothingLoads = [1, 2].every((back) => room.cancelled.includes(question.serial - back))
+    if (!nothingLoads) saveLog({ ...loadLog(), [question.song.id]: 'reported' })
     clipPlayer.stop()
     speech.say('Noted. New song for everyone.')
     backend.cancel(code, question.serial).catch(() => undefined)
@@ -383,7 +388,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
       const count = startAt === null || clip === 'failed' ? null : Math.min(3, Math.max(1, Math.ceil((startAt - now) / 1000)))
       return {
         screen: 'getready', size: 'big', host,
-        body: <GetReady room={room} me={me} waiting={waiting} note={note} count={count} clip={clip} onRetry={holdClip} onBroken={broken} onCarryOn={startAt === null ? carryOn : null} onQuit={quit} />,
+        body: <GetReady room={room} me={me} waiting={waiting} note={note} count={count} clip={clip} onRetry={holdClip} onNewSong={newSong} onCarryOn={startAt === null ? carryOn : null} onQuit={quit} />,
       }
     }
     if (question && own?.question.serial === question.serial) {
@@ -391,7 +396,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
         screen: 'question', size: 'jam', host,
         body: (
           <Question
-            game={own} settings={room.settings} player={player} note={note || (onlyMe ? 'Everyone is waiting for you' : '')} onPlay={() => void play()} onBroken={broken} onAnswer={answer} onQuit={quit}
+            shared game={own} settings={room.settings} player={player} note={note || (refused === question.serial ? 'Your answer did not arrive. Try again.' : onlyMe ? 'Everyone is waiting for you' : '')} onPlay={() => void play()} onNewSong={newSong} onAnswer={answer} onQuit={quit}
             onReplay={() => { actOwn({ type: 'replay' }); void play() }}
             onFifty={() => { actOwn({ type: 'fifty' }); speech.say('Two gone. No excuses now.') }}
           />
@@ -402,7 +407,7 @@ export default function SharedApp({ invited, joining, onExit }: { invited: strin
       const next = question ? ready : () => { setAtFinal(true); feel('happy', true); speech.say(line(leader(room, game)?.host ?? host, 'end')) }
       return { screen: 'results', size: 'small', host, body: <Results room={room} game={game} me={me} seat={seat} note={note} onNext={next} onQuit={quit} /> }
     }
-    return { screen: 'ready', size: 'big', host, body: <Ready game={game} seat={seat} target={room.settings.target} note={note} onReady={ready} onQuit={quit} /> }
+    return { screen: 'ready', size: 'big', host, body: <Ready game={game} seat={seat} settings={room.settings} note={note} onReady={ready} onQuit={quit} /> }
   }
 
   const { screen, size, host, body } = view()

@@ -1,8 +1,8 @@
 /** What this phone remembers. Private browsing can block storage, so every access may fail quietly. */
-import { CLIPS, FIRST_YEAR, GENRES, LEVELS, MODES, PLAYLISTS, TARGETS, THIS_YEAR, TWISTS, type Settings, type Song } from './types'
+import { CLIPS, ENDINGS, FIRST_YEAR, GENRES, LEVELS, MODES, PLAYLISTS, QUESTIONS, TARGET, THIS_YEAR, TWISTS, type Settings, type Song } from './types'
 
 export const DEFAULTS: Settings = {
-  players: 2, from: 1970, to: null, genres: [], playlist: null, modes: ['title'], target: 1000, level: 'Medium', clip: 10, twists: ['Steal', '50/50'],
+  players: 2, from: 1970, to: null, genres: [], playlists: [], modes: ['title'], endBy: 'points', target: 1000, questions: 10, level: 'Medium', clip: 10, twists: ['Steal', '50/50'],
 }
 
 const read = (key: string): unknown => {
@@ -26,6 +26,8 @@ export function cleanSettings(saved: unknown, thisYear: number): Settings {
   const oneOf = <T>(value: unknown, allowed: readonly T[], fallback: T): T => (allowed.includes(value as T) ? (value as T) : fallback)
   const someOf = <T>(value: unknown, allowed: readonly T[], fallback: T[]): T[] =>
     Array.isArray(value) ? [...new Set(value.filter((v) => allowed.includes(v as T)))] : fallback
+  const onSlider = (value: unknown, { min, max, step }: typeof TARGET, fallback: number): number =>
+    Number.isInteger(value) && Number(value) >= min && Number(value) <= max && Number(value) % step === 0 ? Number(value) : fallback
   const year = (value: unknown): value is number => Number.isInteger(value) && Number(value) >= FIRST_YEAR && Number(value) <= thisYear
   const to = year(s.to) && s.to < thisYear ? s.to : null
   const from = year(s.from) ? s.from : DEFAULTS.from
@@ -34,9 +36,11 @@ export function cleanSettings(saved: unknown, thisYear: number): Settings {
     players: oneOf(s.players, [1, 2, 3, 4], DEFAULTS.players),
     from: Math.min(from, to ?? thisYear), to,
     genres: someOf(s.genres, GENRES, DEFAULTS.genres),
-    playlist: oneOf<string | null>(s.playlist as string, PLAYLISTS, null),
+    playlists: someOf(s.playlists ?? [s.playlist], PLAYLISTS, DEFAULTS.playlists), // `playlist` was a single one before
     modes: modes.length ? modes : DEFAULTS.modes,
-    target: oneOf(s.target, TARGETS, DEFAULTS.target),
+    endBy: oneOf(s.endBy, ENDINGS, DEFAULTS.endBy),
+    target: onSlider(s.target, TARGET, DEFAULTS.target),
+    questions: onSlider(s.questions, QUESTIONS, DEFAULTS.questions),
     level: oneOf(s.level, LEVELS, DEFAULTS.level),
     clip: oneOf(s.clip, CLIPS, DEFAULTS.clip),
     twists: someOf(s.twists, TWISTS, DEFAULTS.twists),
@@ -69,7 +73,7 @@ export const saveRoomCode = (code: string | null): void => write('tunein.room', 
 
 export const saveSettings = (settings: Settings): void => write('tunein.settings', settings)
 
-/** How each clip behaved on this phone. "reported" came from the Not working button. */
+/** How each clip behaved on this phone. "reported" is flagged as not working: it did not load, and the player asked for a new song. */
 export type ClipResult = 'ok' | 'failed' | 'reported'
 export type SongLog = Record<string, ClipResult>
 
@@ -80,5 +84,5 @@ export function loadLog(): SongLog {
 }
 export const saveLog = (log: SongLog): void => write('tunein.songlog', log)
 
-/** Reported songs stay out of later games until the log is cleared. A failure may only be a weak signal, so it does not count. */
+/** Flagged songs stay out of later games until the log is cleared. A failure alone may only be a weak signal, so it does not count. */
 export const playable = (deck: Song[], log: SongLog): Song[] => deck.filter((song) => log[song.id] !== 'reported')

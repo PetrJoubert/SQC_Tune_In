@@ -34,9 +34,9 @@ export function inGenre(song: Song, genre: string): boolean {
   return song.genre === genre || Boolean(song.also?.includes(genre))
 }
 
-export function matchingSongs(deck: Song[], settings: Pick<Settings, 'from' | 'to' | 'genres' | 'playlist'>): Song[] {
-  const { from, to, genres, playlist } = settings
-  if (playlist) return deck.filter((s) => s.lists?.includes(playlist))
+export function matchingSongs(deck: Song[], settings: Pick<Settings, 'from' | 'to' | 'genres' | 'playlists'>): Song[] {
+  const { from, to, genres, playlists } = settings
+  if (playlists.length) return deck.filter((s) => s.lists?.some((list) => playlists.includes(list)))
   // The earliest setting means "or earlier". A decade, or Classical / Opera for its old pieces, counts whatever the years.
   const inYears = (s: Song) => (s.year >= from || from === FIRST_YEAR) && s.year <= (to ?? Infinity)
   return deck.filter((s) => (genres.length ? genres.some((g) => inGenre(s, g) && (DECADES[g] || isComposed(s) || inYears(s))) : inYears(s)))

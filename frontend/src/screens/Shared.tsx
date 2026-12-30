@@ -1,6 +1,7 @@
 /** The screens only a shared game has (spec section 12). */
 import { useState } from 'react'
-import { ranking } from '../game/rules'
+import { isTie, progress, ranking } from '../game/rules'
+import type { Settings } from '../game/types'
 import { leader, MIN_SHARED, type Room, type Seat, type SharedGame } from '../game/shared'
 import { Drawing } from '../hosts/Host'
 import { listNames, nameOf } from '../hosts/names'
@@ -81,14 +82,14 @@ export function Lobby({ room, code, me, whatsapp, onCopy, onStart, onQuit }: {
 }
 
 /** Before the first question, and after a question was cancelled. */
-export const Ready = ({ game, seat, target, note, onReady, onQuit }: {
-  game: SharedGame; seat: number; target: number; note: string; onReady: () => void; onQuit: () => void
+export const Ready = ({ game, seat, settings, note, onReady, onQuit }: {
+  game: SharedGame; seat: number; settings: Settings; note: string; onReady: () => void; onQuit: () => void
 }) => (
   <>
     <div id="content">
       <h2>{game.replaced ? 'New song' : 'Next song'}</h2>
       <p className="tag">
-        {game.replaced && 'That clip did not work · '}Round {game.round + 1} · {game.scores[seat]} of {target}{game.isDouble && ' · DOUBLE POINTS'}
+        {game.replaced && 'That clip did not load · '}{progress(settings, game.round, game.scores[seat] ?? 0)}{game.isDouble && ' · DOUBLE POINTS'}
       </p>
       {note && <p className="note" role="status">{note}</p>}
     </div>
@@ -115,15 +116,15 @@ const Together = ({ waiting, note, onCarryOn, onQuit }: Omit<TogetherProps, 'roo
 )
 
 /** After I'm ready: waits until everyone is, then counts down. */
-export const GetReady = ({ count, clip, onRetry, onBroken, ...rest }: TogetherProps & {
-  count: number | null; clip: 'loading' | 'loaded' | 'failed'; onRetry: () => void; onBroken: () => void
+export const GetReady = ({ count, clip, onRetry, onNewSong, ...rest }: TogetherProps & {
+  count: number | null; clip: 'loading' | 'loaded' | 'failed'; onRetry: () => void; onNewSong: () => void
 }) => (
   <>
     <div id="content">
       {count === null ? <h2>Get ready</h2> : <p className="big-n" role="status">{count}</p>}
       <Crew seats={rest.room.seats} me={rest.me} done={(seat) => Boolean(rest.room.ready[rest.room.step]?.[seat.id])} />
       {clip === 'failed' && <Go onClick={onRetry}>TRY AGAIN</Go>}
-      {clip === 'failed' && <button className="quit" onClick={onBroken}>New song for everyone</button>}
+      {clip === 'failed' && navigator.onLine && <button className="go alt" onClick={onNewSong}>NEW SONG FOR EVERYONE</button>}
     </div>
     <Together {...rest} note={clip === 'failed' ? 'The clip did not load on this phone' : clip === 'loading' ? 'Loading the clip...' : rest.note} />
   </>
@@ -185,7 +186,7 @@ export const Final = ({ room, game, me, onQuit }: { room: Room; game: SharedGame
   return (
     <>
       <div id="content">
-        <h2>{winner?.id === me ? 'You win!' : `${winner ? nameOf(winner) : 'Nobody'} wins!`}</h2>
+        <h2>{isTie(game.scores) ? "It's a tie!" : winner?.id === me ? 'You win!' : `${winner ? nameOf(winner) : 'Nobody'} wins!`}</h2>
         <Ranking game={game} seats={room.seats} me={me} />
       </div>
       <div id="foot"><Go onClick={onQuit}>DONE</Go></div>

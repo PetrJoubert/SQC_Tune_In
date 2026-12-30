@@ -187,7 +187,11 @@ input[type=range]{height:44px}
 .year .mini{font-family:var(--font);font-size:26px;min-width:52px;padding:8px 0 2px}
 
 /* a long timeline scrolls by itself; the host and the time bar stay put */
-.s-question #content{overflow:hidden}
+/* a short phone: the host gives up its room first, and an answer button is never squashed (it was, once a note appeared below) */
+.s-question #content>*{flex:none}
+.s-question #content>.tl{flex:0 1 auto}
+.s-question #stage.jam{min-height:60px}
+.note.unseen{visibility:hidden}
 .s-question .tl{overflow-y:auto;min-height:0;padding:2px}
 .s-question .tl>*{flex:none}
 .s-question .tl button{min-height:44px}

@@ -42,7 +42,7 @@ python -m venv .venv
 
 Add `?deck=sample` to the address to run offline with made-up songs and silent clips.
 
-If a song does not play during a game, tap **Not working?**. The home screen then shows **Song check**, with a list you can copy.
+If a clip does not load, the game offers **Try again** and **New song**. New song flags the song as not working, so it stays out of later games on that phone. **Song check** on the home screen lists the flagged songs, to copy or clear.
 
 ## Shared games
 

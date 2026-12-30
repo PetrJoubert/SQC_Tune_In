@@ -26,11 +26,14 @@ export const GENRES = [
 ]
 /** Its music from before FIRST_YEAR names the composer as the artist, and is dated by when it was written. */
 export const CLASSICAL = 'Classical / Opera'
-/** Petr's own lists, in tools/songs.csv. Each is played on its own and exactly as it is. */
+/** Petr's own lists, in tools/songs.csv. Each is played whole; several can be played together. */
 export const PLAYLISTS = ['Forever Hits', 'Golden Oldies', 'Opera and War', 'Afrikaans']
 export const MODES = ['title', 'artist', 'year', 'timeline'] as const
 export const MODE_NAMES = { title: 'Song', artist: 'Artist', year: 'Year', timeline: 'Timeline' }
-export const TARGETS = [500, 1000, 1500, 2000]
+/** A game ends at a number of points, or after a number of questions for each player. */
+export const ENDINGS = ['points', 'questions'] as const
+export const TARGET = { min: 500, max: 5000, step: 100 }
+export const QUESTIONS = { min: 5, max: 50, step: 5 }
 export const LEVELS = ['Easy', 'Medium', 'Hard'] as const
 export const CLIPS = [5, 10, 20, 30]
 export const TWISTS = ['Steal', 'Speed bonus', 'Streaks', 'Double round', '50/50'] as const
@@ -39,6 +42,7 @@ export const THIS_YEAR = new Date().getFullYear()
 export const MIN_SONGS = 20
 
 export type Mode = (typeof MODES)[number]
+export type Ending = (typeof ENDINGS)[number]
 export type Level = (typeof LEVELS)[number]
 export type Twist = (typeof TWISTS)[number]
 export type Random = () => number
@@ -50,10 +54,14 @@ export interface Settings {
   to: number | null
   /** Empty means all. */
   genres: string[]
-  /** Plays this list instead of the years and genres; null means no playlist. */
-  playlist: string | null
+  /** Plays these lists instead of the years and genres. Empty means no playlist. */
+  playlists: string[]
   modes: Mode[]
+  endBy: Ending
+  /** Points to reach, when the game ends by points. */
   target: number
+  /** Questions for each player, when it ends by questions. */
+  questions: number
   level: Level
   clip: number
   twists: Twist[]
@@ -94,7 +102,7 @@ export interface Game {
   cut: string[]
   replays: number
   heard: boolean
-  /** Clips in a row that failed to load. */
+  /** New songs asked for in a row because a clip did not load. */
   failures: number
   outcome: Outcome | null
 }

@@ -3,7 +3,7 @@ import type { ClipResult, SongLog } from '../game/storage'
 import type { Song } from '../game/types'
 import { Go } from './parts'
 
-const WORDS: Record<ClipResult, string> = { ok: 'fine', failed: 'failed to load', reported: 'reported' }
+const WORDS: Record<ClipResult, string> = { ok: 'fine', failed: 'failed to load', reported: 'not working' }
 
 /** Copying needs a secure page, which the Wi-Fi address is not, so fall back to the old way. */
 async function copy(text: string): Promise<boolean> {
@@ -35,7 +35,7 @@ export function Songs({ deck, log, onClear, onBack }: { deck: Song[]; log: SongL
         <h2>Song check</h2>
         <p className="tag">{fine} fine · {problems.length} to fix · {deck.length - fine - problems.length} not heard yet</p>
         {lines.length > 0 && <ul className="log">{lines.map((text) => <li key={text}>{text}</li>)}</ul>}
-        <p className="note">Reported songs stay out of your games until you clear this list.</p>
+        <p className="note">Songs marked not working stay out of your games until you clear this list.</p>
       </div>
       <div id="foot">
         {lines.length > 0 && (

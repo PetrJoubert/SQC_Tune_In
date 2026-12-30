@@ -5,7 +5,7 @@ import { HOST_NAMES, PLAYER_LINES, SAY } from '../hosts/voice'
 import { inGenre } from '../game/deck'
 import { HOST_IDS } from '../game/state'
 import {
-  CLIPS, FIRST_YEAR, GENRES, LEVELS, MIN_SONGS, MODES, MODE_NAMES, PLAYLISTS, TARGETS, THIS_YEAR, TWISTS, type Settings as Values, type Song,
+  CLIPS, FIRST_YEAR, GENRES, LEVELS, MIN_SONGS, MODES, MODE_NAMES, PLAYLISTS, QUESTIONS, TARGET, THIS_YEAR, TWISTS, type Settings as Values, type Song,
 } from '../game/types'
 import { Chips, Go, Quit } from './parts'
 
@@ -67,6 +67,7 @@ export function Settings({ values, deck, matching, ready, problem, shared = fals
   const to = values.to ?? THIS_YEAR
   const available = GENRES.filter((genre) => deck.some((song) => inGenre(song, genre)))
   const listed = (playlist: string) => deck.filter((song) => song.lists?.includes(playlist)).length
+  const byList = values.playlists.length > 0
   const playlists = PLAYLISTS.filter(listed)
   const say = (key: string | number, on = true, name = String(key)) => onSay(on ? (SAY[key] ?? '') : (SAY.off ?? '').replace('{v}', name))
 
@@ -76,12 +77,22 @@ export function Settings({ values, deck, matching, ready, problem, shared = fals
     onSet({ from, to: last >= THIS_YEAR ? null : last })
   }
   const sayYears = () => onSay(to < 1990 ? 'Vintage! I approve.' : values.from >= 2010 ? 'Only new stuff? My knees feel old.' : 'A good spread of years.')
+  const byQuestions = values.endBy === 'questions'
+  const each = !shared && values.players > 1 ? ' each' : ''
+  const sayTarget = () => onSay(values.target <= 700 ? `First to ${values.target}. A quick one.` : values.target <= 2000 ? `${values.target} points. A proper game.` : `${values.target}? I'll order food.`)
+  const sayQuestions = () => onSay(`${values.questions} questions${each}. Then we count the points.`)
   const setGenre = (genre: string) => {
     const genres = toggle(values.genres, genre)
     const all = !genres.length || genres.length === available.length
     onSet({ genres: all ? [] : genres })
     if (all) say('All')
     else say(genre, genres.includes(genre))
+  }
+  const setPlaylist = (playlist: string) => {
+    const chosen = toggle(values.playlists, playlist)
+    if (!chosen.length) return onSay('Keep at least one playlist, or tap Genres.')
+    onSet({ playlists: chosen })
+    say(playlist === 'Afrikaans' ? 'list Afrikaans' : playlist, chosen.includes(playlist), playlist)
   }
   const slider = (end: 'from' | 'to', label: string, value: number) => (
     <input
@@ -97,17 +108,17 @@ export function Settings({ values, deck, matching, ready, problem, shared = fals
           <div className="panel">
             <p className="lab">Choose the music by</p>
             <div className="pair">
-              <button className="chip" aria-pressed={!values.playlist} onClick={() => { onSet({ playlist: null }); say('Genres') }}>Genres</button>
-              <button className="chip" aria-pressed={Boolean(values.playlist)} onClick={() => { onSet({ playlist: values.playlist ?? playlists[0] ?? null }); say('Playlists') }}>Playlists</button>
+              <button className="chip" aria-pressed={!byList} onClick={() => { onSet({ playlists: [] }); say('Genres') }}>Genres</button>
+              <button className="chip" aria-pressed={byList} onClick={() => { if (!byList) onSet({ playlists: playlists.slice(0, 1) }); say('Playlists') }}>Playlists</button>
             </div>
           </div>
         )}
-        {values.playlist ? (
+        {byList ? (
         <div className="panel">
-          <p className="lab">Pick a playlist</p>
+          <p className="lab">Playlists (pick one or more)</p>
           <div className="lists">
             {playlists.map((playlist) => (
-              <button key={playlist} className="chip" aria-pressed={playlist === values.playlist} onClick={() => { onSet({ playlist }); say(playlist === 'Afrikaans' ? 'list Afrikaans' : playlist) }}>
+              <button key={playlist} className="chip" aria-pressed={values.playlists.includes(playlist)} onClick={() => setPlaylist(playlist)}>
                 {playlist}<small>{listed(playlist)} songs</small>
               </button>
             ))}
@@ -138,8 +149,18 @@ export function Settings({ values, deck, matching, ready, problem, shared = fals
           />
         </div>
         <div className="panel">
-          <p className="lab">Points target</p>
-          <Chips options={TARGETS} chosen={(t) => t === values.target} onTap={(target) => { onSet({ target }); say(target) }} />
+          <p className="lab">The game ends {byQuestions ? `after ${values.questions} questions${each}` : `at ${values.target} points`}</p>
+          <div className="pair">
+            <button className="chip" aria-pressed={!byQuestions} onClick={() => { onSet({ endBy: 'points' }); sayTarget() }}>Points</button>
+            <button className="chip" aria-pressed={byQuestions} onClick={() => { onSet({ endBy: 'questions' }); sayQuestions() }}>Questions</button>
+          </div>
+          {byQuestions ? (
+            <input key="questions" type="range" aria-label="Number of questions" {...QUESTIONS} value={values.questions}
+              onChange={(e) => onSet({ questions: Number(e.target.value) })} onPointerUp={sayQuestions} onKeyUp={sayQuestions} />
+          ) : (
+            <input key="target" type="range" aria-label="Points to win" {...TARGET} value={values.target}
+              onChange={(e) => onSet({ target: Number(e.target.value) })} onPointerUp={sayTarget} onKeyUp={sayTarget} />
+          )}
         </div>
         <div className="panel">
           <p className="lab">Difficulty</p>

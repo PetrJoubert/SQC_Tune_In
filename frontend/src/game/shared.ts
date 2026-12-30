@@ -13,7 +13,7 @@ export const COUNTDOWN_MS = 3500
 /** How long the others wait before they may choose to carry on without someone. */
 export const PATIENCE_SECONDS = 30
 /** Raise this when a change to the rules or the drawing of songs would make old and new versions disagree. */
-const RULES_VERSION = 3
+const RULES_VERSION = 4
 
 export interface Reply {
   answer: Answer
@@ -39,7 +39,7 @@ export interface Room {
   deck: string
   settings: Settings
   seed: number
-  /** Songs reported on the owner's phone. */
+  /** Songs flagged as not working on the owner's phone. */
   skip: number[]
   /** 0 in the lobby, then the number of the current question. */
   step: number
@@ -74,7 +74,7 @@ export interface SharedGame {
   fiftyUsed: boolean[]
   /** The last question that counted. */
   last: Result | null
-  /** The question just before this one was cancelled with Not working? */
+  /** The question just before this one was cancelled because its clip did not load? */
   replaced: boolean
 }
 
@@ -138,7 +138,7 @@ export function playShared(room: Room, everySong: Song[]): SharedGame | null {
     })
     game.last = { step, song, outcomes }
     // One question is a full round, so the end is checked after each.
-    if (isOver(seats.length - 1, game.scores, settings.target)) break
+    if (isOver((game.round + 1) * seats.length - 1, game.scores, settings)) break
     game.round++
   }
   return game

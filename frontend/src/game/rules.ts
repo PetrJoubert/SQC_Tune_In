@@ -79,12 +79,20 @@ export const modeForRound = (modes: Mode[], round: number): Mode => modes[round 
 export const ranking = (scores: number[]): number[] =>
   scores.map((_, player) => player).sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0))
 
-/** Only after a full round, with the target reached and no tie at the top. */
-export function isOver(turn: number, scores: number[], target: number): boolean {
+/** Only a game with a fixed number of questions can end like this. */
+export const isTie = (scores: number[]): boolean => scores.length > 1 && scores.filter((score) => score === Math.max(...scores)).length > 1
+
+/** Only after a full round: once the questions are used up, or with the target reached and no tie at the top. */
+export function isOver(turn: number, scores: number[], { endBy, target, questions }: Pick<Settings, 'endBy' | 'target' | 'questions'>): boolean {
   if (turn % scores.length !== scores.length - 1) return false
+  if (endBy === 'questions') return roundOf(turn, scores.length) + 1 >= questions
   const [top = 0, second = -1] = ranking(scores).map((player) => scores[player] ?? 0)
   return top >= target && top > second
 }
+
+/** Where a player stands, such as "Round 3 · 200 of 1000". `round` counts from 0. */
+export const progress = ({ endBy, target, questions }: Settings, round: number, points: number): string =>
+  endBy === 'questions' ? `Question ${round + 1} of ${questions} · ${points} points` : `Round ${round + 1} · ${points} of ${target}`
 
 export const canUseFifty = (settings: Settings, mode: Mode, used: boolean, stealing: boolean): boolean =>
   settings.twists.includes('50/50') && settings.level !== 'Easy' && !used && !stealing && (mode === 'title' || mode === 'artist')

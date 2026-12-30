@@ -113,6 +113,12 @@ describe('a shared game', () => {
     const room = step(makeRoom(2), ['fifty', 'right'])
     expect(play(room).fiftyUsed).toEqual([true, false])
   })
+  it('ends after a fixed number of questions, not counting a cancelled one, even on a tie', () => {
+    const almost = { ...steps(makeRoom(3, { endBy: 'questions', questions: 5 }), ...Array.from({ length: 5 }, (): Say[] => ['right', 'right', 'wrong'])), cancelled: [2] }
+    expect(play(almost).question).not.toBeNull()
+    const over = play(step(almost, ['right', 'right', 'wrong']))
+    expect([over.question, over.scores]).toEqual([null, [500, 500, 0]])
+  })
   it('ends at the target, and goes on when the top is tied', () => {
     const tied = steps(makeRoom(3, { target: 500 }), ...Array.from({ length: 5 }, (): Say[] => ['right', 'right', 'wrong']))
     expect(play(tied).scores).toEqual([500, 500, 0])

@@ -1,7 +1,7 @@
 import type { HostId } from '../hosts/art'
 import { Drawing } from '../hosts/Host'
 import { HOST_NAMES } from '../hosts/voice'
-import { ranking } from '../game/rules'
+import { isTie, progress, ranking } from '../game/rules'
 import { gameOver, isDoubleRound, playerNow, roundNow } from '../game/state'
 import type { Game, Settings } from '../game/types'
 import { Go, Quit } from './parts'
@@ -14,7 +14,7 @@ export function Pass({ game, settings, host, onReady, onQuit }: { game: Game; se
       <div id="content">
         <h2>{game.stealer !== null ? `Steal! Pass to ${name}` : settings.players > 1 ? `Pass to ${name}` : 'Next song'}</h2>
         <p className="tag">
-          {HOST_NAMES[host]} · Round {roundNow(game) + 1} · {game.scores[player]} of {settings.target}
+          {HOST_NAMES[host]} · {progress(settings, roundNow(game), game.scores[player] ?? 0)}
           {isDoubleRound(game, settings) && ' · DOUBLE POINTS'}
         </p>
       </div>
@@ -48,7 +48,7 @@ export function End({ scores, hosts, onAgain, onQuit }: { scores: number[]; host
   return (
     <>
       <div id="content">
-        <h2>{scores.length === 1 ? 'Your score' : `Player ${(order[0] ?? 0) + 1} wins!`}</h2>
+        <h2>{scores.length === 1 ? 'Your score' : isTie(scores) ? "It's a tie!" : `Player ${(order[0] ?? 0) + 1} wins!`}</h2>
         <div className="scores">
           {order.map((player) => (
             <div key={player}><i className="face"><Drawing id={hosts[player] ?? 'frog'} /></i><span>Player {player + 1}</span><b>{scores[player]}</b></div>
